@@ -92,3 +92,11 @@ See `docs/PATCH-LIST.md` (I.4 M4 STORM MODE balance, badge overlap, and the item
 - **Backup branch:** `backup/main-5dbb208` (pre-publish HEAD `5dbb2085bb067e86ce17c4c93e94d7ddff15950c`)
 - **Publish commit:** `2674988aa3c6fa719a63e24cd287acedaa176e1e` on `origin/main`
 - **Archive SHA-256:** `1c242f13437879c030f1c473dad7ff9ca71ba84dc2135186c9a27111a131558d` (`site-v1.1-overlay.tar.gz`, 154 files)
+
+## v1.1.1 publish
+- **Date:** Sun Dec 13, 2026 2:36 PM ET
+- **Backup branch:** `backup/main-c10c2dc` (pre-publish HEAD `c10c2dcbaa32a412e12a579de71cbf7de8564a9d`)
+- **Publish commit:** `1b59d065bdefe4813874f38ed388dbcc46ad4453` on `origin/main`
+- **Archive SHA-256:** `2a68cfdf208e5313ce722b9326fe6eec72ea6815a61b185bf7dc66760cc85407` (`site-v1.1.1-overlay.tar.gz`, 154 files)
+- **Live:** https://albucur.github.io/run-the-planet/index.html HTTP 200; https://albucur.github.io/run-the-planet/sw.js HTTP 200
+- **Cache key:** `rtp-v1.1.1`
