@@ -3,6 +3,7 @@
   'use strict';
   var CFG = root.RTP_RIDE_CONFIG, L = root.RTP_CH1, S = root.RTPStore, BASE = root.RTP_BASE || '';
   var TIMEF = { yr: 1, kyr: 1e3, Myr: 1e6, Gyr: 1e9 };
+  function ic(n) { return root.RTPIcons ? root.RTPIcons.i(n) : ''; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function el(h) { var d = document.createElement('div'); d.innerHTML = h.trim(); return d.firstChild; }
   function num(s) { s = String(s || '').trim().replace(/,/g, '').replace(/\s+/g, '').replace(/[×x\*]10\^?/i, 'e').replace(/−/g, '-'); var v = parseFloat(s); return isFinite(v) ? v : NaN; }
@@ -22,8 +23,8 @@
   var view, data, run = null;
   function home() {
     run = null; var back = root.RTPAdmin.returnLink('ch1');
-    var h = '<div class="topbar row" style="justify-content:space-between"><a class="btn ghost" href="' + back.href + '">' + esc(back.label) + '</a><a class="btn ghost" href="' + BASE + 'checkrides.html">ALL CHECKRIDES</a></div>' +
-      '<div class="ride-head" style="margin:10px 0"><img class="rox-portrait" src="' + BASE + 'assets/art/cast/rox-examiner.jpg" alt="Rox, examiner" onerror="this.style.visibility=\'hidden\'"><div><div class="kicker">ROX ASKS · CHAPTER I CHECKRIDE</div><h1 style="margin:2px 0">How Old, How Hot?</h1><p class="muted" style="margin:0">Formulas are never handed over. Every number needs its unit. Hints cost fuel.</p></div></div>';
+    if (root.RTPChrome) root.RTPChrome.set({ back: back, kicker: 'ROX ASKS · CHAPTER I CHECKRIDE', title: 'How Old, How Hot?' });
+    var h = '<div class="ride-head" style="margin:4px 0 10px"><img class="rox-portrait" src="' + BASE + 'assets/art/cast/rox-examiner.jpg" alt="Rox, examiner" onerror="this.style.visibility=\'hidden\'"><div><div class="kicker">' + ic('ride') + ' ROX ASKS</div><p class="muted" style="margin:2px 0 0">Formulas are never handed over. Every number needs its unit. Hints cost fuel.</p></div></div>';
     h += (S.certified(1) ? '<p><span class="stamp-big" style="color:var(--gold);border-color:var(--gold)">HABITABILITY CERTIFIED</span></p>' : '');
     h += '<div class="tier-tiles">';
     data.tiers.forEach(function (T) {

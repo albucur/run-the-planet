@@ -5,10 +5,10 @@ Interactive Earth-science, climate and deep-time course for Avram (14). It is a 
 - **Owner / reviewer:** Alex Bucur (GitHub `albucur`)
 - **Repo (planned):** https://github.com/albucur/run-the-planet (public; created at first publish)
 - **Live (planned):** https://albucur.github.io/run-the-planet/index.html
-- **Current build:** `v1`, Milestone 1 (core engine + Chapter I, *How Old, How Hot?*)
+- **Current build:** `v1.1`, Milestone 1 (layout and navigation revision of v1) (core engine + Chapter I, *How Old, How Hot?*)
 
-## What's in v1
-- **CONTROL hub** (`index.html`): globe, log-scale deep-time dial, 9 system gauges, 10 chapter tiles (Chapter I open), shortcut buttons (toys, checkrides, PLANET MANUAL, CORE SAMPLES), SAVE / RESTORE, DEMO MODE, build label `build v1`.
+## What's in v1.1
+- **CONTROL hub** (`index.html`): globe, log-scale deep-time dial, 9 system gauges, 10 chapter tiles (Chapter I open), shortcut buttons (toys, checkrides, PLANET MANUAL, CORE SAMPLES), SAVE / RESTORE, DEMO MODE, build label `build v1.1`.
 - **Chapter I** (`chapters/ch1/`): four files `f1`..`f4`, each with the STORY, TOY (M1–M3 + M4 STORM MODE, par and stars, Break One Rule), PLANET MANUAL tab, Field Survey and FIRMWARE NOTES tabs.
 - **ROX ASKS checkride** (`chapters/ch1/ride.html`): 30 items in 4 tiers (Local Weather → Ice Age → Supercontinent → Snowball Earth), with the deep-time spiral splash.
 - **Indexes:** `toys.html`, `checkrides.html`. **PLANET MANUAL:** `deck/`. **CORE SAMPLES:** `archive/`. **Professor console:** `admin/`.
@@ -30,3 +30,7 @@ python3 tests/qa_m1.py                       # wider sweep (student/prof/demo), 
 ```
 
 See `docs/HANDOVER.md` for architecture, the file map, the publish procedure and the standing rules. `STATUS.md` holds the current state and `CHANGES.md` the release notes.
+
+## Layout (v1.1)
+- Every page uses the shared header (`assets/js/chrome.js`) and the shared inline-SVG icon set (`assets/js/icons.js`); colours come from the navy CSS variables at the top of `assets/css/rtp.css`.
+- Lesson pages follow the Oil and Water pattern: header, five icon tabs, then the tab content. The story tab sizes its art from the viewport height so a whole step fits one iPad screen.

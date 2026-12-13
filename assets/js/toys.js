@@ -44,7 +44,7 @@
     p.iX = function (px) { var a0 = o.logx ? Math.log10(o.xmin) : o.xmin, a1 = o.logx ? Math.log10(o.xmax) : o.xmax, a = a0 + (px - p.m.l) / (p.W - p.m.l - p.m.r) * (a1 - a0); return o.logx ? Math.pow(10, a) : a; };
     p.iY = function (py) { return o.ymin + (p.H - p.m.b - py) / (p.H - p.m.t - p.m.b) * (o.ymax - o.ymin); };
     p.ev = function (e) { var r = canvas.getBoundingClientRect(); return { px: (e.clientX - r.left) * p.W / r.width, py: (e.clientY - r.top) * p.H / r.height }; };
-    p.clear = function () { var g = p.g; g.fillStyle = '#081030'; g.fillRect(0, 0, p.W, p.H); g.strokeStyle = '#2c3d78'; g.lineWidth = 1; g.strokeRect(p.m.l, p.m.t, p.W - p.m.l - p.m.r, p.H - p.m.t - p.m.b);
+    p.clear = function () { var g = p.g; g.fillStyle = '#060b1f'; g.fillRect(0, 0, p.W, p.H); g.strokeStyle = '#2c3d78'; g.lineWidth = 1; g.strokeRect(p.m.l, p.m.t, p.W - p.m.l - p.m.r, p.H - p.m.t - p.m.b);
       g.fillStyle = '#a8b3d8'; g.font = '15px system-ui,sans-serif'; g.textAlign = 'center'; if (o.xlabel) g.fillText(o.xlabel, (p.m.l + p.W - p.m.r) / 2, p.H - 8);
       g.save(); g.translate(16, (p.m.t + p.H - p.m.b) / 2); g.rotate(-Math.PI / 2); if (o.ylabel) g.fillText(o.ylabel, 0, 0); g.restore();
       g.font = '12px system-ui,sans-serif'; for (var i = 0; i <= 4; i++) { var xv = o.logx ? Math.pow(10, Math.log10(o.xmin) + i / 4 * (Math.log10(o.xmax) - Math.log10(o.xmin))) : o.xmin + i / 4 * (o.xmax - o.xmin), yv = o.ymin + i / 4 * (o.ymax - o.ymin); g.textAlign = 'center'; g.fillText(fmt(xv, 2), p.X(xv), p.H - p.m.b + 16); g.textAlign = 'right'; g.fillText(fmt(yv, 3), p.m.l - 6, p.Y(yv) + 4); } };
@@ -376,7 +376,7 @@
       if (gi) chipsEl.appendChild(h('<div class="small muted">Measured grain: ²⁰⁶Pb/²³⁸U = <b>' + fmt(gi.r206_238, 5) + '</b>, ²⁰⁷Pb/²³⁵U = <b>' + fmt(gi.r207_235, 5) + '</b></div>'));
     }
     function zDraw() {
-      var g = cvA.getContext('2d'), W = cvA.width, H = cvA.height; g.fillStyle = '#081030'; g.fillRect(0, 0, W, H);
+      var g = cvA.getContext('2d'), W = cvA.width, H = cvA.height; g.fillStyle = '#060b1f'; g.fillRect(0, 0, W, H);
       var th = s.lumped ? C.thalf_U238 : s.th8, frac = th ? Math.pow(0.5, s.tYr / th) : 1, Rr = L.rng(seed + 99), n = 20, cell = Math.min((W - 220) / n, (H - 20) / n);
       for (var i = 0; i < n * n; i++) { var u = Rr(), x = 10 + (i % n) * cell, y = 10 + Math.floor(i / n) * cell, parent = u < frac; g.fillStyle = parent ? '#ffd36b' : '#3b4a86'; g.beginPath(); g.arc(x + cell / 2, y + cell / 2, cell * 0.36, 0, 7); g.fill(); }
       // two ratio bars
@@ -410,7 +410,7 @@
       if (mission.id === 'M4') cm.appendChild(h('<div class="row"><b class="small">Source that matters most:</b><select class="unit" data-src style="max-width:200px"><option value="">pick…</option><option value="air">air</option><option value="dust">dust</option><option value="glass">glassware</option><option value="reagents">reagents</option><option value="people">people</option></select></div>'));
     }
     function cDraw() {
-      var g = cvA.getContext('2d'), W = cvA.width, H = cvA.height; g.fillStyle = '#0b1434'; g.fillRect(0, 0, W, H); g.strokeStyle = '#2c3d78'; g.lineWidth = 3; g.strokeRect(20, 20, W - 40, H - 40);
+      var g = cvA.getContext('2d'), W = cvA.width, H = cvA.height; g.fillStyle = '#060b1f'; g.fillRect(0, 0, W, H); g.strokeStyle = '#2c3d78'; g.lineWidth = 3; g.strokeRect(20, 20, W - 40, H - 40);
       g.fillStyle = s.doorOpen ? '#ff7a6b' : '#2c3d78'; g.fillRect(W - 24, H / 2 - 30, 8, 60);
       var by = L.cleanBlankBySource(s.cards, s.dirty);
       Object.keys(FLOOR).forEach(function (k) { var f = FLOOR[k], r = 8 + Math.sqrt(by[k] * (s.doorOpen ? 20 : 1)) * 7; var gr = g.createRadialGradient(f.x * W, f.y * H, 2, f.x * W, f.y * H, r); gr.addColorStop(0, 'rgba(255,122,107,.9)'); gr.addColorStop(1, 'rgba(255,122,107,0)'); g.fillStyle = gr; g.beginPath(); g.arc(f.x * W, f.y * H, r, 0, 7); g.fill(); g.fillStyle = '#eef2ff'; g.font = '14px system-ui'; g.textAlign = 'center'; g.fillText(f.n + ' ' + by[k].toFixed(1) + ' ng', f.x * W, f.y * H + 5); });

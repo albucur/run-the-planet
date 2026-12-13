@@ -3,6 +3,7 @@ import asyncio, json, os, sys, re
 from playwright.async_api import async_playwright
 BASE=os.environ.get('RTP_BASE','http://127.0.0.1:18931/')
 SHOTS=os.environ.get('RTP_SHOTS','/workspace/rtp-qa-m1/shots')
+RED=[(1024,690),(1180,740),(768,920)]
 os.makedirs(SHOTS,exist_ok=True)
 PAGES=['index.html','toys.html','checkrides.html','chapters/ch1/index.html',
  'chapters/ch1/f1/index.html#story','chapters/ch1/f2/index.html#story','chapters/ch1/f3/index.html#story','chapters/ch1/f4/index.html#story',
@@ -15,7 +16,7 @@ VPS=[(768,1024),(1024,768),(1180,820),(1440,900)]
 CHECK="""()=>({ov:document.documentElement.scrollWidth-document.documentElement.clientWidth,
  kerr:document.querySelectorAll('.katex-error').length, katex:document.querySelectorAll('.katex').length,
  body:document.body.innerText.length,
- small:[...document.querySelectorAll('button,a.btn,select,input,a.ctile,a.acard,[role=button]')].filter(e=>{const b=e.getBoundingClientRect();const cs=getComputedStyle(e);return b.width>0&&b.height>0&&(b.height<44||b.width<44)&&cs.display!=='none'&&cs.visibility!=='hidden'&&!['range','checkbox','radio','hidden'].includes(e.type)&&!e.closest('.katex')}).map(e=>(e.tagName+':'+(e.textContent||e.getAttribute('aria-label')||e.className||'').trim().slice(0,24)+':'+Math.round(e.getBoundingClientRect().width)+'x'+Math.round(e.getBoundingClientRect().height))).slice(0,6),
+ small:[...document.querySelectorAll('button,a.btn,a.abtn,.build-label,select,input,a.ctile,a.acard,[role=button]')].filter(e=>{const b=e.getBoundingClientRect();const cs=getComputedStyle(e);return b.width>0&&b.height>0&&(b.height<44||b.width<44)&&cs.display!=='none'&&cs.visibility!=='hidden'&&!['range','checkbox','radio','hidden'].includes(e.type)&&!e.closest('.katex')}).map(e=>(e.tagName+':'+(e.textContent||e.getAttribute('aria-label')||e.className||'').trim().slice(0,24)+':'+Math.round(e.getBoundingClientRect().width)+'x'+Math.round(e.getBoundingClientRect().height))).slice(0,6),
  clipped:[...document.querySelectorAll('h1,h2,h3,.btn,.gname,.gstate,.ct,.cn')].filter(e=>e.scrollWidth>e.clientWidth+2&&getComputedStyle(e).overflow!=='visible').map(e=>e.textContent.trim().slice(0,30)).slice(0,4)
 })"""
 def ext(u): return not (u.startswith(BASE) or u.startswith('data:') or u.startswith('blob:') or u.startswith('about:'))
@@ -39,6 +40,38 @@ async def sweep(b, mode, pages, shots):
                 await pg.screenshot(path=f"{SHOTS}/{SHOTSET[u]}-{w}x{h}{'-'+mode if mode else ''}.png", full_page=False)
         await ctx.close()
     return issues, external, loads
+
+STORYFIT_JS="""()=>{const vh=innerHeight, vw=innerWidth, R=e=>e&&e.getBoundingClientRect();
+ const bannerH=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--banner-h'))||0;
+ const hdr=R(document.querySelector('.appbar')), tabs=R(document.querySelector('.ltabs')), art=R(document.querySelector('.story img.art, .story .art')), nx=R(document.querySelector('.story-nav [data-next], .story-nav [data-done]')), pv=R(document.querySelector('.story-nav [data-prev]')), cnt=R(document.querySelector('.story-nav .cnt'));
+ const lines=[...document.querySelectorAll('.story .line')].map(R); const dlg=document.querySelector('.story .dlg');
+ const inside=r=>r&&r.top>=bannerH-1&&r.bottom<=vh+1&&r.left>=-1&&r.right<=vw+1;
+ const bad=[]; if(!inside(hdr)) bad.push('header'); if(!inside(tabs)) bad.push('tabs'); if(!inside(art)) bad.push('art'); if(!inside(nx)) bad.push('next'); if(!inside(pv)) bad.push('prev'); if(!inside(cnt)) bad.push('counter');
+ lines.forEach((r,i)=>{ if(!inside(r)) bad.push('line'+i)}); if(dlg.scrollHeight>dlg.clientHeight+1) bad.push('dlg-scroll');
+ const de=document.scrollingElement; if(de.scrollHeight>vh+1) bad.push('page-scroll '+de.scrollHeight+'>'+vh);
+ return {bad, artH:Math.round(art.height), artW:Math.round(art.width), tagIn:!!document.querySelector('.arttag')}}"""
+async def storyfit(b, vps, mode):
+    res=[]; worst={}
+    for w,h in vps:
+        ctx=await b.new_context(viewport={'width':w,'height':h}, service_workers='block', has_touch=True)
+        if mode: await ctx.add_init_script("try{sessionStorage.setItem('rtp.mode','%s')}catch(e){}"%mode)
+        pg=await ctx.new_page(); errs=[]
+        pg.on('pageerror', lambda e: errs.append(str(e)[:120])); pg.on('console', lambda m: errs.append(m.text[:120]) if m.type=='error' else None)
+        steps=0; fails=[]; minArt=9999
+        for n in (1,2,3,4):
+            await pg.goto(BASE+f'chapters/ch1/f{n}/index.html#story'); await pg.wait_for_timeout(350)
+            await pg.evaluate("RTPStory&&0; ")
+            cnt=await pg.evaluate("RTP_CH1_DATA.story[%d].length"%n)
+            # restart at step 0
+            await pg.evaluate("localStorage.removeItem('rtp.ui.v1')"); await pg.goto(BASE+f'chapters/ch1/f{n}/index.html#story'); await pg.wait_for_timeout(350)
+            for k in range(cnt):
+                await pg.wait_for_timeout(60)
+                r=await pg.evaluate(STORYFIT_JS); steps+=1; minArt=min(minArt,r['artH'])
+                if r['bad'] or not r['tagIn']: fails.append(f"I.{n} step {k+1}: {r['bad']}")
+                if k<cnt-1: await pg.click('[data-next]')
+        res.append(f"  {w}x{h} {mode or 'student'}: {steps} story steps, failures {len(fails)} {fails[:3]}, min art height {minArt}px, errors {errs[:2]}")
+        await ctx.close()
+    return res
 async def flows(b):
     out=[]; ctx=await b.new_context(viewport={'width':1180,'height':820}, service_workers='block', has_touch=True)
     pg=await ctx.new_page(); errs=[]
@@ -140,16 +173,18 @@ async def offline(b):
     out=[]; ctx=await b.new_context(viewport={'width':1180,'height':820}); pg=await ctx.new_page(); errs=[]
     extreq=set(); pg.on('request', lambda r: extreq.add(r.url) if ext(r.url) else None)
     pg.on('pageerror', lambda e: errs.append(str(e)[:150]))
+    await pg.goto(BASE+'sw.js'); await pg.evaluate("caches.open('rtp-v1').then(c=>c.put('/old.txt', new Response('old')))")
     await pg.goto(BASE+'index.html'); 
     await pg.evaluate("navigator.serviceWorker.ready.then(()=>true)")
     await pg.wait_for_timeout(2500)
-    info=await pg.evaluate("""async()=>{const ks=await caches.keys(); const c=await caches.open('rtp-v1'); const n=(await c.keys()).length; return {keys:ks,n, ctrl:!!navigator.serviceWorker.controller}}""")
+    info=await pg.evaluate("""async()=>{const ks=await caches.keys(); const c=await caches.open('rtp-v1.1'); const n=(await c.keys()).length; return {keys:ks,n, ctrl:!!navigator.serviceWorker.controller}}""")
     if not info['ctrl']:
         await pg.reload(); await pg.wait_for_timeout(800)
         info['ctrl_after_reload']=await pg.evaluate("!!navigator.serviceWorker.controller")
     pre=await pg.evaluate("fetch('sw.js').then(r=>r.text())")
     PRE=re.findall(r'"([^"]+)"', pre.split('const PRE = [')[1].split('];')[0])
-    missing=await pg.evaluate("""async(P)=>{const c=await caches.open('rtp-v1'); const m=[]; for(const u of P){ if(!(await c.match(new URL(u,location.href).href,{ignoreSearch:true}))) m.push(u);} return m}""", PRE)
+    missing=await pg.evaluate("""async(P)=>{const c=await caches.open('rtp-v1.1'); const m=[]; for(const u of P){ if(!(await c.match(new URL(u,location.href).href,{ignoreSearch:true}))) m.push(u);} return m}""", PRE)
+    out.append(f"OLD CACHE rtp-v1 deleted on activate: {'rtp-v1' not in info['keys']} (keys {info['keys']})")
     out.append(f"SW caches {info}; precache list {len(PRE)} entries; missing from cache: {missing}")
     await ctx.set_offline(True)
     fails=[]; nsw=0; ntot=0
@@ -182,6 +217,10 @@ async def main():
             print(f"SWEEP page loads: {l1+l2+l3} ({len(PAGES)} student pages + 5 prof + 3 demo, x4 viewports)")
             print("SWEEP issues:", len(i1+i2+i3)); [print('  '+x) for x in (i1+i2+i3)]
             print("SWEEP external requests:", sorted(e1|e2|e3) or 0)
+        if 'storyfit' in which:
+            print('STORYFIT (header, tab row, art bottom edge, every dialogue line, prev/next, counter all inside the viewport; no page scroll):')
+            for mode in ['','prof']:
+                for x in await storyfit(b, VPS+RED, mode): print(x)
         if 'flows' in which:
             for x in await flows(b): print(x)
         if 'offline' in which:

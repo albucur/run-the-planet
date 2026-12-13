@@ -51,7 +51,8 @@
     var r = anchor.getBoundingClientRect(), w = tipEl.offsetWidth; tipEl.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left)) + 'px'; tipEl.style.top = (r.bottom + 6) + 'px';
     setTimeout(function () { document.addEventListener('click', function k(ev) { if (tipEl && !tipEl.contains(ev.target)) { tipEl.remove(); tipEl = null; document.removeEventListener('click', k); } }); }, 0);
   }
-  function toggleHTML() { var m = S.scmode(); return '<div class="row" role="group" aria-label="Manual depth"><button class="btn' + (m === 'lite' ? ' sel' : '') + '" data-mode="lite" aria-pressed="' + (m === 'lite') + '">LITE MANUAL</button><button class="btn' + (m === 'deep' ? ' sel' : '') + '" data-mode="deep" aria-pressed="' + (m === 'deep') + '">DEEP MANUAL</button></div>'; }
+  function ic(n) { return root.RTPIcons ? root.RTPIcons.i(n) : ''; }
+  function toggleHTML() { var m = S.scmode(); return '<div class="row" role="group" aria-label="Manual depth"><button class="btn' + (m === 'lite' ? ' sel' : '') + '" data-mode="lite" aria-pressed="' + (m === 'lite') + '">' + ic('manual') + 'LITE MANUAL</button><button class="btn' + (m === 'deep' ? ' sel' : '') + '" data-mode="deep" aria-pressed="' + (m === 'deep') + '">' + ic('chapter') + 'DEEP MANUAL</button></div>'; }
   function wireToggle(box, rerender) { box.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-mode]'); if (!b) return; S.scmode(b.getAttribute('data-mode')); rerender(); }); }
   /* ---------- math tools ---------- */
   var TOOL = {
@@ -59,7 +60,7 @@
     log: { title: 'log: counting powers', min: 1, max: 1000, v: 8, label: 'y', log: true, draw: function (g, W, H, y) { axes(g, W, H, 0, 10, 0, 1000); curve(g, W, H, 0, 10, 0, 1000, function (x) { return Math.pow(2, x); }, '#5fd1c8'); dot(g, W, H, 0, 10, 0, 1000, Math.log2(y), y); return '\\(\\log_2 ' + y.toFixed(1) + ' = ' + Math.log2(y).toFixed(3) + '\\) doublings; \\(\\log_{10} ' + y.toFixed(1) + ' = ' + Math.log10(y).toFixed(3) + '\\) powers of ten.'; } },
     sqrt: { title: 'Square root', min: 0, max: 100, v: 25, label: 't', draw: function (g, W, H, t) { axes(g, W, H, 0, 100, 0, 10); curve(g, W, H, 0, 100, 0, 10, Math.sqrt, '#f2a93b'); dot(g, W, H, 0, 100, 0, 10, t, Math.sqrt(t)); if (4 * t <= 100) dot(g, W, H, 0, 100, 0, 10, 4 * t, Math.sqrt(4 * t)); return '\\(\\sqrt{' + t.toFixed(1) + '} = ' + Math.sqrt(t).toFixed(3) + '\\). Four times the time, \\(\\sqrt{' + (4 * t).toFixed(1) + '} = ' + (2 * Math.sqrt(t)).toFixed(3) + '\\): twice as deep.'; } }
   };
-  function axes(g, W, H) { g.fillStyle = '#081030'; g.fillRect(0, 0, W, H); g.strokeStyle = '#2c3d78'; g.lineWidth = 1; g.strokeRect(30, 8, W - 38, H - 28); }
+  function axes(g, W, H) { g.fillStyle = '#060b1f'; g.fillRect(0, 0, W, H); g.strokeStyle = '#2c3d78'; g.lineWidth = 1; g.strokeRect(30, 8, W - 38, H - 28); }
   function px(W, a, b, x) { return 30 + (x - a) / (b - a) * (W - 38); } function py(H, c, d, y) { return H - 20 - (y - c) / (d - c) * (H - 28); }
   function curve(g, W, H, a, b, c, d, f, col) { g.strokeStyle = col; g.lineWidth = 2.5; g.beginPath(); for (var i = 0; i <= 200; i++) { var x = a + (b - a) * i / 200, y = Math.min(d * 1.2, f(x)); i ? g.lineTo(px(W, a, b, x), py(H, c, d, y)) : g.moveTo(px(W, a, b, x), py(H, c, d, y)); } g.stroke(); }
   function dot(g, W, H, a, b, c, d, x, y) { g.fillStyle = '#ff7a6b'; g.beginPath(); g.arc(px(W, a, b, x), py(H, c, d, Math.min(y, d)), 8, 0, 7); g.fill(); }
@@ -85,7 +86,7 @@
     draw();
   }
   function fButton() {
-    if (document.querySelector('.fbtn')) return; var b = document.createElement('button'); b.className = 'btn fbtn'; b.setAttribute('aria-label', 'Math tools'); b.innerHTML = 'ƒ'; document.body.appendChild(b);
+    if (document.querySelector('.fbtn')) return; var b = document.createElement('button'); b.className = 'btn fbtn'; b.setAttribute('aria-label', 'Math tools'); b.innerHTML = ic('fx'); document.body.appendChild(b);
     b.onclick = function () { var m = document.querySelector('.fmenu'); if (m) { m.remove(); return; } m = document.createElement('div'); m.className = 'card fmenu'; m.style.cssText = 'position:fixed;left:10px;bottom:64px;z-index:801;display:flex;flex-direction:column;gap:6px'; m.innerHTML = '<button class="btn" data-t="ln">e and ln</button><button class="btn" data-t="log">log</button><button class="btn" data-t="sqrt">√ square root</button>'; document.body.appendChild(m); m.onclick = function (e) { var t = e.target.getAttribute('data-t'); if (t) { openTool(t); m.remove(); } }; };
   }
   root.RTPDeck = { cards: cards, byId: byId, unlocked: unlocked, cardHTML: cardHTML, render: render, wire: wire, toggleHTML: toggleHTML, wireToggle: wireToggle, openTool: openTool, fButton: fButton, tip: tip };

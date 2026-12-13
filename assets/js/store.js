@@ -4,7 +4,7 @@
   var KEY = 'rtp.v1', UI = 'rtp.ui.v1', SC = 'rtp.scmode';
   var REQ = { 1: [1, 2, 3, 4] };
   var EXPERT = 'STORM MODE';
-  var RTP_BUILD = 'v1';
+  var RTP_BUILD = 'v1.1';
   root.RTP_BUILD = RTP_BUILD;
   function ls() { try { return root.localStorage; } catch (e) { return null; } }
   function blank() { return { v: 1, ch: {} }; }

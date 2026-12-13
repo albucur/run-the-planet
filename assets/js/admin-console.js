@@ -1,6 +1,7 @@
 /* Professor console: decode save codes, view progress tables, heavy-math quick index (Alex only). */
 (function (root) {
   'use strict';
+  function ic(n) { return root.RTPIcons ? root.RTPIcons.i(n) : ''; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function table(save) {
     var h = '';
@@ -13,8 +14,9 @@
   }
   function init() {
     var box = document.getElementById('console'); if (!box) return;
-    if (!(root.RTPAdmin && root.RTPAdmin.isProf())) { box.innerHTML = '<div class="card"><h2>Professor console</h2><p>Long-press the <b>build v1</b> label for 3 seconds and enter the Professor passcode to open the console.</p></div>'; return; }
-    box.innerHTML = '<div class="card"><h2>Decode a save code</h2><textarea id="code" class="num" style="min-height:90px" placeholder="RTP1.…"></textarea><div class="row" style="margin:8px 0"><button class="btn primary" id="dec">DECODE</button><button class="btn" id="mine">THIS DEVICE</button></div><div id="out"></div></div>' +
+    if (root.RTPChrome) root.RTPChrome.set({ back: { href: (root.RTP_BASE || '') + 'index.html', label: '← CONTROL' }, kicker: 'PROFESSOR MODE', title: 'Console', home: false });
+    if (!(root.RTPAdmin && root.RTPAdmin.isProf())) { box.innerHTML = '<div class="card"><h2>Professor console</h2><p>Long-press the <b>build ' + (root.RTP_BUILD || '') + '</b> label for 3 seconds and enter the Professor passcode to open the console.</p></div>'; return; }
+    box.innerHTML = '<div class="card"><h2>' + ic('decode') + ' Decode a save code</h2><textarea id="code" class="num" style="min-height:90px" placeholder="RTP1.…"></textarea><div class="row" style="margin:8px 0"><button class="btn primary" id="dec">' + ic('decode') + 'DECODE</button><button class="btn" id="mine">' + ic('save') + 'THIS DEVICE</button></div><div id="out"></div></div>' +
       '<div class="card" style="margin-top:14px"><h2>Heavy-Math Quick Index (Alex only)</h2><div id="heavy"></div></div>';
     var out = document.getElementById('out');
     document.getElementById('dec').onclick = function () { var r = root.RTPSave.decode(document.getElementById('code').value); out.innerHTML = r.ok ? '<p class="small muted">Saved ' + new Date(r.t * 1000).toLocaleString() + '</p>' + table(r.save) : '<div class="feedback bad">' + esc(r.err) + '</div>'; };

@@ -16,6 +16,7 @@ Read this first if you are picking up the project with no prior context. Then re
   - `v1/rtp-v1-build-src-*.tar.gz`: full source snapshot of the box working copy (includes refs, tools, art sheets)
   - `v1-wip-20261213-0222/`: the 2:22 AM ET pause snapshot
   - `art/`, `ch1-plan/`, `docs/`, `m0/`: art masters, plan sources and the M0 proposal
+- v1.1 archive: `v1.1/site-v1.1-overlay.tar.gz` (+ sha256, manifest) and `v1.1/rtp-v1.1-build-src-*.tar.gz`
 - Box working copy: `/workspace/rtp-v1-build/`
 
 ## 3. Architecture
@@ -25,7 +26,7 @@ Read this first if you are picking up the project with no prior context. Then re
 - **Save codes** (`save.js`, `savepanel.js`) take the form `RTP1.<base64url JSON>.<crc6>`. Restore merges the best of both saves and can be undone.
 - **Passcodes** (`admin.js`): stored only as SHA-256 hashes (`PROF_HASH`, `DEMO_HASH`) and checked with `crypto.subtle`, which needs https or localhost, with exponential back-off. To change a passcode, hash it locally (`printf '%s' 'NEWCODE' | sha256sum`) and replace the hash. **Never write the plaintext into any file, commit or chat.**
 - **Math typesetting:** KaTeX **0.19.1** + mhchem, vendored in `assets/vendor/katex/` (pinned version in `VERSION`). There are zero CDN calls.
-- **Offline:** `sw.js` uses `const CACHE = 'rtp-v1'`, a full precache of every shipped runtime file (134 entries), and stale-while-revalidate. Media under `/video/` and `/audio/` is never cached. **Bump CACHE and regenerate the PRE list for every release.**
+- **Offline:** `sw.js` uses `const CACHE = 'rtp-v1.1'`, a full precache of every shipped runtime file (135 entries; regenerate with python3 tools/gen_sw.py rtp-v1.x), and stale-while-revalidate. Media under `/video/` and `/audio/` is never cached. **Bump CACHE and regenerate the PRE list for every release.**
 - **Determinism:** all toy, survey and checkride randomness comes from seeded mulberry32 (`RTP_CH1.rng`).
 - **Heavy math:** checkride items needing logs, exponentials, powers of ten or multi-step algebra carry `heavy: 1` and a `heavyNote` in `chapters/ch1/ride-data.js`. These are never rendered to Avram. They appear only in the Professor console's Heavy-Math Quick Index (15 items in Chapter I).
 - **Test hooks** (used by the QA scripts and Professor SHOW ANSWERS): `RTP_TOY_COOLING`, `RTP_TOY_HALFLIFE` (mission, solve, read, set...), `RTP_SURVEY_I1..I4`, `RTP_RIDE` (draw, start, solveCurrent, next, state), `RTP_SPLASH`, `RTPStore`, `RTPSave`.
@@ -65,6 +66,11 @@ Kept on the box and in the store but **not shipped**: `refs/` (Avram likeness re
 Build and QA only on the box. The publishing agent only publishes verified archives. Work in conservative milestones, each saved as a numbered archive with its SHA-256. Keep STATUS, HANDOVER and README current. No credentials anywhere. Toys must be challenging. Heavy math is flagged in data only. Typesetting is offline (zero CDN). Use the BONUS: cue only, never phrasing that labels material as off-syllabus (see the ledger). Facts and agency, no doom, no partisan policy. For analogies, ice hockey and video games come first.
 
 ## 7. Current state and roadmap
-- **v1 (M1)** is packed and verified on the box (see STATUS.md). Not yet published.
+- **v1 (M1)** is published. **v1.1** (layout and navigation revision) is packed and verified on the box (see STATUS.md) and not yet published.
 - Next: M2, Chapter II *The Engine Room* (core & dynamo), with the same pattern: script and checkride plan approval, art, toys, Field Surveys, checkride, gates, archive.
 - Open items: `docs/PATCH-LIST.md`.
+
+## v1.1 layout notes
+- `assets/js/chrome.js` builds the header on every page (`RTPChrome.set({back,kicker,title,home})`); `assets/js/icons.js` is the only icon source (`RTPIcons.i(name)`).
+- Story fit: `.lessonwrap.is-story` + `--story-h` (svh based) in `rtp.css`; `RTPStory.fit()` sets `--dlg-h` in portrait. Test hooks kept: `data-next`, `data-prev`, `data-done`, `.story-nav .dots i`.
+- New gate: `python3 tests/qa_m1.py storyfit`.

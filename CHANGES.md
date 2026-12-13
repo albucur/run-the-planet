@@ -1,5 +1,25 @@
 # CHANGES
 
+## v1.1: layout and navigation revision, Sun Dec 13, 2026 (America/New_York)
+
+Alex's iPad review of v1 asked for two things: every story panel and its text must fit on one iPad screen with the heading and buttons visible, and the navigation must match the Keep It Alive "Oil and Water" lesson (on a dark background, not white).
+
+**Changed**
+- **Story fits one screen, no scrolling.** The art is now sized from the visible viewport height (`100svh` with a `100vh` fallback), not a fixed width. On every step the app bar, the five-tab row, the full art panel, the dialogue and the back / next buttons are inside the viewport at 768x1024, 1024x768, 1180x820, 1440x900 and the reduced heights 1024x690, 1180x740, 768x920 (checked on all 33 story steps, student and Professor mode).
+- **Oil-and-Water navigation on every lesson page.** Dark navy header with a "← CHAPTER I" back link, a teal monospace kicker ("I.1 · CHAPTER I · HOW OLD, HOW HOT?"), a large white uppercase title and "build v1.1" in teal at the right. Under it a full-width row of five icon tabs (STORY, TOY, PLANET MANUAL, FIELD SURVEY, FIRMWARE NOTES); the active tab is a filled dark rounded pill. The story is art on the left (about 58%, rounded, panel tag at top-left) with a monospace caption card and rounded dialogue cards (small coloured speaker name over the line) on the right; in portrait the dialogue sits under the art. Under the art: a square back button, a dots row, a dark square next button and a "1 / N" counter.
+- **One shared header on every page** (hub, chapter, indexes, planet manual, core samples, checkride, Professor console), so the build label no longer floats over content (v1 patch-list item 4 is closed).
+- **One shared inline-SVG icon set** (`assets/js/icons.js`, same stroke style and size everywhere, no external requests): the same icon for the same concept in the lesson tabs, hub shortcuts, toys and checkrides indexes, planet manual, core samples, save/restore and the Professor console.
+- **Navy palette as app-wide CSS variables** (`--bg --bg2 --card --card2 --ink --dim --gold --blue ...`, from the Lyceum navy). Body text contrast is at least 6.3:1 on every surface (WCAG AA needs 4.5:1). Dark mode is kept; the existing art is unchanged apart from the item below.
+- Service worker `rtp-v1.1`: full precache (135 entries, adds `assets/js/chrome.js`), old `rtp-*` caches deleted on activate (tested: a seeded `rtp-v1` cache is gone after activation).
+
+**Art audit (canon: only Avram has blue hair)**
+- All 40 story panels, 7 cast portraits and the hub/toy/manual art were viewed. One offender: **assets/art/ch1/p9.jpg (panel I.2-P1)**, where Rox was drawn with blue hair. Regenerated from the Rox cast sheet with her canonical dark hair, same composition and style, Avram and Dusty unchanged. Before/after: `/workspace/rtp-v1-build-shots-v1.1/art-audit/`.
+- Not shipped: the working sheets in `tools/sheets` still contain the old blue-haired Rox; do not reuse them.
+
+**Unchanged:** all content, toys, checkrides, answer keys, save codes (storage key `rtp.v1` kept so v1 saves restore), Professor/Demo logic.
+
+**Deleted v1 files:** none (see the release manifest diff in STATUS.md).
+
 ## v1: Milestone 1 (core engine + Chapter I), packed Sun Dec 13, 2026 10:57 AM EST
 
 **New**

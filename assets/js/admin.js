@@ -44,6 +44,7 @@
     tryPass('demo', v).then(function (r) { if (r.ok) location.reload(); });
   }
   var banner;
+  function ic(n) { return root.RTPIcons ? root.RTPIcons.i(n) : ''; }
   function setBannerH() { var h = banner && !banner.hidden ? banner.getBoundingClientRect().height : 0; document.documentElement.style.setProperty('--banner-h', Math.round(h) + 'px'); }
   function buildBanner() {
     banner = el('<div class="banner" role="status" hidden></div>');
@@ -51,7 +52,7 @@
     var m = mode();
     if (m) {
       banner.innerHTML = '<span>' + (m === 'prof' ? 'PROFESSOR MODE' : 'DEMO MODE') + ' · read-only · everything unlocked</span><span style="flex:1"></span>' +
-        '<button class="btn" data-ans hidden>SHOW ANSWERS</button>' + (m === 'prof' ? '<a class="btn" href="' + BASE + 'admin/index.html">CONSOLE</a>' : '') + '<button class="btn" data-exit>EXIT</button>';
+        '<button class="btn" data-ans hidden>' + ic('answers') + 'SHOW ANSWERS</button>' + (m === 'prof' ? '<a class="btn" href="' + BASE + 'admin/index.html">' + ic('admin') + 'CONSOLE</a>' : '') + '<button class="btn" data-exit>' + ic('exit') + 'EXIT</button>';
       banner.hidden = false;
       banner.querySelector('[data-exit]').onclick = function () { setMode(''); location.reload(); };
       banner.querySelector('[data-ans]').onclick = function () { if (root.RTPProfAnswers) root.RTPProfAnswers.open(); };
@@ -62,7 +63,7 @@
   function showAnswersButton(on) { if (!banner) return; var b = banner.querySelector('[data-ans]'); if (b) b.hidden = !on; setBannerH(); }
   function buildLabel() {
     var b = document.querySelector('.build-label');
-    if (!b) { b = el('<div class="build-label" aria-label="build v1">build ' + (root.RTP_BUILD || 'v1') + '</div>'); document.body.appendChild(b); }
+    if (!b) { b = el('<div class="build-label fixed" aria-label="build ' + (root.RTP_BUILD || '') + '">build ' + (root.RTP_BUILD || '') + '</div>'); document.body.appendChild(b); }
     var t = null, x0 = 0, y0 = 0;
     function cancel() { if (t) clearTimeout(t); t = null; b.classList.remove('holding'); }
     b.addEventListener('pointerdown', function (e) { x0 = e.clientX; y0 = e.clientY; b.classList.add('holding'); t = setTimeout(function () { cancel(); if (mode() === 'prof') location.href = BASE + 'admin/index.html'; else askPass('prof'); }, 3000); });
