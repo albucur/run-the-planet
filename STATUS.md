@@ -66,3 +66,9 @@ See `docs/PATCH-LIST.md` (I.4 M4 STORM MODE balance, badge overlap, and the item
 - [ ] ROX ASKS checkride Tier 1: watch the deep-time spiral splash, answer with units
 - [ ] CORE SAMPLES archive, ALL TOYS, ALL CHECKRIDES
 - [ ] Airplane mode after one visit: reload the hub and a lesson
+
+## v1.1 publish
+- **Date:** Sun Dec 13, 2026 2:00 PM ET
+- **Backup branch:** `backup/main-5dbb208` (pre-publish HEAD `5dbb2085bb067e86ce17c4c93e94d7ddff15950c`)
+- **Publish commit:** `2674988aa3c6fa719a63e24cd287acedaa176e1e` on `origin/main`
+- **Archive SHA-256:** `1c242f13437879c030f1c473dad7ff9ca71ba84dc2135186c9a27111a131558d` (`site-v1.1-overlay.tar.gz`, 154 files)
