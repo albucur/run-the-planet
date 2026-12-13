@@ -1,13 +1,33 @@
 # STATUS: Run the Planet
 
-**Updated:** Sun Dec 13, 2026 (ET) · **Build:** v1.1 (Milestone 1 layout and navigation revision; v1 content unchanged) · **Owner:** Alex Bucur
+**Updated:** Sun Dec 13, 2026 (ET) · **Build:** v1.1.1 (Demo passcode set; v1.1 layout unchanged) · **Owner:** Alex Bucur
 
 ## What's live
-- **v1.1 is packed and verified on the box and NOT published** (instruction: no GitHub publish). v1 is live on main of albucur/run-the-planet (GitHub Pages).
+- **v1.1 is live** on main of albucur/run-the-planet (see the v1.1 publish entry at the bottom). **v1.1.1 is packed and verified on the box and NOT published.**
 - Pre-publish history of v1, kept for reference:
 - Nothing yet. As of 10:45 AM ET Dec 13, 2026, both https://github.com/albucur/run-the-planet and https://albucur.github.io/run-the-planet/index.html returned 404.
 - v1 is **packed and verified on the box** and is ready for the publish job (Ledger Standing Rule 2).
 - Repo main sha: n/a (repo not created yet). The publish follow-up commit records it here.
+
+## v1.1.1 release archive (persistent store)
+- `/cursor/stores/store-f63de6c8-3f6d-436c-a7a7-76cf1e6a5278/backups/run-the-planet/v1.1.1/site-v1.1.1-overlay.tar.gz` (+ `.sha256`, `.manifest.txt`). Overlay on top of v1.1 on main.
+- Same include/exclude rules (no `refs/`). Deleted v1.1 files: none.
+
+## v1.1.1 changes
+- Demo passcode: placeholder hash replaced by the SHA-256 of the passcode Alex chose. Only the hex hash is stored. Input is hashed exactly as typed (no trimming or case folding), so it must be typed in lowercase with no spaces. Capitalized or space-padded input is rejected.
+- Professor passcode stays a placeholder (deferred by Alex).
+- Build label `build v1.1.1`; service worker `rtp-v1.1.1` (old `rtp-*` caches deleted on activate).
+- New Playwright check `python3 tests/qa_m1.py demopass` (passcode supplied via `RTP_DEMO_PASS`, never written in the test).
+
+## v1.1.1 verification (box, Sun Dec 13, 2026 ET)
+| Gate | Result |
+|---|---|
+| Answer gate | 260 checks, 260 passed, 0 failed; EXIT 0 |
+| Story-fit | 33 steps x 7 viewports x student/Professor: 0 failures |
+| Sweep | 132 page loads: 0 issues, 0 external requests |
+| smoke / flow | ALL CLEAN; flows pass, 0 page errors |
+| Demo passcode check | 5/5 passed: the chosen passcode unlocks Demo (button and `?demo=` link); wrong and empty passcodes do not; admin locked for a student |
+| Offline | `rtp-v1.1.1` controls the page; 135/135 precached; 25/25 views offline; old `rtp-v1` and `rtp-v1.1` caches deleted |
 
 ## v1.1 release archive (persistent store)
 - `/cursor/stores/store-f63de6c8-3f6d-436c-a7a7-76cf1e6a5278/backups/run-the-planet/v1.1/site-v1.1-overlay.tar.gz` (+ `.sha256`, `.manifest.txt`). Overlay on top of v1 on main: extract over the repo root.
@@ -49,9 +69,9 @@
 | Visual review (v1) | Screenshots of the hub, Chapter I, lessons, toys, Field Survey, manual, checkride, archive, admin and indexes at 768×1024 and 1180×820 reviewed once; no layout or art defects needing a fix |
 
 ## Waiting on Alex
-1. **Passcodes:** choose the Professor and Demo passcodes. Their SHA-256 hashes replace the placeholders in `assets/js/admin.js`. Until then, Professor/Demo mode can't be unlocked live.
-2. **refs/:** confirm that Avram's likeness refs stay out of the public repo (the v1 overlay omits `refs/`).
-3. **Publish go-ahead** per Standing Rule 2.
+1. **Passcodes:** the Demo passcode is set in v1.1.1 (only its SHA-256 hash is stored). The Professor passcode is still a placeholder: Alex deferred it because there are no saved games or scores to review yet, so Professor mode can't be unlocked live.
+2. **refs/:** Alex is OK keeping `refs/` out of the public repo for now (he plans to make the repos private later). Overlays keep omitting `refs/`.
+3. **Publish go-ahead** per Standing Rule 2 (v1.1.1 not published).
 
 ## Open questions / patch list
 See `docs/PATCH-LIST.md` (I.4 M4 STORM MODE balance, badge overlap, and the items above).

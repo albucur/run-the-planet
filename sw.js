@@ -1,5 +1,5 @@
 /* Run the Planet service worker: full precache, stale-while-revalidate. Media under /video/ and /audio/ is never cached. */
-const CACHE = 'rtp-v1.1';
+const CACHE = 'rtp-v1.1.1';
 const PRE = [
   "./",
   "admin/index.html",

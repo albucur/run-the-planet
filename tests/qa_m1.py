@@ -173,18 +173,18 @@ async def offline(b):
     out=[]; ctx=await b.new_context(viewport={'width':1180,'height':820}); pg=await ctx.new_page(); errs=[]
     extreq=set(); pg.on('request', lambda r: extreq.add(r.url) if ext(r.url) else None)
     pg.on('pageerror', lambda e: errs.append(str(e)[:150]))
-    await pg.goto(BASE+'sw.js'); await pg.evaluate("caches.open('rtp-v1').then(c=>c.put('/old.txt', new Response('old')))")
+    await pg.goto(BASE+'sw.js'); await pg.evaluate("Promise.all([caches.open('rtp-v1').then(c=>c.put('/old.txt', new Response('old'))),caches.open('rtp-v1.1').then(c=>c.put('/old2.txt', new Response('old')))])")
     await pg.goto(BASE+'index.html'); 
     await pg.evaluate("navigator.serviceWorker.ready.then(()=>true)")
     await pg.wait_for_timeout(2500)
-    info=await pg.evaluate("""async()=>{const ks=await caches.keys(); const c=await caches.open('rtp-v1.1'); const n=(await c.keys()).length; return {keys:ks,n, ctrl:!!navigator.serviceWorker.controller}}""")
+    info=await pg.evaluate("""async()=>{const ks=await caches.keys(); const c=await caches.open('rtp-v1.1.1'); const n=(await c.keys()).length; return {keys:ks,n, ctrl:!!navigator.serviceWorker.controller}}""")
     if not info['ctrl']:
         await pg.reload(); await pg.wait_for_timeout(800)
         info['ctrl_after_reload']=await pg.evaluate("!!navigator.serviceWorker.controller")
     pre=await pg.evaluate("fetch('sw.js').then(r=>r.text())")
     PRE=re.findall(r'"([^"]+)"', pre.split('const PRE = [')[1].split('];')[0])
-    missing=await pg.evaluate("""async(P)=>{const c=await caches.open('rtp-v1.1'); const m=[]; for(const u of P){ if(!(await c.match(new URL(u,location.href).href,{ignoreSearch:true}))) m.push(u);} return m}""", PRE)
-    out.append(f"OLD CACHE rtp-v1 deleted on activate: {'rtp-v1' not in info['keys']} (keys {info['keys']})")
+    missing=await pg.evaluate("""async(P)=>{const c=await caches.open('rtp-v1.1.1'); const m=[]; for(const u of P){ if(!(await c.match(new URL(u,location.href).href,{ignoreSearch:true}))) m.push(u);} return m}""", PRE)
+    out.append(f"OLD CACHES rtp-v1 and rtp-v1.1 deleted on activate: {'rtp-v1' not in info['keys'] and 'rtp-v1.1' not in info['keys']} (keys {info['keys']})")
     out.append(f"SW caches {info}; precache list {len(PRE)} entries; missing from cache: {missing}")
     await ctx.set_offline(True)
     fails=[]; nsw=0; ntot=0
@@ -206,6 +206,47 @@ async def offline(b):
     out.append(f"OFFLINE: {len(PAGES)} pages, failures {fails or 0}; responses {ntot}, from SW {nsw}; mhchem/fonts {ce}; page errors {errs}")
     out.append(f"External requests during online+offline run: {sorted(extreq) or 0}")
     await ctx.close(); return out
+
+async def demopass(b):
+    # The Demo passcode is never written in this file: it is supplied in RTP_DEMO_PASS (the QA runner sets it).
+    pw=os.environ.get('RTP_DEMO_PASS')
+    if not pw: return ['DEMO PASSCODE CHECK skipped: set RTP_DEMO_PASS']
+    out=[]; res=[]
+    async def attempt(pg, text):
+        await pg.goto(BASE+'index.html'); await pg.wait_for_timeout(300)
+        await pg.click('[data-demo-btn]'); await pg.wait_for_timeout(200)
+        await pg.fill('.modal input[type=password]', text); await pg.press('.modal input[type=password]', 'Enter'); await pg.wait_for_timeout(900)
+        return await pg.evaluate("sessionStorage.getItem('rtp.mode')")
+    async def fresh():
+        ctx=await b.new_context(viewport={'width':1024,'height':768}, service_workers='block'); pg=await ctx.new_page(); return ctx, pg
+    # right passcode
+    ctx,pg=await fresh(); m=await attempt(pg,pw)
+    banner=await pg.evaluate("(document.querySelector('.banner')&&!document.querySelector('.banner').hidden)?document.querySelector('.banner').innerText.slice(0,40):''")
+    await pg.goto(BASE+'admin/index.html'); await pg.wait_for_timeout(300)
+    res.append(('exact passcode unlocks Demo', m=='demo' and 'DEMO MODE' in banner, f"mode={m} banner={banner!r}"))
+    await ctx.close()
+    # wrong passcode
+    ctx,pg=await fresh(); m=await attempt(pg,pw+'x')
+    fb=await pg.evaluate("(document.querySelector('.modal .feedback')||{}).textContent||''")
+    res.append(('wrong passcode does not unlock', m is None and 'Not accepted' in fb, f"mode={m} feedback={fb!r}"))
+    await ctx.close()
+    # empty
+    ctx,pg=await fresh(); m=await attempt(pg,'')
+    res.append(('empty passcode does not unlock', m is None, f"mode={m}"))
+    await ctx.close()
+    # Professor placeholder must not be openable with the Demo passcode... (Professor console stays locked for a student)
+    ctx,pg=await fresh(); await pg.goto(BASE+'admin/index.html'); await pg.wait_for_timeout(300)
+    res.append(('admin page locked for a student', 'Long-press' in await pg.inner_text('main'), ''))
+    await ctx.close()
+    # variants: normalization is not applied by the app; report behaviour
+    for label,v in [('capitalized variant', pw.capitalize()), ('space-padded variant', ' '+pw+' ')]:
+        ctx,pg=await fresh(); m=await attempt(pg,v); out.append(f"  info: {label} -> mode={m}"); await ctx.close()
+    # magic link ?demo=
+    ctx,pg=await fresh(); await pg.goto(BASE+'index.html?demo='+pw); await pg.wait_for_timeout(1200)
+    m=await pg.evaluate("sessionStorage.getItem('rtp.mode')"); res.append(('?demo= link unlocks Demo', m=='demo', f"mode={m}")); await ctx.close()
+    for n,ok,info in res: out.append(f"  {'PASS' if ok else 'FAIL'} {n} ({info})")
+    out.insert(0, f"DEMO PASSCODE CHECK: {sum(1 for r in res if r[1])}/{len(res)} passed")
+    return out
 async def main():
     which=sys.argv[1:] or ['sweep','flows','offline']
     async with async_playwright() as p:
@@ -221,6 +262,8 @@ async def main():
             print('STORYFIT (header, tab row, art bottom edge, every dialogue line, prev/next, counter all inside the viewport; no page scroll):')
             for mode in ['','prof']:
                 for x in await storyfit(b, VPS+RED, mode): print(x)
+        if 'demopass' in which:
+            for x in await demopass(b): print(x)
         if 'flows' in which:
             for x in await flows(b): print(x)
         if 'offline' in which:

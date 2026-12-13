@@ -1,5 +1,11 @@
 # CHANGES
 
+## v1.1.1: Demo passcode, Sun Dec 13, 2026 (America/New_York)
+- Demo passcode set to the one Alex chose; only its SHA-256 hash is stored in `assets/js/admin.js`. Input is hashed exactly as typed.
+- Professor passcode stays a placeholder (deferred by Alex).
+- Build label `build v1.1.1`; service worker `rtp-v1.1.1`.
+- New check `tests/qa_m1.py demopass`.
+
 ## v1.1: layout and navigation revision, Sun Dec 13, 2026 (America/New_York)
 
 Alex's iPad review of v1 asked for two things: every story panel and its text must fit on one iPad screen with the heading and buttons visible, and the navigation must match the Keep It Alive "Oil and Water" lesson (on a dark background, not white).

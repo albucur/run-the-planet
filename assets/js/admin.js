@@ -1,10 +1,10 @@
 /* Professor Mode / Demo Mode, banner offset, return navigation.
-   Passcodes are stored ONLY as SHA-256 hashes (checked with crypto.subtle). The hashes below are placeholders until
-   Alex sets real passcodes (see HANDOVER: replace PROF_HASH / DEMO_HASH with the SHA-256 of the chosen passcodes). */
+   Passcodes are stored ONLY as SHA-256 hashes (checked with crypto.subtle). DEMO_HASH is the real Demo passcode hash (v1.1.1);
+   PROF_HASH is still a placeholder (deferred by Alex). Input is hashed exactly as typed (no trim, no case folding). */
 (function (root) {
   'use strict';
   var PROF_HASH = 'c0dd86967412fa67cddaf14e685adf1b0bc5e66ec2df4d1cd5ba33799ac89c89';
-  var DEMO_HASH = '69ddbdb199f513d81a353c822b4674388b9958769ea708f6a9f842d0a2898746';
+  var DEMO_HASH = '04efaf080f5a3e74e1c29d1ca6a48569382cbbcd324e8d59d2b83ef21c039f00';
   var BASE = root.RTP_BASE || '';
   function ss() { try { return root.sessionStorage; } catch (e) { return null; } }
   function mode() { var s = ss(); var m = s && s.getItem('rtp.mode'); return m === 'prof' || m === 'demo' ? m : ''; }
