@@ -103,3 +103,10 @@ See `docs/PATCH-LIST.md` (I.4 M4 STORM MODE balance, badge overlap, and the item
 - **Archive SHA-256:** `2a68cfdf208e5313ce722b9326fe6eec72ea6815a61b185bf7dc66760cc85407` (`site-v1.1.1-overlay.tar.gz`, 154 files)
 - **Live:** https://albucur.github.io/run-the-planet/index.html HTTP 200; https://albucur.github.io/run-the-planet/sw.js HTTP 200
 - **Cache key:** `rtp-v1.1.1`
+
+## Handover publish
+- **Date:** Sun Dec 13, 2026 3:24 PM ET
+- **Backup branch:** `backup/main-ecd177b` (pre-publish HEAD `ecd177b3dc9ba8aa33056b960e75a3cbce6ac5d6`)
+- **Publish commit:** `2d2c848653d333670e80ec2f0261ff2dcfdeed3a` on `origin/main`
+- **Archive SHA-256:** `0cc0ae20dfa9f60b036c4d530afa600e48d3c4c9f4e5bf6ed16f1ad97dfe538d` (`repo-handover-20261213-overlay.tar.gz`, 231 files; every manifest hash matched after extract)
+- **Live:** https://albucur.github.io/run-the-planet/index.html HTTP 200; https://albucur.github.io/run-the-planet/README-FIRST.md HTTP 200; https://albucur.github.io/run-the-planet/sw.js HTTP 200, cache key `rtp-v1.1.1`. GitHub Pages build of `2d2c848` status `built` at 2026-12-13 20:24:10 UTC.
