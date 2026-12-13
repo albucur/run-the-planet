@@ -1,15 +1,16 @@
 # STATUS: Run the Planet
 
-**Updated:** Sun Dec 13, 2026 10:57 AM ET · **Build:** v1 (Milestone 1: core engine + Chapter I) · **Owner:** Alex Bucur
+**Updated:** Sun Dec 13, 2026 12:45 PM ET · **Build:** v1 (Milestone 1: core engine + Chapter I) · **Owner:** Alex Bucur
 
 ## What's live
-- Nothing yet. As of 10:45 AM ET Dec 13, 2026, both https://github.com/albucur/run-the-planet and https://albucur.github.io/run-the-planet/index.html returned 404.
-- v1 is **packed and verified on the box** and is ready for the publish job (Ledger Standing Rule 2).
-- Repo main sha: n/a (repo not created yet). The publish follow-up commit records it here.
+- **PUBLISH_SHA:** `e54450e1cafa0448c7fd141759fa72a60d46a296` on `origin/main` (commit: Publish Run the Planet Milestone 1 (v1)).
+- **Backup branch:** `backup/main-52ff068` (pre-publish HEAD `52ff0684b93392e43368fbb09bf8776ae6433f10`).
+- **Archive SHA-256:** `ae804015ab738f1c9d712ef41bea81a8f6ca2f9283028fba9325bd7ed7e423a2` (`site-v1-overlay.tar.gz`, 153 files).
+- GitHub Pages source requested: branch `main`, path `/`. Site: https://albucur.github.io/run-the-planet/
 
 ## Release archive (persistent store)
 - `/cursor/stores/store-f63de6c8-3f6d-436c-a7a7-76cf1e6a5278/backups/run-the-planet/v1/site-v1-overlay.tar.gz`
-- SHA-256: in `site-v1-overlay.tar.gz.sha256` beside it (this file is inside the archive, so it cannot hold its own hash). File list: `site-v1-overlay.tar.gz.manifest.txt`.
+- SHA-256: `ae804015ab738f1c9d712ef41bea81a8f6ca2f9283028fba9325bd7ed7e423a2` (recorded by the publish follow-up; the archive cannot hold its own hash). File list: `site-v1-overlay.tar.gz.manifest.txt`.
 - Full source snapshot (box working copy, incl. refs/tools/art sheets): `backups/run-the-planet/v1/rtp-v1-build-src-*.tar.gz` + `.sha256`.
 - Earlier pause snapshot: `backups/run-the-planet/v1-wip-20261213-0222/v1-wip-20261213-0222.tar.gz`.
 
@@ -32,7 +33,7 @@
 ## Waiting on Alex
 1. **Passcodes:** choose the Professor and Demo passcodes. Their SHA-256 hashes replace the placeholders in `assets/js/admin.js`. Until then, Professor/Demo mode can't be unlocked live.
 2. **refs/:** confirm that Avram's likeness refs stay out of the public repo (the v1 overlay omits `refs/`).
-3. **Publish go-ahead** per Standing Rule 2.
+3. **Publish go-ahead:** done. v1 is on `origin/main` as PUBLISH_SHA `e54450e1cafa0448c7fd141759fa72a60d46a296`, with backup branch `backup/main-52ff068`.
 
 ## Open questions / patch list
 See `docs/PATCH-LIST.md` (I.4 M4 STORM MODE balance, badge overlap, and the items above).
