@@ -1,0 +1,46 @@
+/* Run the Planet · progress store (localStorage rtp.v1, rtp.ui.v1, rtp.scmode) */
+(function (root) {
+  'use strict';
+  var KEY = 'rtp.v1', UI = 'rtp.ui.v1', SC = 'rtp.scmode';
+  var REQ = { 1: [1, 2, 3, 4] };
+  var EXPERT = 'STORM MODE';
+  var RTP_BUILD = 'v1';
+  root.RTP_BUILD = RTP_BUILD;
+  function ls() { try { return root.localStorage; } catch (e) { return null; } }
+  function blank() { return { v: 1, ch: {} }; }
+  function load() { var s = ls(); if (!s) return blank(); try { var o = JSON.parse(s.getItem(KEY) || 'null'); return (o && o.v === 1 && o.ch) ? o : blank(); } catch (e) { return blank(); } }
+  var data = load();
+  function ro() { return !!(root.RTPAdmin && root.RTPAdmin.active()); }
+  function persist() { if (ro()) return false; var s = ls(); if (s) try { s.setItem(KEY, JSON.stringify(data)); } catch (e) { } emit(); return true; }
+  var subs = [];
+  function emit() { subs.forEach(function (f) { try { f(data); } catch (e) { } }); }
+  function ch(n) { var c = data.ch[n]; if (!c) { c = data.ch[n] = {}; } ['subs', 'toy', 'ft', 'ex', 'ride', 'story', 'deck'].forEach(function (k) { if (!c[k]) c[k] = {}; }); if (!c.tri) c.tri = []; if (!c.deck.filed) c.deck.filed = []; return c; }
+  var S = {
+    KEY: KEY, UI: UI, SC: SC, REQ: REQ, EXPERT: EXPERT, BUILD: RTP_BUILD,
+    get: function () { return data; }, ch: ch, readOnly: ro,
+    on: function (f) { subs.push(f); },
+    replace: function (d, force) { if (ro() && !force) return false; data = (d && d.v === 1 && d.ch) ? d : blank(); var s = ls(); if (s) try { s.setItem(KEY, JSON.stringify(data)); } catch (e) { } emit(); return true; },
+    markStory: function (n, sub) { var c = ch(n); if (c.story[sub]) return; c.story[sub] = 1; persist(); S.check(n, sub); },
+    setToy: function (n, sub, mission, stars) { var c = ch(n); var key = 'I.' + sub; c.toy[key] = c.toy[key] || {}; if ((c.toy[key][mission] || 0) < stars) { c.toy[key][mission] = stars; } if (mission === 'M4') { c.ex[key] = Math.max(c.ex[key] || 0, stars); } persist(); return S.check(n, sub); },
+    setField: function (n, sub, stars) { var c = ch(n), key = 'I.' + sub; if ((c.ft[key] || 0) < stars) c.ft[key] = stars; persist(); return S.check(n, sub); },
+    toyStars: function (n, sub, m) { var t = ch(n).toy['I.' + sub]; return (t && t[m]) || 0; },
+    fieldStars: function (n, sub) { return ch(n).ft['I.' + sub] || 0; },
+    need: function (n, sub) { var c = ch(n), k = 'I.' + sub, t = c.toy[k] || {}, out = []; if (!c.story[sub]) out.push('finish the STORY'); ['M1', 'M2', 'M3'].forEach(function (m) { if (!t[m]) out.push('pass TOY ' + m); }); if (!c.ft[k]) out.push('earn a star on the Field Survey'); return out; },
+    check: function (n, sub) { var c = ch(n); if (c.subs[sub]) return false; if (S.need(n, sub).length === 0) { c.subs[sub] = Date.now(); persist(); return true; } return false; },
+    isDone: function (n, sub) { if (ro()) return true; return !!ch(n).subs[sub]; },
+    realDone: function (n, sub) { return !!ch(n).subs[sub]; },
+    chapterDone: function (n) { return (REQ[n] || []).every(function (s) { return S.isDone(n, s); }); },
+    chapterRealDone: function (n) { return (REQ[n] || []).every(function (s) { return S.realDone(n, s); }); },
+    setRide: function (n, tier, res) { var c = ch(n), k = 't' + tier, o = c.ride[k] || { best: 0, pass: false, perfect: false, tries: 0 }; o.tries++; o.best = Math.max(o.best, res.score); o.pass = o.pass || !!res.pass; o.perfect = o.perfect || !!res.perfect; c.ride[k] = o; persist(); },
+    ride: function (n, tier) { return ch(n).ride['t' + tier] || { best: 0, pass: false, perfect: false, tries: 0 }; },
+    rideUnlocked: function (n, tier) { if (ro()) return true; if (tier === 1) return true; if (tier === 4) return !!S.ride(n, 3).perfect; return !!S.ride(n, tier - 1).pass; },
+    certified: function (n) { return !!S.ride(n, 3).pass; },
+    filed: function (n, id) { return ch(n).deck.filed.indexOf(id) >= 0; },
+    file: function (n, id) { var c = ch(n); if (c.deck.filed.indexOf(id) < 0) { c.deck.filed.push(id); persist(); } },
+    trilobite: function (n, id) { var c = ch(n); if (c.tri.indexOf(id) < 0) { c.tri.push(id); persist(); return true; } return false; },
+    trilobites: function () { var t = 0; for (var k in data.ch) t += (data.ch[k].tri || []).length; return t; },
+    scmode: function (v) { var s = ls(); if (v) { if (s) try { s.setItem(SC, v); } catch (e) { } return v; } var m = s && s.getItem(SC); return m === 'deep' ? 'deep' : 'lite'; },
+    ui: function (k, v) { var s = ls(), o = {}; try { o = JSON.parse((s && s.getItem(UI)) || '{}') || {}; } catch (e) { } if (v === undefined) return o[k]; o[k] = v; if (s) try { s.setItem(UI, JSON.stringify(o)); } catch (e) { } return v; }
+  };
+  root.RTPStore = S;
+})(window);

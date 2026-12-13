@@ -1,0 +1,226 @@
+{
+ "_note": "Single pinned constants table for Run the Planet Chapter I. Must match RTP_CH1.C in assets/js/ch1lib.js and the PLANET MANUAL cards; tests/verify_answers.py checks for drift.",
+ "year_s": {
+  "v": 31557600,
+  "u": "s",
+  "note": "Julian year"
+ },
+ "G": {
+  "v": 6.674e-11,
+  "u": "N*m2/kg2"
+ },
+ "M_earth": {
+  "v": 5.972e+24,
+  "u": "kg"
+ },
+ "R_earth": {
+  "v": 6371000,
+  "u": "m"
+ },
+ "A_earth": {
+  "v": 510000000000000,
+  "u": "m2"
+ },
+ "M_BSE": {
+  "v": 4e+24,
+  "u": "kg",
+  "note": "bulk silicate Earth"
+ },
+ "Q_earth": {
+  "v": 47000000000000,
+  "u": "W",
+  "note": "total surface heat flow (range 44e12 to 47e12)"
+ },
+ "q_mean": {
+  "v": 0.092,
+  "u": "W/m2"
+ },
+ "q_cont": {
+  "v": 0.065,
+  "u": "W/m2"
+ },
+ "q_ocean": {
+  "v": 0.101,
+  "u": "W/m2"
+ },
+ "H_rad_earth": {
+  "v": 20000000000000,
+  "u": "W",
+  "note": "radiogenic (range 15e12 to 25e12)"
+ },
+ "kappa_rock": {
+  "v": 0.000001,
+  "u": "m2/s"
+ },
+ "kappa_kelvin": {
+  "v": 0.00000118,
+  "u": "m2/s",
+  "note": "Kelvin 1862"
+ },
+ "k_rock": {
+  "v": 3,
+  "u": "W/(m*K)"
+ },
+ "rho_rock": {
+  "v": 3300,
+  "u": "kg/m3"
+ },
+ "c_rock": {
+  "v": 1000,
+  "u": "J/(kg*K)"
+ },
+ "kelvin_T0_F": {
+  "v": 7000,
+  "u": "degF"
+ },
+ "kelvin_G_F_per_ft": {
+  "v": 0.02,
+  "u": "degF/ft",
+  "note": "1 degF per 50 ft"
+ },
+ "T_surface_F": {
+  "v": 32,
+  "u": "degF"
+ },
+ "thalf_U238": {
+  "v": 4468000000,
+  "u": "yr"
+ },
+ "lambda_U238": {
+  "v": 1.55125e-10,
+  "u": "1/yr"
+ },
+ "thalf_U235": {
+  "v": 703800000,
+  "u": "yr"
+ },
+ "lambda_U235": {
+  "v": 9.8485e-10,
+  "u": "1/yr"
+ },
+ "thalf_Th232": {
+  "v": 14050000000,
+  "u": "yr"
+ },
+ "thalf_K40": {
+  "v": 1248000000,
+  "u": "yr"
+ },
+ "U238_U235": {
+  "v": 137.88,
+  "u": "1",
+  "note": "present-day"
+ },
+ "h_U": {
+  "v": 0.000098,
+  "u": "W/kg"
+ },
+ "h_Th": {
+  "v": 0.000026,
+  "u": "W/kg"
+ },
+ "h_K": {
+  "v": 3.5e-9,
+  "u": "W/kg",
+  "note": "natural element mixes"
+ },
+ "BSE_U": {
+  "v": 2e-8,
+  "u": "1"
+ },
+ "BSE_Th": {
+  "v": 8e-8,
+  "u": "1"
+ },
+ "BSE_K": {
+  "v": 0.00024,
+  "u": "1"
+ },
+ "H_granite": {
+  "v": 0.0000025,
+  "u": "W/m3",
+  "note": "range 1e-6 to 5e-6"
+ },
+ "CDT_206_204": {
+  "v": 9.307,
+  "u": "1"
+ },
+ "CDT_207_204": {
+  "v": 10.294,
+  "u": "1",
+  "note": "Canyon Diablo troilite"
+ },
+ "age_earth": {
+  "v": 4540000000,
+  "u": "yr"
+ },
+ "age_earth_err": {
+  "v": 50000000,
+  "u": "yr"
+ },
+ "age_patterson": {
+  "v": 4550000000,
+  "u": "yr",
+  "note": "1956"
+ },
+ "age_patterson_err": {
+  "v": 70000000,
+  "u": "yr"
+ },
+ "age_CAI": {
+  "v": 4567000000,
+  "u": "yr"
+ },
+ "age_jack_hills": {
+  "v": 4404000000,
+  "u": "yr"
+ },
+ "age_acasta": {
+  "v": 4030000000,
+  "u": "yr"
+ },
+ "thalf_C14": {
+  "v": 5730,
+  "u": "yr",
+  "note": "T4-06 only"
+ },
+ "share_U238": {
+  "v": 0.3826,
+  "u": "1",
+  "note": "present share of decay heat (central)"
+ },
+ "share_U235": {
+  "v": 0.0168,
+  "u": "1"
+ },
+ "share_Th232": {
+  "v": 0.426,
+  "u": "1"
+ },
+ "share_K40": {
+  "v": 0.1746,
+  "u": "1"
+ },
+ "E_bind_dT": {
+  "v": 37500,
+  "u": "K",
+  "note": "toy shorthand for E_bind/(M_earth c), asserted to 3 sf"
+ },
+ "crust_d_km": {
+  "v": 22,
+  "u": "km",
+  "note": "toy: radioactive crust thickness in Furnace Mode M1"
+ },
+ "T_melt_1890s_C": {
+  "v": 1200,
+  "u": "degC"
+ },
+ "mantle_flow_C": {
+  "v": 1350,
+  "u": "degC"
+ },
+ "flow_lid_km": {
+  "v": 50,
+  "u": "km"
+ }
+}

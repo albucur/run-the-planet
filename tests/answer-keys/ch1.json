@@ -1,0 +1,1088 @@
+{
+ "_about": "Run the Planet Chapter I answer keys. reference: fixed worked examples, toy targets and PLANET MANUAL numbers (givens, formula, expected, unit, tol). seeded: one entry per numeric checkride part; tests/verify_answers.py evaluates the formula on every shipped JS draw (seeds 1-200) with sympy units. {name} placeholders come from tests/constants.json.",
+ "units_note": "Unit strings: mg g kg ng km m s yr kyr Myr Gyr K degF ft K/km K/m W TW W/m2 mW/m2 uW/m3 W/kg m2 m2/s J J/(kg*K) 1/yr ppb ppm % none",
+ "reference": [
+  {
+   "id": "kelvin_dT",
+   "desc": "Kelvin's starting excess temperature, 7000 degF over a 32 degF surface, in kelvin",
+   "givens": {
+    "T0F": [
+     7000,
+     "none"
+    ],
+    "TsF": [
+     32,
+     "none"
+    ]
+   },
+   "formula": "(T0F-TsF)*5/9*K",
+   "expected": 3871.1,
+   "unit": "K",
+   "tol": 0.001,
+   "js": "K.dT"
+  },
+  {
+   "id": "kelvin_G",
+   "desc": "1 degF per 50 ft as K/km (degF to K, ft to m)",
+   "givens": {
+    "dF": [
+     1,
+     "none"
+    ],
+    "L": [
+     50,
+     "ft"
+    ]
+   },
+   "formula": "dF*5/9*K/L",
+   "expected": 36.45,
+   "unit": "K/km",
+   "tol": 0.001,
+   "js": "extra.Gmeas"
+  },
+  {
+   "id": "kelvin_1862_age",
+   "desc": "Kelvin 1862 age from his own inputs (toy I.1 M1 target)",
+   "givens": {
+    "dT": [
+     3871.111111,
+     "K"
+    ],
+    "kappa": [
+     0.00000118,
+     "m2/s"
+    ],
+    "G": [
+     36.4537766,
+     "K/km"
+    ]
+   },
+   "formula": "dT**2/(pi*kappa*G**2)",
+   "expected": 96.4,
+   "unit": "Myr",
+   "tol": 0.002,
+   "tolNote": "asserted to 3 significant figures",
+   "js": "K.ageMyr"
+  },
+  {
+   "id": "grad_454",
+   "desc": "Conductive surface gradient at 4.54 Gyr (toy I.1 M2)",
+   "givens": {
+    "dT": [
+     3871.111111,
+     "K"
+    ],
+    "kappa": [
+     0.00000118,
+     "m2/s"
+    ],
+    "t": [
+     4540000000,
+     "yr"
+    ]
+   },
+   "formula": "dT/sqrt(pi*kappa*t)",
+   "expected": 5.31,
+   "unit": "K/km",
+   "tol": 0.002,
+   "js": "K.grad454"
+  },
+  {
+   "id": "dT_factor",
+   "desc": "How much hotter the start would need to be (I.1 M2)",
+   "givens": {
+    "Gm": [
+     36.4537766,
+     "K/km"
+    ],
+    "Gp": [
+     5.311776,
+     "K/km"
+    ]
+   },
+   "formula": "Gm/Gp",
+   "expected": 6.86,
+   "unit": "none",
+   "tol": 0.002,
+   "js": "K.dTfactor"
+  },
+  {
+   "id": "kappa_factor",
+   "desc": "How much lower kappa would need to be (I.1 M2)",
+   "givens": {
+    "f": [
+     6.862822,
+     "none"
+    ]
+   },
+   "formula": "f**2",
+   "expected": 47.1,
+   "unit": "none",
+   "tol": 0.002,
+   "js": "K.kappaFactor"
+  },
+  {
+   "id": "T0_needed",
+   "desc": "Starting temperature needed for today's gradient at 4.54 Gyr",
+   "givens": {
+    "dT": [
+     3871.111111,
+     "K"
+    ],
+    "f": [
+     6.862822,
+     "none"
+    ]
+   },
+   "formula": "dT*f",
+   "expected": 26567,
+   "unit": "K",
+   "tol": 0.002,
+   "tolNote": "near 26,000 degC in the toy copy",
+   "js": "K.T0needC"
+  },
+  {
+   "id": "skin_100",
+   "desc": "Cooled skin at 100 Myr",
+   "givens": {
+    "kappa": [
+     0.00000118,
+     "m2/s"
+    ],
+    "t": [
+     100000000,
+     "yr"
+    ]
+   },
+   "formula": "sqrt(kappa*t)",
+   "expected": 61,
+   "unit": "km",
+   "tol": 0.002,
+   "js": "K.skin100"
+  },
+  {
+   "id": "skin_kelvin",
+   "desc": "Cooled skin at Kelvin's age (FIRMWARE v1.1: about 60 km)",
+   "givens": {
+    "kappa": [
+     0.00000118,
+     "m2/s"
+    ],
+    "t": [
+     96.394,
+     "Myr"
+    ]
+   },
+   "formula": "sqrt(kappa*t)",
+   "expected": 59.9,
+   "unit": "km",
+   "tol": 0.002,
+   "js": "K.skinAtAge"
+  },
+  {
+   "id": "m3_example",
+   "desc": "I.1 M3 feasibility: 1200 C start, kappa 1e-6, G 20 K/km gives an age inside 20-40 Myr",
+   "givens": {
+    "dT": [
+     1200,
+     "K"
+    ],
+    "kappa": [
+     0.000001,
+     "m2/s"
+    ],
+    "G": [
+     20,
+     "K/km"
+    ]
+   },
+   "formula": "dT**2/(pi*kappa*G**2)",
+   "expected": 36.3,
+   "unit": "Myr",
+   "tol": 0.003
+  },
+  {
+   "id": "m3_skin",
+   "desc": "I.1 M3: skin at 33 Myr with kappa 1e-6 (about 30 km, +-15%)",
+   "givens": {
+    "kappa": [
+     0.000001,
+     "m2/s"
+    ],
+    "t": [
+     33,
+     "Myr"
+    ]
+   },
+   "formula": "sqrt(kappa*t)",
+   "expected": 32.3,
+   "unit": "km",
+   "tol": 0.003
+  },
+  {
+   "id": "flow_grad",
+   "desc": "I.1 M4 / Break One Rule: convecting interior at 1350 C under a 50 km lid",
+   "givens": {
+    "dT": [
+     1350,
+     "K"
+    ],
+    "lid": [
+     50,
+     "km"
+    ]
+   },
+   "formula": "dT/lid",
+   "expected": 27,
+   "unit": "K/km",
+   "tol": 0.001,
+   "js": "TARGETS.I1.M4.flowGradKkm"
+  },
+  {
+   "id": "furnace_m1",
+   "desc": "I.2 M1: Kelvin age factor with a 22 km radioactive crust at 2.5 uW/m3 (k = 3)",
+   "givens": {
+    "Gm": [
+     36.4537766,
+     "K/km"
+    ],
+    "H": [
+     2.5,
+     "uW/m3"
+    ],
+    "d": [
+     22,
+     "km"
+    ],
+    "k": [
+     3,
+     "W/(m*K)"
+    ]
+   },
+   "formula": "(Gm/(Gm - H*d/k))**2",
+   "expected": 4.05,
+   "unit": "none",
+   "tol": 0.003,
+   "js": "TARGETS.I2.M1.factor"
+  },
+  {
+   "id": "earth_heat",
+   "desc": "PLANET MANUAL c1.budget: 0.092 W/m2 over 5.10e14 m2",
+   "givens": {
+    "q": [
+     0.092,
+     "W/m2"
+    ],
+    "A": [
+     510000000000000,
+     "m2"
+    ]
+   },
+   "formula": "q*A",
+   "expected": 46.9,
+   "unit": "TW",
+   "tol": 0.002
+  },
+  {
+   "id": "E_bind",
+   "desc": "Accretion energy 3GM^2/(5R) (c1.accrete; FIRMWARE v1.2 about 2.2e32 J)",
+   "givens": {
+    "Gc": [
+     6.674e-11,
+     "N*m2/kg2"
+    ],
+    "M": [
+     5.972e+24,
+     "kg"
+    ],
+    "R": [
+     6371000,
+     "m"
+    ]
+   },
+   "formula": "3*Gc*M**2/(5*R)",
+   "expected": 2.24e+32,
+   "unit": "J",
+   "tol": 0.003,
+   "js": "FURNACE_REF.E_bind"
+  },
+  {
+   "id": "E_bind_dT",
+   "desc": "Temperature rise if all accretion heat stayed: E/(M c)",
+   "givens": {
+    "E": [
+     2.2416585e+32,
+     "J"
+    ],
+    "M": [
+     5.972e+24,
+     "kg"
+    ],
+    "c": [
+     1000,
+     "J/(kg*K)"
+    ]
+   },
+   "formula": "E/(M*c)",
+   "expected": 37500,
+   "unit": "K",
+   "tol": 0.002,
+   "js": "FURNACE_REF.E_bind_dT"
+  },
+  {
+   "id": "bulk_rad",
+   "desc": "Bulk radiogenic power (c1.budget, about 20 TW)",
+   "givens": {
+    "M": [
+     4e+24,
+     "kg"
+    ],
+    "U": [
+     20,
+     "ppb"
+    ],
+    "Th": [
+     80,
+     "ppb"
+    ],
+    "Kp": [
+     240,
+     "ppm"
+    ]
+   },
+   "formula": "M*(U*{h_U}*W/kg + Th*{h_Th}*W/kg + Kp*{h_K}*W/kg)",
+   "expected": 19.5,
+   "unit": "TW",
+   "tol": 0.002,
+   "js": "FURNACE_REF.bulkTW"
+  },
+  {
+   "id": "U235_past",
+   "desc": "235U heat 4.5 Gyr ago relative to today",
+   "givens": {
+    "tau": [
+     4500000000,
+     "yr"
+    ]
+   },
+   "formula": "2**(tau/({thalf_U235}*yr))",
+   "expected": 84.1,
+   "unit": "none",
+   "tol": 0.002,
+   "js": "FURNACE_REF.U235_45"
+  },
+  {
+   "id": "U238_past",
+   "desc": "238U heat 4.5 Gyr ago relative to today",
+   "givens": {
+    "tau": [
+     4500000000,
+     "yr"
+    ]
+   },
+   "formula": "2**(tau/({thalf_U238}*yr))",
+   "expected": 2.01,
+   "unit": "none",
+   "tol": 0.002,
+   "js": "FURNACE_REF.U238_45"
+  },
+  {
+   "id": "all_past_30",
+   "desc": "Total decay heat 3.0 Gyr ago vs today with central shares (T4-03 band)",
+   "givens": {
+    "tau": [
+     3000000000,
+     "yr"
+    ]
+   },
+   "formula": "{share_U238}*2**(tau/({thalf_U238}*yr)) + {share_U235}*2**(tau/({thalf_U235}*yr)) + {share_Th232}*2**(tau/({thalf_Th232}*yr)) + {share_K40}*2**(tau/({thalf_K40}*yr))",
+   "expected": 2.35,
+   "unit": "none",
+   "tol": 0.002
+  },
+  {
+   "id": "all_past_45",
+   "desc": "Total decay heat 4.5 Gyr ago vs today with central shares (T4-03 band)",
+   "givens": {
+    "tau": [
+     4500000000,
+     "yr"
+    ]
+   },
+   "formula": "{share_U238}*2**(tau/({thalf_U238}*yr)) + {share_U235}*2**(tau/({thalf_U235}*yr)) + {share_Th232}*2**(tau/({thalf_Th232}*yr)) + {share_K40}*2**(tau/({thalf_K40}*yr))",
+   "expected": 4.84,
+   "unit": "none",
+   "tol": 0.002
+  },
+  {
+   "id": "slope_455",
+   "desc": "Isochron slope at 4.55 Gyr",
+   "givens": {
+    "t": [
+     4550000000,
+     "yr"
+    ]
+   },
+   "formula": "(exp({lambda_U235}/yr*t)-1)/(exp({lambda_U238}/yr*t)-1)/{U238_U235}",
+   "expected": 0.6176,
+   "unit": "none",
+   "tol": 0.0002,
+   "js": "extra.slope455"
+  },
+  {
+   "id": "slope_454",
+   "desc": "Isochron slope at 4.54 Gyr",
+   "givens": {
+    "t": [
+     4540000000,
+     "yr"
+    ]
+   },
+   "formula": "(exp({lambda_U235}/yr*t)-1)/(exp({lambda_U238}/yr*t)-1)/{U238_U235}",
+   "expected": 0.6134,
+   "unit": "none",
+   "tol": 0.0002,
+   "js": "extra.slope454"
+  },
+  {
+   "id": "stored_life",
+   "desc": "Stored-heat lifetime at 47 TW with no income (M_earth, c 1000, dT 3000 K): about 12 Gyr",
+   "givens": {
+    "M": [
+     5.972e+24,
+     "kg"
+    ],
+    "c": [
+     1000,
+     "J/(kg*K)"
+    ],
+    "dT": [
+     3000,
+     "K"
+    ],
+    "Q": [
+     47,
+     "TW"
+    ]
+   },
+   "formula": "M*c*dT/Q",
+   "expected": 12.1,
+   "unit": "Gyr",
+   "tol": 0.003,
+   "js": "FURNACE_REF.storedLife47"
+  },
+  {
+   "id": "strutt_layer",
+   "desc": "I.2 M4: granite layer for 65 mW/m2 at 2.5 uW/m3",
+   "givens": {
+    "q": [
+     65,
+     "mW/m2"
+    ],
+    "H": [
+     2.5,
+     "uW/m3"
+    ]
+   },
+   "formula": "q/H",
+   "expected": 26,
+   "unit": "km",
+   "tol": 0.001,
+   "js": "FURNACE_REF.strutt_d_km"
+  },
+  {
+   "id": "lumped_2gyr",
+   "desc": "I.3 M4 Holmes's handicap: lumped-uranium age of a 2.000 Gyr grain",
+   "givens": {
+    "t": [
+     2000000000,
+     "yr"
+    ]
+   },
+   "formula": "log(1 + ({U238_U235}*(exp({lambda_U238}/yr*t)-1) + (exp({lambda_U235}/yr*t)-1))/({U238_U235}+1))*{thalf_U238}*yr/log(2)",
+   "expected": 2.194,
+   "unit": "Gyr",
+   "tol": 0.003,
+   "tolNote": "JS uses thalf_U238 (4.468e9) while the reference uses lambda_U238; they agree to 1e-4",
+   "js": "extra.lumped2"
+  },
+  {
+   "id": "half_life_lambda238",
+   "desc": "lambda = ln 2 / t_half for 238U",
+   "givens": {
+    "th": [
+     4468000000,
+     "yr"
+    ]
+   },
+   "formula": "log(2)/th",
+   "expected": 1.55125e-10,
+   "unit": "1/yr",
+   "tol": 0.0005
+  },
+  {
+   "id": "half_life_lambda235",
+   "desc": "lambda = ln 2 / t_half for 235U",
+   "givens": {
+    "th": [
+     703800000,
+     "yr"
+    ]
+   },
+   "formula": "log(2)/th",
+   "expected": 9.8485e-10,
+   "unit": "1/yr",
+   "tol": 0.0005
+  },
+  {
+   "id": "isochron_455_inverse",
+   "desc": "Inverse isochron: slope 0.6176 gives 4.55 Gyr (sympy.nsolve)",
+   "givens": {
+    "S": [
+     0.6176,
+     "none"
+    ]
+   },
+   "formula": "ISOCHRON_INV",
+   "expected": 4.55,
+   "unit": "Gyr",
+   "tol": 0.001
+  }
+ ],
+ "seeded": {
+  "T1-01": {
+   "band": [
+    [
+     0.3,
+     100
+    ]
+   ],
+   "parts": [
+    {
+     "formula": "m0*(1/2)**n",
+     "givens": {
+      "m0": "mg",
+      "n": "none"
+     },
+     "unit": "mg"
+    }
+   ],
+   "heavy0Rule": "n integer 1..5"
+  },
+  "T1-02": {
+   "band": [
+    [
+     40,
+     400
+    ]
+   ],
+   "parts": [
+    {
+     "formula": "d0*sqrt(k)",
+     "givens": {
+      "d0": "km",
+      "k": "none"
+     },
+     "unit": "km"
+    }
+   ],
+   "heavy0Rule": "k perfect square"
+  },
+  "T1-03": {
+   "band": [
+    [
+     138000000000000000,
+     146000000000000000
+    ]
+   ],
+   "parts": [
+    {
+     "formula": "A_Gyr",
+     "givens": {
+      "A_Gyr": "Gyr"
+     },
+     "unit": "s"
+    }
+   ]
+  },
+  "T1-04": {
+   "band": [
+    [
+     0.7,
+     13.5
+    ]
+   ],
+   "parts": [
+    {
+     "formula": "thalf*log(1+dp)/log(2)",
+     "givens": {
+      "thalf": "yr",
+      "dp": "none"
+     },
+     "unit": "Gyr"
+    }
+   ],
+   "heavy0Rule": "dp in {1,3,7}"
+  },
+  "T1-05": {
+   "band": [
+    [
+     30,
+     52
+    ]
+   ],
+   "parts": [
+    {
+     "formula": "q*A",
+     "givens": {
+      "q": "W/m2",
+      "A": "m2"
+     },
+     "unit": "TW"
+    }
+   ]
+  },
+  "T1-08": {
+   "band": [
+    [
+     5,
+     80
+    ]
+   ],
+   "parts": [
+    {
+     "formula": "H*d",
+     "givens": {
+      "H": "uW/m3",
+      "d": "km"
+     },
+     "unit": "mW/m2"
+    }
+   ]
+  },
+  "T2-01": {
+   "band": [
+    [
+     3.8,
+     81
+    ]
+   ],
+   "parts": [
+    {
+     "formula": "(1/2)**ratio",
+     "givens": {
+      "ratio": "none"
+     },
+     "unit": "%"
+    }
+   ]
+  },
+  "T2-02": {
+   "band": [
+    [
+     0.04,
+     6
+    ]
+   ],
+   "parts": [
+    {
+     "formula": "thalf*log(1+dp)/log(2)",
+     "givens": {
+      "thalf": "yr",
+      "dp": "none"
+     },
+     "unit": "Gyr"
+    }
+   ]
+  },
+  "T2-03": {
+   "band": [
+    [
+     1,
+     2000
+    ]
+   ],
+   "parts": [
+    {
+     "formula": "dT**2/(pi*kappa*G**2)",
+     "givens": {
+      "dT": "K",
+      "kappa": "m2/s",
+      "G": "K/km"
+     },
+     "unit": "Myr"
+    }
+   ]
+  },
+  "T2-04": {
+   "band": [
+    [
+     4,
+     64
+    ]
+   ],
+   "parts": [
+    {
+     "formula": "m0/2**n",
+     "givens": {
+      "m0": "g",
+      "n": "none"
+     },
+     "unit": "g"
+    }
+   ],
+   "heavy0Rule": "m0 power of two, n 3..4"
+  },
+  "T2-05": {
+   "band": [
+    [
+     14,
+     26
+    ],
+    [
+     30,
+     60
+    ]
+   ],
+   "parts": [
+    {
+     "formula": "M*(U*{h_U}*W/kg + Th*{h_Th}*W/kg + K*{h_K}*W/kg)",
+     "givens": {
+      "M": "kg",
+      "U": "ppb",
+      "Th": "ppb",
+      "K": "ppm"
+     },
+     "unit": "TW"
+    },
+    {
+     "formula": "M*(U*{h_U}*W/kg + Th*{h_Th}*W/kg + K*{h_K}*W/kg)/({Q_earth}*W)",
+     "givens": {
+      "M": "kg",
+      "U": "ppb",
+      "Th": "ppb",
+      "K": "ppm"
+     },
+     "unit": "%"
+    }
+   ]
+  },
+  "T2-06": {
+   "band": [
+    [
+     1.2,
+     90
+    ],
+    [
+     1.2,
+     90
+    ]
+   ],
+   "parts": [
+    {
+     "formula": "2**(tau/({thalf_U235}*yr))",
+     "givens": {
+      "tau": "yr"
+     },
+     "unit": "none"
+    },
+    {
+     "formula": "(1-s235)*2**(tau/({thalf_U238}*yr)) + s235*2**(tau/({thalf_U235}*yr))",
+     "givens": {
+      "tau": "yr",
+      "s235": "none"
+     },
+     "unit": "none"
+    }
+   ]
+  },
+  "T3-01": {
+   "band": [
+    [
+     0.2,
+     4.6
+    ]
+   ],
+   "parts": [
+    {
+     "formula": "log(1+(rm-r0)/mu)/({lambda_U238}/yr)",
+     "givens": {
+      "rm": "none",
+      "r0": "none",
+      "mu": "none"
+     },
+     "unit": "Gyr"
+    }
+   ],
+   "extra": "rm > r0"
+  },
+  "T3-02": {
+   "band": [
+    [
+     0.5,
+     4.6
+    ],
+    [
+     0.9,
+     4.1
+    ]
+   ],
+   "parts": [
+    {
+     "formula": "log(1+dpa)/({lambda_U238}/yr)",
+     "givens": {
+      "dpa": "none",
+      "f": "none"
+     },
+     "unit": "Gyr"
+    },
+    {
+     "formula": "log(1+dpa/(1-f))/({lambda_U238}/yr)",
+     "givens": {
+      "dpa": "none",
+      "f": "none"
+     },
+     "unit": "Gyr"
+    }
+   ],
+   "extra": "apparent < true"
+  },
+  "T3-03": {
+   "band": [
+    [
+     0.1,
+     500
+    ]
+   ],
+   "parts": [
+    {
+     "formula": "(log(1+(m/206)/(mU/238)) - log(1+((m-b)/206)/(mU/238)))/({lambda_U238}/yr)",
+     "givens": {
+      "m": "ng",
+      "b": "ng",
+      "mU": "ng"
+     },
+     "unit": "Myr"
+    }
+   ]
+  },
+  "T3-04": {
+   "band": [
+    [
+     3.8,
+     4.6
+    ]
+   ],
+   "parts": [
+    {
+     "formula": "ISOCHRON_INV",
+     "givens": {
+      "S": "none"
+     },
+     "unit": "Gyr"
+    }
+   ]
+  },
+  "T3-05": {
+   "band": [
+    [
+     0.1,
+     4.2
+    ],
+    [
+     6.34,
+     6.36
+    ]
+   ],
+   "parts": [
+    {
+     "formula": "{thalf_U235}*yr*log(1+dp)/log(2)",
+     "givens": {
+      "dp": "none"
+     },
+     "unit": "Gyr"
+    },
+    {
+     "formula": "{thalf_U238}/{thalf_U235}",
+     "givens": {
+      "dp": "none"
+     },
+     "unit": "none"
+    }
+   ]
+  },
+  "T3-06": {
+   "band": [
+    [
+     4,
+     40
+    ]
+   ],
+   "parts": [
+    {
+     "formula": "M*c*dT/(Q-H)",
+     "givens": {
+      "M": "kg",
+      "c": "J/(kg*K)",
+      "dT": "K",
+      "Q": "TW",
+      "H": "TW"
+     },
+     "unit": "Gyr"
+    }
+   ]
+  },
+  "T4-03": {
+   "band": [
+    [
+     40,
+     125
+    ],
+    [
+     2,
+     6
+    ]
+   ],
+   "parts": [
+    {
+     "formula": "Hnow*(s0*2**(tau/({thalf_U238}*yr)) + s1*2**(tau/({thalf_U235}*yr)) + s2*2**(tau/({thalf_Th232}*yr)) + s3*2**(tau/({thalf_K40}*yr)))",
+     "givens": {
+      "Hnow": "TW",
+      "tau": "yr",
+      "s0": "none",
+      "s1": "none",
+      "s2": "none",
+      "s3": "none"
+     },
+     "unit": "TW"
+    },
+    {
+     "formula": "s0*2**(tau/({thalf_U238}*yr)) + s1*2**(tau/({thalf_U235}*yr)) + s2*2**(tau/({thalf_Th232}*yr)) + s3*2**(tau/({thalf_K40}*yr))",
+     "givens": {
+      "tau": "yr",
+      "s0": "none",
+      "s1": "none",
+      "s2": "none",
+      "s3": "none"
+     },
+     "unit": "none"
+    }
+   ]
+  },
+  "T4-05": {
+   "band": [
+    [
+     7,
+     66
+    ]
+   ],
+   "parts": [
+    {
+     "formula": "t*(1-1/(1+e))",
+     "givens": {
+      "t": "yr",
+      "e": "none"
+     },
+     "unit": "Myr"
+    }
+   ]
+  }
+ },
+ "conceptual": [
+  "T1-06",
+  "T1-07",
+  "T2-07",
+  "T2-08",
+  "T3-07",
+  "T3-08",
+  "T4-01",
+  "T4-02",
+  "T4-04",
+  "T4-06"
+ ],
+ "heavy": [
+  "T1-03",
+  "T1-05",
+  "T2-01",
+  "T2-02",
+  "T2-03",
+  "T2-05",
+  "T2-06",
+  "T3-01",
+  "T3-02",
+  "T3-03",
+  "T3-04",
+  "T3-05",
+  "T3-06",
+  "T4-03",
+  "T4-05"
+ ],
+ "numericChoices": {
+  "T1-02": "skin factor options sqrt(k), k, k^2",
+  "T2-03": "age factor options 4, 2, 1/2, 1/4",
+  "T4-05": "percent options e, 10e, e/10"
+ },
+ "surveys": {
+  "I1": {
+   "formula": "tTrue = (depth/a)**2, a = c0*sqrt(kappa*year)",
+   "band_tTrue_yr": [
+    40,
+    1200
+   ],
+   "kappa_band": [
+    8e-7,
+    0.0000012
+   ]
+  },
+  "I2": {
+   "formula": "q6 = qm + D*H6 (mW/m2 = km * uW/m3)",
+   "band_q6": [
+    30,
+    95
+   ],
+   "D_band_km": [
+    8,
+    12
+   ],
+   "qm_band": [
+    25,
+    35
+   ]
+  },
+  "I3": {
+   "formula": "age = mean over good grains of ln(1 + r206)/lambda238; cracked grain below concordia",
+   "band_age_Gyr": [
+    1,
+    3.52
+   ]
+  },
+  "I4": {
+   "formula": "slope = least-squares slope of stones = S(t); slopeToAge recovers t",
+   "band_age_Gyr": [
+    4.5,
+    4.58
+   ]
+  }
+ },
+ "toys": {
+  "I1": {
+   "M1": "kelvin_1862_age +-10%",
+   "M2": "dT_factor and kappa_factor +-10%",
+   "M3": "m3_example inside 20-40 Myr, skin +-15%",
+   "M4": "flow_grad inside 20-40 K/km"
+  },
+  "I2": {
+   "M1": "furnace_m1 +-25% of 4",
+   "M2": "winSolution TW 47 +-10%, share 40-50%",
+   "M3": "winSolution lights all three lamps",
+   "M4": "strutt_layer +-5%"
+  },
+  "I3": {
+   "zircon": "200 seeds: leaky grain below concordia; good grains concordant",
+   "lumped": "lumped_2gyr older than true"
+  },
+  "I4": {
+   "clean": "200 seeds: all cards + measured blank gives age within 1%; open door drifts > 1%"
+  }
+ }
+}

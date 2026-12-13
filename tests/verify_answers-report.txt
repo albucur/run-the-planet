@@ -1,0 +1,273 @@
+Run the Planet - Chapter I answer-key gate (tests/verify_answers.py)
+sympy 1.14.0
+
+== 1 symbolic
+PASS  F1 decay law dN/dt = -lambda N solves to N0 e^(-lambda t)
+PASS  F1 (1/2)^(t/t_half) == e^(-lambda t) with lambda = ln2/t_half
+PASS  F2 ratio clock t = (1/lambda) ln(1 + D/P)
+PASS  F2 equals t_half log2(1 + D/P)
+PASS  F3 initial-lead correction recovers lambda t exactly
+PASS  F4 lead loss: apparent age < true age
+PASS  F5 blank correction m_true = m_meas - m_blank (mass balance)
+PASS  F6 isochron slope independent of uranium amount (straight line)
+PASS  F6 inverse by sympy.nsolve: S = 0.6176 -> 4.55 Gyr
+PASS  F7 skin depth: 4x time -> 2x depth
+PASS  F8 Kelvin age from G = dT/sqrt(pi kappa t)
+PASS  F8 erf profile solves the heat equation (DEEP MANUAL c1.kelvin.d)
+PASS  F8 surface gradient dT/sqrt(pi kappa t)
+PASS  F9 heat flow Q = q 4 pi R^2
+PASS  F15 accretion integral = 3GM^2/(5R) (DEEP MANUAL c1.accrete.d)
+PASS  F12 past heat 2^(tau/t_half) == e^(lambda tau)
+PASS  F14 decay-constant sensitivity: t' = t/(1 + dlambda/lambda); linear limit -dlambda/lambda
+PASS  F14 linear rule dt/t = -dlambda/lambda
+PASS  F13 stored-heat lifetime M c dT/(Q - H_rad)
+PASS  Unit: degF -> K exact (fractions)   [7000 degF over 32 degF = 3871.11 K]
+== 2 js
+PASS  node dump of shipped JS   [30 items, 200 seeds]
+== 3 constants
+PASS  constants.json == RTP_CH1.C.year_s   [31557600 vs 31557600]
+PASS  constants.json == RTP_CH1.C.G   [6.674e-11 vs 6.674e-11]
+PASS  constants.json == RTP_CH1.C.M_earth   [5.972e+24 vs 5.972e+24]
+PASS  constants.json == RTP_CH1.C.R_earth   [6371000 vs 6371000]
+PASS  constants.json == RTP_CH1.C.A_earth   [510000000000000 vs 510000000000000]
+PASS  constants.json == RTP_CH1.C.M_BSE   [4e+24 vs 4e+24]
+PASS  constants.json == RTP_CH1.C.Q_earth   [47000000000000 vs 47000000000000]
+PASS  constants.json == RTP_CH1.C.q_mean   [0.092 vs 0.092]
+PASS  constants.json == RTP_CH1.C.q_cont   [0.065 vs 0.065]
+PASS  constants.json == RTP_CH1.C.q_ocean   [0.101 vs 0.101]
+PASS  constants.json == RTP_CH1.C.H_rad_earth   [20000000000000 vs 20000000000000]
+PASS  constants.json == RTP_CH1.C.kappa_rock   [1e-06 vs 1e-06]
+PASS  constants.json == RTP_CH1.C.kappa_kelvin   [1.18e-06 vs 1.18e-06]
+PASS  constants.json == RTP_CH1.C.k_rock   [3 vs 3]
+PASS  constants.json == RTP_CH1.C.rho_rock   [3300 vs 3300]
+PASS  constants.json == RTP_CH1.C.c_rock   [1000 vs 1000]
+PASS  constants.json == RTP_CH1.C.kelvin_T0_F   [7000 vs 7000]
+PASS  constants.json == RTP_CH1.C.kelvin_G_F_per_ft   [0.02 vs 0.02]
+PASS  constants.json == RTP_CH1.C.T_surface_F   [32 vs 32]
+PASS  constants.json == RTP_CH1.C.thalf_U238   [4468000000 vs 4468000000]
+PASS  constants.json == RTP_CH1.C.lambda_U238   [1.55125e-10 vs 1.55125e-10]
+PASS  constants.json == RTP_CH1.C.thalf_U235   [703800000 vs 703800000]
+PASS  constants.json == RTP_CH1.C.lambda_U235   [9.8485e-10 vs 9.8485e-10]
+PASS  constants.json == RTP_CH1.C.thalf_Th232   [14050000000 vs 14050000000]
+PASS  constants.json == RTP_CH1.C.thalf_K40   [1248000000 vs 1248000000]
+PASS  constants.json == RTP_CH1.C.U238_U235   [137.88 vs 137.88]
+PASS  constants.json == RTP_CH1.C.h_U   [9.8e-05 vs 9.8e-05]
+PASS  constants.json == RTP_CH1.C.h_Th   [2.6e-05 vs 2.6e-05]
+PASS  constants.json == RTP_CH1.C.h_K   [3.5e-09 vs 3.5e-09]
+PASS  constants.json == RTP_CH1.C.BSE_U   [2e-08 vs 2e-08]
+PASS  constants.json == RTP_CH1.C.BSE_Th   [8e-08 vs 8e-08]
+PASS  constants.json == RTP_CH1.C.BSE_K   [0.00024 vs 0.00024]
+PASS  constants.json == RTP_CH1.C.H_granite   [2.5e-06 vs 2.5e-06]
+PASS  constants.json == RTP_CH1.C.CDT_206_204   [9.307 vs 9.307]
+PASS  constants.json == RTP_CH1.C.CDT_207_204   [10.294 vs 10.294]
+PASS  constants.json == RTP_CH1.C.age_earth   [4540000000 vs 4540000000]
+PASS  constants.json == RTP_CH1.C.age_earth_err   [50000000 vs 50000000]
+PASS  constants.json == RTP_CH1.C.age_patterson   [4550000000 vs 4550000000]
+PASS  constants.json == RTP_CH1.C.age_patterson_err   [70000000 vs 70000000]
+PASS  constants.json == RTP_CH1.C.age_CAI   [4567000000 vs 4567000000]
+PASS  constants.json == RTP_CH1.C.age_jack_hills   [4404000000 vs 4404000000]
+PASS  constants.json == RTP_CH1.C.age_acasta   [4030000000 vs 4030000000]
+PASS  constants.json == RTP_CH1.C.thalf_C14   [5730 vs 5730]
+PASS  constants.json == RTP_CH1.C.share_U238   [0.3826 vs 0.3826]
+PASS  constants.json == RTP_CH1.C.share_U235   [0.0168 vs 0.0168]
+PASS  constants.json == RTP_CH1.C.share_Th232   [0.426 vs 0.426]
+PASS  constants.json == RTP_CH1.C.share_K40   [0.1746 vs 0.1746]
+PASS  constants.json == RTP_CH1.C.E_bind_dT   [37500 vs 37500]
+PASS  constants.json == RTP_CH1.C.crust_d_km   [22 vs 22]
+PASS  constants.json == RTP_CH1.C.T_melt_1890s_C   [1200 vs 1200]
+PASS  constants.json == RTP_CH1.C.mantle_flow_C   [1350 vs 1350]
+PASS  constants.json == RTP_CH1.C.flow_lid_km   [50 vs 50]
+PASS  heat shares sum to 1
+PASS  lambda_U238 consistent with thalf_U238
+PASS  lambda_U235 consistent with thalf_U235
+== 4 reference
+PASS  kelvin_dT: Kelvin's starting excess temperature, 7000 degF over a 32 degF surface, in kelvin   [sympy 3871.11 K vs key 3871.1 (tol 0.001)]
+PASS  kelvin_dT: shipped JS matches   [JS 3871.11 vs sympy 3871.11]
+PASS  kelvin_G: 1 degF per 50 ft as K/km (degF to K, ft to m)   [sympy 36.4538 K/km vs key 36.45 (tol 0.001)]
+PASS  kelvin_G: shipped JS matches   [JS 36.4538 vs sympy 36.4538]
+PASS  kelvin_1862_age: Kelvin 1862 age from his own inputs (toy I.1 M1 target)   [sympy 96.3941 Myr vs key 96.4 (tol 0.002)]
+PASS  kelvin_1862_age: shipped JS matches   [JS 96.3941 vs sympy 96.3941]
+PASS  grad_454: Conductive surface gradient at 4.54 Gyr (toy I.1 M2)   [sympy 5.31178 K/km vs key 5.31 (tol 0.002)]
+PASS  grad_454: shipped JS matches   [JS 5.31178 vs sympy 5.31178]
+PASS  dT_factor: How much hotter the start would need to be (I.1 M2)   [sympy 6.86282 none vs key 6.86 (tol 0.002)]
+PASS  dT_factor: shipped JS matches   [JS 6.86282 vs sympy 6.86282]
+PASS  kappa_factor: How much lower kappa would need to be (I.1 M2)   [sympy 47.0983 none vs key 47.1 (tol 0.002)]
+PASS  kappa_factor: shipped JS matches   [JS 47.0983 vs sympy 47.0983]
+PASS  T0_needed: Starting temperature needed for today's gradient at 4.54 Gyr   [sympy 26566.7 K vs key 26567 (tol 0.002)]
+PASS  T0_needed: shipped JS matches   [JS 26566.7 vs sympy 26566.7]
+PASS  skin_100: Cooled skin at 100 Myr   [sympy 61.0229 km vs key 61 (tol 0.002)]
+PASS  skin_100: shipped JS matches   [JS 61.0229 vs sympy 61.0229]
+PASS  skin_kelvin: Cooled skin at Kelvin's age (FIRMWARE v1.1: about 60 km)   [sympy 59.9126 km vs key 59.9 (tol 0.002)]
+PASS  skin_kelvin: shipped JS matches   [JS 59.9126 vs sympy 59.9126]
+PASS  m3_example: I.1 M3 feasibility: 1200 C start, kappa 1e-6, G 20 K/km gives an age inside 20-40 Myr   [sympy 36.3119 Myr vs key 36.3 (tol 0.003)]
+PASS  m3_skin: I.1 M3: skin at 33 Myr with kappa 1e-6 (about 30 km, +-15%)   [sympy 32.2707 km vs key 32.3 (tol 0.003)]
+PASS  flow_grad: I.1 M4 / Break One Rule: convecting interior at 1350 C under a 50 km lid   [sympy 27 K/km vs key 27 (tol 0.001)]
+PASS  flow_grad: shipped JS matches   [JS 27 vs sympy 27]
+PASS  furnace_m1: I.2 M1: Kelvin age factor with a 22 km radioactive crust at 2.5 uW/m3 (k = 3)   [sympy 4.04713 none vs key 4.05 (tol 0.003)]
+PASS  furnace_m1: shipped JS matches   [JS 4.04713 vs sympy 4.04713]
+PASS  earth_heat: PLANET MANUAL c1.budget: 0.092 W/m2 over 5.10e14 m2   [sympy 46.92 TW vs key 46.9 (tol 0.002)]
+PASS  E_bind: Accretion energy 3GM^2/(5R) (c1.accrete; FIRMWARE v1.2 about 2.2e32 J)   [sympy 2.24166e+32 J vs key 2.24e+32 (tol 0.003)]
+PASS  E_bind: shipped JS matches   [JS 2.24166e+32 vs sympy 2.24166e+32]
+PASS  E_bind_dT: Temperature rise if all accretion heat stayed: E/(M c)   [sympy 37536.1 K vs key 37500 (tol 0.002)]
+PASS  E_bind_dT: shipped JS matches   [JS 37536.1 vs sympy 37536.1]
+PASS  bulk_rad: Bulk radiogenic power (c1.budget, about 20 TW)   [sympy 19.52 TW vs key 19.5 (tol 0.002)]
+PASS  bulk_rad: shipped JS matches   [JS 19.52 vs sympy 19.52]
+PASS  U235_past: 235U heat 4.5 Gyr ago relative to today   [sympy 84.09 none vs key 84.1 (tol 0.002)]
+PASS  U235_past: shipped JS matches   [JS 84.09 vs sympy 84.09]
+PASS  U238_past: 238U heat 4.5 Gyr ago relative to today   [sympy 2.00995 none vs key 2.01 (tol 0.002)]
+PASS  U238_past: shipped JS matches   [JS 2.00995 vs sympy 2.00995]
+PASS  all_past_30: Total decay heat 3.0 Gyr ago vs today with central shares (T4-03 band)   [sympy 2.34977 none vs key 2.35 (tol 0.002)]
+PASS  all_past_45: Total decay heat 4.5 Gyr ago vs today with central shares (T4-03 band)   [sympy 4.83925 none vs key 4.84 (tol 0.002)]
+PASS  slope_455: Isochron slope at 4.55 Gyr   [sympy 0.617617 none vs key 0.6176 (tol 0.0002)]
+PASS  slope_455: shipped JS matches   [JS 0.617617 vs sympy 0.617617]
+PASS  slope_454: Isochron slope at 4.54 Gyr   [sympy 0.613373 none vs key 0.6134 (tol 0.0002)]
+PASS  slope_454: shipped JS matches   [JS 0.613373 vs sympy 0.613373]
+PASS  stored_life: Stored-heat lifetime at 47 TW with no income (M_earth, c 1000, dT 3000 K): about 12 Gyr   [sympy 12.0792 Gyr vs key 12.1 (tol 0.003)]
+PASS  stored_life: shipped JS matches   [JS 12.0792 vs sympy 12.0792]
+PASS  strutt_layer: I.2 M4: granite layer for 65 mW/m2 at 2.5 uW/m3   [sympy 26 km vs key 26 (tol 0.001)]
+PASS  strutt_layer: shipped JS matches   [JS 26 vs sympy 26]
+PASS  lumped_2gyr: I.3 M4 Holmes's handicap: lumped-uranium age of a 2.000 Gyr grain   [sympy 2.19445 Gyr vs key 2.194 (tol 0.003)]
+PASS  lumped_2gyr: shipped JS matches   [JS 2.19445 vs sympy 2.19445]
+PASS  half_life_lambda238: lambda = ln 2 / t_half for 238U   [sympy 1.55136e-10 1/yr vs key 1.55125e-10 (tol 0.0005)]
+PASS  half_life_lambda235: lambda = ln 2 / t_half for 235U   [sympy 9.84864e-10 1/yr vs key 9.8485e-10 (tol 0.0005)]
+PASS  isochron_455_inverse: Inverse isochron: slope 0.6176 gives 4.55 Gyr (sympy.nsolve)   [sympy 4.54996 Gyr vs key 4.55 (tol 0.001)]
+== 5 checkride
+PASS  30 items in shipped ride-data.js   [30]
+PASS  Tier 1 pool size 8
+PASS  Tier 2 pool size 8
+PASS  Tier 3 pool size 8
+PASS  Tier 4 pool size 6
+PASS  format mix tools10 commit7 bug5 plan3 mc2 argue3   [{"tools": 10, "commit": 7, "bug": 5, "plan": 3, "mc": 2, "argue": 3}]
+PASS  argue only in Tier 4
+PASS  Tier 1: 6 of 8 numeric (75%)   [6]
+PASS  Tier 2: 6 of 8 numeric (75%)   [6]
+PASS  Tier 3: 6 of 8 numeric (75%)   [6]
+PASS  heavy flags match the key (15 items)   [T1-03,T1-05,T2-01,T2-02,T2-03,T2-05,T2-06,T3-01,T3-02,T3-03,T3-04,T3-05,T3-06,T4-03,T4-05]
+PASS  heavyNote present exactly when heavy: 1
+PASS  conceptual set matches the key
+PASS  T1-01 is numeric
+PASS  T1-01 part 1 dimensions -> mg   [m0/2**n]
+PASS  T1-01: 200 seeds match sympy, in band, finite, positive, units consistent
+PASS  T1-02 is numeric
+PASS  T1-02 part 1 dimensions -> km   [d0*sqrt(k)]
+PASS  T1-02: 200 seeds match sympy, in band, finite, positive, units consistent
+PASS  T1-03 is numeric
+PASS  T1-03 part 1 dimensions -> s   [31557600000000000*A_Gyr]
+PASS  T1-03: 200 seeds match sympy, in band, finite, positive, units consistent
+PASS  T1-04 is numeric
+PASS  T1-04 part 1 dimensions -> Gyr   [thalf*log(dp + 1)/(1000000000*log(2))]
+PASS  T1-04: 200 seeds match sympy, in band, finite, positive, units consistent
+PASS  T1-05 is numeric
+PASS  T1-05 part 1 dimensions -> TW   [A*q/1000000000000]
+PASS  T1-05: 200 seeds match sympy, in band, finite, positive, units consistent
+PASS  T1-08 is numeric
+PASS  T1-08 part 1 dimensions -> mW/m2   [H*d]
+PASS  T1-08: 200 seeds match sympy, in band, finite, positive, units consistent
+PASS  T2-01 is numeric
+PASS  T2-01 part 1 dimensions -> %   [100/2**ratio]
+PASS  T2-01: 200 seeds match sympy, in band, finite, positive, units consistent
+PASS  T2-02 is numeric
+PASS  T2-02 part 1 dimensions -> Gyr   [thalf*log(dp + 1)/(1000000000*log(2))]
+PASS  T2-02: 200 seeds match sympy, in band, finite, positive, units consistent
+PASS  T2-03 is numeric
+PASS  T2-03 part 1 dimensions -> Myr   [dT**2/(31557600*pi*G**2*kappa)]
+PASS  T2-03: 200 seeds match sympy, in band, finite, positive, units consistent
+PASS  T2-04 is numeric
+PASS  T2-04 part 1 dimensions -> g   [m0/2**n]
+PASS  T2-04: 200 seeds match sympy, in band, finite, positive, units consistent
+PASS  T2-05 is numeric
+PASS  T2-05 part 1 dimensions -> TW   [M*(3.5e-27*K + 2.6e-26*Th + 9.8e-26*U)]
+PASS  T2-05 part 2 dimensions -> %   [M*(7.4468085106383e-27*K + 5.53191489361702e-26*Th + 2.08510638297872e-25*U)]
+PASS  T2-05: 200 seeds match sympy, in band, finite, positive, units consistent
+PASS  T2-06 is numeric
+PASS  T2-06 part 1 dimensions -> none   [2**(1.4208581983518e-9*tau)]
+PASS  T2-06 part 2 dimensions -> none   [2**(2.23813786929275e-10*tau)*(1 - s235) + 2**(1.4208581983518e-9*tau)*s235]
+PASS  T2-06: 200 seeds match sympy, in band, finite, positive, units consistent
+PASS  T3-01 is numeric
+PASS  T3-01 part 1 dimensions -> Gyr   [6.4464141821112*log((mu - r0 + rm)/mu)]
+PASS  T3-01: 200 seeds match sympy, in band, finite, positive, units consistent
+PASS  T3-02 is numeric
+PASS  T3-02 part 1 dimensions -> Gyr   [6.4464141821112*log(dpa + 1)]
+PASS  T3-02 part 2 dimensions -> Gyr   [6.4464141821112*log((-dpa + f - 1)/(f - 1))]
+PASS  T3-02: 200 seeds match sympy, in band, finite, positive, units consistent
+PASS  T3-03 is numeric
+PASS  T3-03 part 1 dimensions -> Myr   [6446.4141821112*log(119*m + 103*mU) - 6446.4141821112*log(-119*b + 119*m + 103*mU)]
+PASS  T3-03: 200 seeds match sympy, in band, finite, positive, units consistent
+PASS  T3-04 is numeric
+PASS  T3-04 part 1 dimensions   [nsolve inverse, Gyr]
+PASS  T3-04: 200 seeds match sympy, in band, finite, positive, units consistent
+PASS  T3-05 is numeric
+PASS  T3-05 part 1 dimensions -> Gyr   [0.7038*log(dp + 1)/log(2)]
+PASS  T3-05 part 2 dimensions -> none   [6.34839443023586]
+PASS  T3-05: 200 seeds match sympy, in band, finite, positive, units consistent
+PASS  T3-06 is numeric
+PASS  T3-06 part 1 dimensions -> Gyr   [-M*c*dT/(31557600000000000000000000000*H - 31557600000000000000000000000*Q)]
+PASS  T3-06: 200 seeds match sympy, in band, finite, positive, units consistent
+PASS  T4-03 is numeric
+PASS  T4-03 part 1 dimensions -> TW   [Hnow*(2**(7.11743772241993e-11*tau)*s2 + 2**(2.23813786929275e-10*tau)*s0 + 2**(8.01282051]
+PASS  T4-03 part 2 dimensions -> none   [2**(7.11743772241993e-11*tau)*s2 + 2**(2.23813786929275e-10*tau)*s0 + 2**(8.01282051282051]
+PASS  T4-03: 200 seeds match sympy, in band, finite, positive, units consistent
+PASS  T4-05 is numeric
+PASS  T4-05 part 1 dimensions -> Myr   [e*t/(1000000*(e + 1))]
+PASS  T4-05: 200 seeds match sympy, in band, finite, positive, units consistent
+PASS  T1-02: numeric commit distractors all outside tolerance (200 seeds)
+PASS  T2-03: numeric commit distractors all outside tolerance (200 seeds)
+PASS  T4-05: numeric commit distractors all outside tolerance (200 seeds)
+PASS  T1-01: tools structure over 200 seeds
+PASS  T1-02: commit structure over 200 seeds
+PASS  T1-03: bug structure over 200 seeds
+PASS  T1-04: plan structure over 200 seeds
+PASS  T1-05: tools structure over 200 seeds
+PASS  T1-06: mc structure over 200 seeds
+PASS  T1-07: commit structure over 200 seeds
+PASS  T1-08: tools structure over 200 seeds
+PASS  T2-01: tools structure over 200 seeds
+PASS  T2-02: plan structure over 200 seeds
+PASS  T2-03: commit structure over 200 seeds
+PASS  T2-04: bug structure over 200 seeds
+PASS  T2-05: tools structure over 200 seeds
+PASS  T2-06: tools structure over 200 seeds
+PASS  T2-07: commit structure over 200 seeds
+PASS  T2-08: bug structure over 200 seeds
+PASS  T3-01: tools structure over 200 seeds
+PASS  T3-02: commit structure over 200 seeds
+PASS  T3-03: plan structure over 200 seeds
+PASS  T3-04: tools structure over 200 seeds
+PASS  T3-05: bug structure over 200 seeds
+PASS  T3-06: tools structure over 200 seeds
+PASS  T3-07: mc structure over 200 seeds
+PASS  T3-08: commit structure over 200 seeds
+PASS  T4-01: argue structure over 200 seeds
+PASS  T4-02: argue structure over 200 seeds
+PASS  T4-03: tools structure over 200 seeds
+PASS  T4-04: argue structure over 200 seeds
+PASS  T4-05: commit structure over 200 seeds
+PASS  T4-06: bug structure over 200 seeds
+PASS  T1-06: five distinct options (answer + 4 traps)
+PASS  T3-07: five distinct options (answer + 4 traps)
+== 6 toys+surveys
+PASS  I.2 M2/M3 reference solution lights all three lamps   [TW 47.38 share 0.412]
+PASS  I.2 Break One Rule (no radioactivity) drops today's heat flow well below the measured value   [TW 22.9 vs 47.4]
+PASS  I.2 M1 factor within 25% of about 4
+PASS  I.1 M3 window reachable with measured inputs
+PASS  I.1 M4 flowing interior keeps an Earth-like gradient
+PASS  I.3 toy: 200 seeds, leaky grain below concordia, good grains concordant, key age = sympy
+PASS  Survey I.1: 200 seeds, t = (depth/a)^2 matches, bands ok
+PASS  Survey I.2: 200 seeds, q = k G and q6 = qm + D H6 (mW/m2 = km x uW/m3)
+PASS  Survey I.3 (flagship): 200 seeds, age from good grains matches sympy, cracked grain discordant
+PASS  Survey I.4: 200 seeds, stones on one isochron; nsolve recovers the age
+PASS  I.4 toy: 200 seeds, all clean-up cards + measured blank recover 4.55 Gyr within 1%
+PASS  I.4 Break One Rule (open door): age drifts by more than 1% in at least 180 of 200 seeds   [200 of 200]
+== 7 manual
+PASS  30 Chapter I PLANET MANUAL cards   [30]
+PASS  Badge audit: zero VECTOR badges in Chapter I
+PASS  2 DEPRECATED cards
+PASS  3 math-tool cards
+PASS  5 DEEP MANUAL cards
+PASS  22 LITE cards
+PASS  calculus only on DEEP MANUAL cards
+PASS  STACK LINK cards to Build the Suit Ch VIII present   [c1.radheat,c1.fade,c1.balance.d,c1.half,c1.dpclock,c1.dpclock.d]
+PASS  CORE SAMPLES: 4 records, 7 panels   [[{'id': 'CS1-1', 'unlock': 1, 'panels': 2}, {'id': 'CS1-2', 'unlock': 2, 'panels': 2}, {'id': 'CS1-3', 'unlock': 3, 'panels': 1}, {'id': 'CS1-4', 'unlock': 4, 'panels': 2}]]
+
+SUMMARY: 260 checks, 260 passed, 0 failed; 4000 seeded draws verified (200 seeds x 20 numeric items)
+EXIT 0

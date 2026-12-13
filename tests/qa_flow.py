@@ -1,0 +1,56 @@
+
+import asyncio, json
+from playwright.async_api import async_playwright
+BASE='http://127.0.0.1:18931/'
+async def main():
+    async with async_playwright() as p:
+        b=await p.chromium.launch(); ctx=await b.new_context(viewport={'width':1024,'height':768}, service_workers='block'); pg=await ctx.new_page(); errs=[]
+        pg.on('pageerror', lambda e: errs.append(str(e)))
+        pg.on('dialog', lambda d: asyncio.ensure_future(d.accept()))
+        await pg.goto(BASE+'index.html'); await pg.wait_for_timeout(300)
+        print('hub gauges', await pg.evaluate("document.querySelectorAll('.gauge').length"), await pg.evaluate("document.querySelector('[data-gauge=\"1\"] .gstate').textContent"))
+        for n in [1,2,3,4]:
+            await pg.goto(BASE+f'chapters/ch1/f{n}/index.html#story'); await pg.wait_for_timeout(300)
+            cnt=await pg.evaluate("document.querySelectorAll('.story-nav .dots i').length")
+            for i in range(cnt-1): await pg.click('[data-next]')
+            await pg.click('[data-done]'); await pg.wait_for_timeout(200)
+            tab=await pg.evaluate("RTPLesson.current()")
+            res=[]
+            for m in ['M1','M2','M3','M4']:
+                r=await pg.evaluate(f"(()=>{{const t=window.RTP_TOY_COOLING&&RTPToys&&{n}<=2?window.RTP_TOY_COOLING:window.RTP_TOY_HALFLIFE; t.mission('{m}'); const x=t.solve(); return JSON.stringify(x)}})()")
+                res.append(r[:60])
+            await pg.evaluate("location.hash='field'"); await pg.wait_for_timeout(300)
+            fr=await pg.evaluate(f"JSON.stringify(window.RTP_SURVEY_I{n}.solve())")
+            st=await pg.evaluate(f"JSON.stringify({{done:RTPStore.realDone(1,{n}), need:RTPStore.need(1,{n})}})")
+            print(f'I.{n}', 'after story tab=',tab, 'toy', res, 'field', fr, st)
+        await pg.goto(BASE+'chapters/ch1/f4/index.html#log'); await pg.wait_for_timeout(300)
+        print('stable card', await pg.evaluate("(document.querySelector('[data-stable]')||{}).textContent.slice(0,80)"))
+        await pg.goto(BASE+'chapters/ch1/f2/index.html#code'); await pg.wait_for_timeout(300)
+        print('deck tab cards', await pg.evaluate("document.querySelectorAll('.mcard').length"), 'enc', await pg.evaluate("document.querySelectorAll('.mcard.enc').length"))
+        await pg.goto(BASE+'chapters/ch1/ride.html'); await pg.wait_for_timeout(300)
+        # splash skip at frame 0
+        await pg.evaluate("void RTP_SPLASH.play(1)"); s0=await pg.evaluate("RTP_SPLASH.state()"); await pg.click('.splash .skip'); s1=await pg.evaluate("RTP_SPLASH.state()")
+        print('splash', s0, s1)
+        # guard check over seeds
+        bad=await pg.evaluate("(()=>{let bad=0;for(let s=1;s<=300;s++){for(let t=1;t<=4;t++){const d=RTP_RIDE.draw(t,s);const N=d.filter(x=>x.nc==='N').length,C=d.length-N,A=d.filter(x=>x.fmt==='argue').length; if(t<4?(N<1||C<1):A<1) bad++;}}return bad})()")
+        print('guard violations over 300 seeds x4 tiers:', bad)
+        for t in [1,2,3,4]:
+            for seed in [11,12,13]:
+                await pg.evaluate(f"RTP_RIDE.start({t},{seed},{{noSplash:true}})")
+                st=await pg.evaluate("RTP_RIDE.state()")
+                if st is None: print('tier',t,'locked'); break
+                for i in range(st['n']):
+                    await pg.evaluate("RTP_RIDE.solveCurrent()"); await pg.evaluate("RTP_RIDE.next()")
+                st=await pg.evaluate("RTP_RIDE.state()")
+                print('tier',t,'seed',seed,st['ids'],[round(c,2) for c in st['credits']],st['result'])
+        print('certified', await pg.evaluate("RTPStore.certified(1)"), 'T4 unlocked', await pg.evaluate("RTPStore.rideUnlocked(1,4)"))
+        # wrong unit test
+        await pg.evaluate("RTP_RIDE.start(1,5,{noSplash:true})"); 
+        await pg.evaluate("RTP_RIDE.solveCurrent()")
+        await pg.goto(BASE+'index.html'); await pg.wait_for_timeout(300)
+        print('hub after', await pg.evaluate("document.querySelector('[data-gauge=\"1\"]').textContent"))
+        await pg.goto(BASE+'archive/index.html'); await pg.wait_for_timeout(200)
+        print('archive open', await pg.evaluate("document.querySelectorAll('a.acard').length"), 'sealed', await pg.evaluate("document.querySelectorAll('.acard.sealed').length"))
+        print('errors', errs[:5])
+        await b.close()
+asyncio.run(main())
