@@ -1,0 +1,8 @@
+# ORIGIN: where Run the Planet came from
+
+Dated Sun Dec 13, 2026 (ET). The verbatim starter brief is not stored in the repo (it was a chat message to the previous bot); this note records its substance, taken from the approved M0 proposal (`Run-the-Planet-M0-Proposal.md` in this folder) and the owner's rulings.
+
+- **Request (Alex Bucur):** a fourth app in the family of Build the Suit (physics), Matter Kitchen (chemistry) and Keep It Alive (biology): an interactive Earth-science, climate and deep-time course for his son Avram (14), offline-first on iPad Safari, hosted on GitHub Pages, with locally vendored KaTeX + mhchem, a Python sympy answer-key gate, Playwright 4-viewport QA, and publishing by a cloud agent only after his explicit approval.
+- **Naming slip in the brief:** the brief addressed the owner by a different name; the correct owner is **Alex Bucur** (see rule 1 in `handover/WORKFLOW-RULES.md`). The M0 document in this folder has been corrected to Alex.
+- **M0:** concept and architecture proposal, approved Dec 13, 2026 with all 12 defaults (see `OWNER-RULES-LEDGER.md` section 2). **M1:** style swatch and cast sheets, then Chapter I and the engine (v1), then Alex's iPad review produced v1.1, then the Demo passcode (v1.1.1), then this handover.
+- **Milestone plan (from M0 section 6.1):** M0 proposal; M1 swatch + model sheets; M2 (in the proposal's numbering) engine shell, CONTROL hub and Chapter I complete with a Field Survey; then one chapter per milestone with its ROX ASKS pool; final: Chapter X Finale, ALL-UP TEST, polish. In practice the numbering shifted: the shipped `v1` = swatch + engine + Chapter I, so the next chapter (Chapter II) is the next milestone.

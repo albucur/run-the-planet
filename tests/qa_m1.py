@@ -2,7 +2,7 @@
 import asyncio, json, os, sys, re
 from playwright.async_api import async_playwright
 BASE=os.environ.get('RTP_BASE','http://127.0.0.1:18931/')
-SHOTS=os.environ.get('RTP_SHOTS','/workspace/rtp-qa-m1/shots')
+SHOTS=os.environ.get('RTP_SHOTS','/tmp/rtp-qa-shots')
 RED=[(1024,690),(1180,740),(768,920)]
 os.makedirs(SHOTS,exist_ok=True)
 PAGES=['index.html','toys.html','checkrides.html','chapters/ch1/index.html',

@@ -1,5 +1,13 @@
 # CHANGES
 
+## Handover (docs and tools only), Sun Dec 13, 2026 (America/New_York)
+No site file changed: the live build stays `v1.1.1` (cache `rtp-v1.1.1`). Added a zero-start handover so a bot on another account can continue from the repo alone:
+- `README-FIRST.md` (first file to read, with the boxed WORKFLOW RULES), `handover/WORKFLOW-RULES.md` (23 numbered standing rules, mirrored in `OWNER-RULES-LEDGER.md` at the root and in `docs/`), `handover/ONBOARDING-PROMPT.md`, `handover/CHARACTER-BIBLE.md`, `handover/ART-PIPELINE.md`, `handover/skills/` (kids-character-kit, alex-mentor-voice, sanitized).
+- `docs/HANDOVER.md` rewritten as the full zero-start guide; `docs/m0/` (approved M0 proposal as Markdown, owner name corrected, and ORIGIN.md).
+- `refs/` (Avram likeness refs, style swatch, cast sheets) now in the repo because the repo is going private; never precached. `tools/` now holds the art prompts, raw art sheets (the stale blue-haired Rox sheet is omitted), crop script, `run_gates.sh`, `greps.sh`, `pack_release.py`, `verify_archive.sh`, `shots.py`, `gen_sw.py`.
+- `tests/`: the QA scripts read `RTP_BASE` and `RTP_SHOTS` (default shots folder `/tmp/rtp-qa-shots`); `requirements.txt` now lists playwright and pillow.
+- `.gitignore` added.
+
 ## v1.1.1: Demo passcode, Sun Dec 13, 2026 (America/New_York)
 - Demo passcode set to the one Alex chose; only its SHA-256 hash is stored in `assets/js/admin.js`. Input is hashed exactly as typed.
 - Professor passcode stays a placeholder (deferred by Alex).

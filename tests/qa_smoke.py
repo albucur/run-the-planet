@@ -1,7 +1,8 @@
 
 import asyncio, json, sys
 from playwright.async_api import async_playwright
-BASE='http://127.0.0.1:18931/'
+import os
+BASE=os.environ.get('RTP_BASE','http://127.0.0.1:18931/')
 PAGES=['index.html','toys.html','checkrides.html','chapters/ch1/index.html','chapters/ch1/f1/index.html#story','chapters/ch1/f1/index.html#toy','chapters/ch1/f2/index.html#toy','chapters/ch1/f3/index.html#toy','chapters/ch1/f4/index.html#toy','chapters/ch1/f1/index.html#field','chapters/ch1/f2/index.html#field','chapters/ch1/f3/index.html#field','chapters/ch1/f4/index.html#field','chapters/ch1/f2/index.html#code','chapters/ch1/f4/index.html#log','chapters/ch1/ride.html','deck/index.html','archive/index.html','archive/record.html?id=CS1-1','admin/index.html']
 VPS=[(768,1024),(1024,768),(1180,820),(1440,900)]
 async def main():

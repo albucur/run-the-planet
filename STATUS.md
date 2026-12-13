@@ -1,13 +1,16 @@
 # STATUS: Run the Planet
 
-**Updated:** Sun Dec 13, 2026 (ET) · **Build:** v1.1.1 (Demo passcode set; v1.1 layout unchanged) · **Owner:** Alex Bucur
+**Updated:** Sun Dec 13, 2026 (ET) · **Build:** v1.1.1 live (handover files added; site unchanged) · **Owner:** Alex Bucur
 
 ## What's live
-- **v1.1 is live** on main of albucur/run-the-planet (see the v1.1 publish entry at the bottom). **v1.1.1 is packed and verified on the box and NOT published.**
-- Pre-publish history of v1, kept for reference:
-- Nothing yet. As of 10:45 AM ET Dec 13, 2026, both https://github.com/albucur/run-the-planet and https://albucur.github.io/run-the-planet/index.html returned 404.
-- v1 is **packed and verified on the box** and is ready for the publish job (Ledger Standing Rule 2).
-- Repo main sha: n/a (repo not created yet). The publish follow-up commit records it here.
+- **v1.1.1 is live** on GitHub Pages (main root): https://albucur.github.io/run-the-planet/index.html . Cache key `rtp-v1.1.1`, label `build v1.1.1`. Publish details are in the publish sections at the bottom of this file.
+- **Handover added (Dec 13, 2026, ET):** the repo now carries everything a bot on a different account needs to continue with no other access: `README-FIRST.md`, `handover/` (rules, onboarding prompt, character bible, art pipeline, skills), `docs/HANDOVER.md`, `docs/m0/`, `refs/` (Avram likeness refs; the repo is going private), `tools/` and `tests/`. Site files are unchanged by the handover (still `v1.1.1`); a docs/tools-only publish.
+- Pre-publish history of v1 (kept for reference): as of 10:45 AM ET Dec 13, 2026 the repo and Pages returned 404; v1 was packed and verified on the box, then published; v1.1 and v1.1.1 followed the same day.
+
+## Handover verification (box, Sun Dec 13, 2026 ET)
+- Handover clean-clone result (Sun Dec 13, 2026 ET): the handover archive was extracted into an empty folder and docs/HANDOVER.md section 5 was followed literally (python3 -m venv, pip install -r tests/requirements.txt, playwright install chromium, bash tools/run_gates.sh; node v24, Python 3.13). ALL GATES PASSED: 260/260 answer checks (4000 seeded draws); sweep 132 page loads, 0 issues, 0 external requests; storyfit, flows, offline (25 pages, 0 failures, 515/515 responses from the service worker); Demo passcode check 5/5 (run with the word supplied through the environment only); smoke and flow clean; 9/9 greps PASS. The clean-clone run caught one bug (greps.sh scanned the .venv), fixed in tools/greps.sh. Not tested on a real iPad.
+- Privacy/secrets greps: no plaintext passcodes, tokens or keys; zero external URLs in shipped code; no `refs/` entry in `sw.js`.
+- Files over 50 MB: none.
 
 ## v1.1.1 release archive (persistent store)
 - `/cursor/stores/store-f63de6c8-3f6d-436c-a7a7-76cf1e6a5278/backups/run-the-planet/v1.1.1/site-v1.1.1-overlay.tar.gz` (+ `.sha256`, `.manifest.txt`). Overlay on top of v1.1 on main.
@@ -70,8 +73,8 @@
 
 ## Waiting on Alex
 1. **Passcodes:** the Demo passcode is set in v1.1.1 (only its SHA-256 hash is stored). The Professor passcode is still a placeholder: Alex deferred it because there are no saved games or scores to review yet, so Professor mode can't be unlocked live.
-2. **refs/:** Alex is OK keeping `refs/` out of the public repo for now (he plans to make the repos private later). Overlays keep omitting `refs/`.
-3. **Publish go-ahead** per Standing Rule 2 (v1.1.1 not published).
+2. **refs/:** now IN the repo (Alex, Dec 13, 2026: the repo will go private, so the Avram likeness refs travel with it; no private zip needed). Never precached. **Check that Alex's GitHub plan supports Pages on a private repo before switching it private** (see docs/HANDOVER.md section 8).
+3. **Publish go-ahead** per Standing Rule 2 for the handover files (a docs/tools-only publish; the site does not change).
 
 ## Open questions / patch list
 See `docs/PATCH-LIST.md` (I.4 M4 STORM MODE balance, badge overlap, and the items above).
