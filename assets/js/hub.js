@@ -5,7 +5,7 @@
   var S = root.RTPStore, BASE = root.RTP_BASE || '', CHM = root.RTPChapters;
   var PLAYABLE = [1, 2, 3, 4, 5, 6, 7];
   var GAUGES = ['Clock & interior heat', 'Core & dynamo', 'Plate tectonics', 'Atmosphere & radiation', 'Carbon-silicate cycle', 'Oxygen & ozone', 'Ocean & air circulation', 'Ice & orbital cycles', 'Human-era feedbacks'];
-  var CH = [['I', 'How Old, How Hot?', ''], ['II', 'The Engine Room', 'Core & dynamo'], ['III', 'Moving Plates', 'Plate tectonics'], ['IV', 'The Blanket', 'Atmosphere & radiation'], ['V', 'The Thermostat', 'Carbon-silicate cycle'], ['VI', 'The Oxygen Revolution', 'Oxygen & ozone'], ['VII', 'Spinning Fluids', 'Ocean & air circulation'], ['VIII', 'Wobbles and Ice', 'Ice & orbital cycles'], ['IX', 'The Human Era', 'Human-era feedbacks'], ['X', 'Finale', 'All nine systems']];
+  var CH = [['I', 'How Old, How Hot?', ''], ['II', 'The Engine Room', 'Core & dynamo'], ['III', 'Moving Plates', 'Plate tectonics'], ['IV', 'The Blanket', 'Atmosphere & radiation'], ['V', 'The Thermostat', 'Carbon-silicate cycle'], ['VI', 'The Oxygen Revolution', 'Oxygen & ozone'], ['VII', 'Spinning Fluids', 'Ocean & air circulation'], ['VIII', 'Wobbles and Ice', 'Ice & orbital cycles'], ['IX', 'The Human Era', 'Opening soon'], ['X', 'Finale', 'All nine systems']];
   var EPOCHS = [[1, 'today'], [100, 'a human lifetime'], [1e4, 'the end of the last ice age'], [1e5, 'an ice-age cycle'], [6.6e7, 'the dinosaur-ending impact'], [3e8, 'supercontinent Pangaea forming'], [7e8, 'Snowball Earth'], [2.4e9, 'oxygen floods the air'], [4.0e9, 'oldest rocks'], [4.4e9, 'oldest zircon crystals'], [4.54e9, 'Earth forms']];
   var dialY = 1;
   function ic(n) { return root.RTPIcons ? root.RTPIcons.i(n) : ''; }

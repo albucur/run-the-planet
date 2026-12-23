@@ -139,7 +139,7 @@
 
   /* ================= V.4 Diagnose a Hothouse (flagship) ================= */
   function S4(box) {
-    var o = shell(box, 'Diagnose a Hothouse', 'A 5-million-year record of CO₂, temperature and weathering from a model world. Identify the trigger, estimate how long the recovery takes (until the extra CO₂ falls to 0.1 × pre-industrial), and name the feedback that brought it back.', '5 min');
+    var o = shell(box, 'Diagnose a Hothouse', 'A 5-million-year record of CO₂, temperature and weathering from a model world. Identify the trigger, estimate how long the recovery takes (until the extra CO₂ falls to 0.1 × 280 ppm), and name the feedback that brought it back.', '5 min');
     taskList(o, [['trig', 'Identify the trigger: a volcanic CO₂ pulse, or a collapse of weathering.'], ['rec', 'Commit the recovery time in millions of years.'], ['fb', 'Name the feedback that brought it back.']]);
     var cv = h('<canvas width="640" height="360" aria-label="5-million-year record of CO2, temperature and weathering"></canvas>'); o.l.appendChild(cv);
     var chT, chR, chF, d, seed = 1;
@@ -164,7 +164,7 @@
       var maxC = Math.max.apply(null, d.points.map(function (p) { return p.co2; }));
       var maxT = Math.max.apply(null, d.points.map(function (p) { return p.T; }));
       var maxW = Math.max.apply(null, d.points.map(function (p) { return p.W; }));
-      panel(g, 36, 130, 'co2', '#ffd36b', 'CO₂ (× pre-industrial)', 0, Math.ceil(maxC));
+      panel(g, 36, 130, 'co2', '#ffd36b', 'CO₂ (× 280 ppm)', 0, Math.ceil(maxC));
       panel(g, 140, 234, 'T', '#ff8a5a', 'TEMPERATURE (°C)', 0, Math.ceil(maxT / 5) * 5);
       panel(g, 244, 330, 'W', '#3fe0c8', 'WEATHERING (× normal)', 0, Math.ceil(maxW));
       g.fillStyle = '#dfe7ff'; g.font = 'bold 16px system-ui'; g.textAlign = 'center';
@@ -185,7 +185,7 @@
       if (tok && fok && e <= 0.05) n = 3;
       tick(o, 'trig', tok); tick(o, 'rec', rok); tick(o, 'fb', fok);
       var tn = d.trigger === 'volcanic' ? 'a volcanic CO₂ pulse: CO₂, temperature and weathering all jump together' : 'a weathering collapse: weathering drops first, then CO₂ and temperature climb';
-      return finish(o, 4, n, 'Trigger: ' + tn + '. CO₂ peaked at ' + d.peak.toFixed(1) + ' × pre-industrial (' + fmtC(d.peakT) + '). Recovery time = ' + d.tauMyr.toFixed(2) + ' × ln(' + (d.peak - 1).toFixed(1) + ' ÷ 0.1) = ' + d.recoveryMyr.toFixed(2) + ' million years. The feedback is negative: warmth speeds weathering, which draws CO₂ down.');
+      return finish(o, 4, n, 'Trigger: ' + tn + '. CO₂ peaked at ' + d.peak.toFixed(1) + ' × 280 ppm (' + fmtC(d.peakT) + '). Recovery time = ' + d.tauMyr.toFixed(2) + ' × ln(' + (d.peak - 1).toFixed(1) + ' ÷ 0.1) = ' + d.recoveryMyr.toFixed(2) + ' million years. The feedback is negative: warmth speeds weathering, which draws CO₂ down.');
     }
     o.act.addEventListener('click', function (e) { var a = e.target.getAttribute('data-a'); if (a === 'score') score(); if (a === 'reset') reset(seed + 1); });
     reset(1); best(o, 4);

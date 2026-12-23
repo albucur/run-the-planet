@@ -97,7 +97,7 @@
       hint: 'What does less CO₂ do to the blanket?', explain: 'Less CO₂ thins the blanket, so the planet cools back: a negative feedback.' }; } },
   { id: 'T3-04', tier: 3, fmt: 'tools', from: 'V.4', nc: 'N', heavy: 1, heavyNote: 'Exponential decay and natural logarithm: recovery time t = τ ln(E0/E).', title: 'Recovery time',
     gen: function (R) { var tau = r(uni(R, 0.2, 0.6), 2), E0 = r(uni(R, 2, 8), 1);
-      return { givens: { tau: tau, E0: E0 }, prompt: 'After a pulse, the extra CO₂ starts at <b>' + E0.toFixed(1) + '</b> × pre-industrial and decays with e-folding time <b>' + tau.toFixed(2) + ' million years</b>. Find the time until the excess falls to 0.1.',
+      return { givens: { tau: tau, E0: E0 }, prompt: 'After a pulse, the extra CO₂ starts at <b>' + E0.toFixed(1) + '</b> × 280 ppm and decays with e-folding time <b>' + tau.toFixed(2) + ' million years</b>. Find the time until the excess falls to 0.1.',
         tray: tray(R, [[T.rec, 1], [T.recW]]), parts: [{ label: 'recovery time', value: tau * Math.log(E0 / 0.1), unit: 'million years', units: MY, tol: 0.02 }],
         hint: 't = τ ln(E₀ ÷ E).', explain: 't = τ ln(E₀/0.1).' }; } },
   { id: 'T3-05', tier: 3, fmt: 'mc', from: 'V.4', nc: 'C', heavy: 0, heavyNote: '', title: 'Closing the case',
@@ -137,7 +137,7 @@
     gen: function (R) { return mc(R, 'If ice covered the continents, what would happen to the thermostat?', 'Weathering would nearly stop, so volcanic CO₂ could build up until the ice melted', ['Weathering would speed up and remove all CO₂', 'Volcanoes would stop releasing CO₂', 'The Sun would get brighter at once', 'The oceans would boil straight away'], 'Can frozen rock weather?', 'Ice-covered rock weathers very slowly, so CO₂ from volcanoes can accumulate. This case closes in Chapter VIII.'); } },
   { id: 'T4-06', tier: 4, fmt: 'tools', from: 'V.4', nc: 'N', heavy: 1, heavyNote: 'Exponential decay and natural logarithm: recovery time t = τ ln(E0/E).', title: 'Hothouse recovery',
     gen: function (R) { var tau = r(uni(R, 0.25, 0.7), 2), E0 = r(uni(R, 3, 9), 1);
-      return { givens: { tau: tau, E0: E0 }, prompt: 'A hothouse starts with extra CO₂ of <b>' + E0.toFixed(1) + '</b> × pre-industrial and an e-folding time of <b>' + tau.toFixed(2) + ' million years</b>. Find the time until the excess falls to 0.1.',
+      return { givens: { tau: tau, E0: E0 }, prompt: 'A hothouse starts with extra CO₂ of <b>' + E0.toFixed(1) + '</b> × 280 ppm and an e-folding time of <b>' + tau.toFixed(2) + ' million years</b>. Find the time until the excess falls to 0.1.',
         tray: tray(R, [[T.rec, 1], [T.recW]]), parts: [{ label: 'recovery time', value: tau * Math.log(E0 / 0.1), unit: 'million years', units: MY, tol: 0.02 }],
         hint: 't = τ ln(E₀ ÷ 0.1).', explain: 't = τ ln(E₀/E).' }; } }
   ];

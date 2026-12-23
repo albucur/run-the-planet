@@ -126,7 +126,7 @@
       g.fillStyle = last.T < 0 ? '#bfe6ff' : last.T > 35 ? '#ff8a5a' : '#3fe0c8'; g.beginPath(); g.arc(px, py, 8, 0, 7); g.fill();
       if (!RM && prog < 1) { g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 2; g.beginPath(); g.moveTo(px, T); g.lineTo(px, B); g.stroke(); }
       var sc = res.score;
-      cards.innerHTML = '<div>In liquid band<b>' + Math.round(sc.frac * 100) + '%</b></div><div>Coldest · warmest<b>' + fmtC(sc.minT) + ' · ' + fmtC(sc.maxT) + '</b></div><div>CO₂ start → today<b>' + fmtCO2(sc.startCO2) + ' → ' + fmtCO2(sc.endCO2) + ' × pre-industrial</b></div><div>Today<b>' + fmtC(sc.endT) + '</b></div>';
+      cards.innerHTML = '<div>In liquid band<b>' + Math.round(sc.frac * 100) + '%</b></div><div>Coldest · warmest<b>' + fmtC(sc.minT) + ' · ' + fmtC(sc.maxT) + '</b></div><div>CO₂ start → today<b>' + fmtCO2(sc.startCO2) + ' → ' + fmtCO2(sc.endCO2) + ' × 280 ppm</b></div><div>Today<b>' + fmtC(sc.endT) + '</b></div>';
     }
     function preview() { if (!st.run) draw(); else draw(); }
     function visible() { return cv.isConnected && !document.hidden && !!cv.offsetParent; }
@@ -152,7 +152,7 @@
         if (!g) return done(0, 'Commit the highest surface temperature reached.');
         if (g.u !== '°C' && g.u !== 'K') return done(0, 'Units, please: pick °C.');
         var e = Math.abs(toC(g) - sc.maxT), ok = st.explain === 'weathering';
-        var msg = 'With all land at the poles, cold and dry land weathers very slowly, so volcanic CO₂ piles up (today about ' + fmtCO2(sc.endCO2) + ' × pre-industrial) and the surface climbs to ' + fmtC(sc.maxT) + '. ';
+        var msg = 'With all land at the poles, cold and dry land weathers very slowly, so volcanic CO₂ piles up (today about ' + fmtCO2(sc.endCO2) + ' × 280 ppm) and the surface climbs to ' + fmtC(sc.maxT) + '. ';
         if (!ok) return done(0, msg + 'That is not the reason you picked.');
         return done(e <= 2 ? 3 : e <= 5 ? 2 : e <= 10 ? 1 : 0, msg + 'Highest temperature ' + fmtC(sc.maxT) + '.');
       }

@@ -13,7 +13,7 @@
     gough: 0.4,                 // Gough (1981): L(t) = 1 / (1 + 0.4 (1 - t / 4.57 Gyr))
     greenhouse_today_K: 33,     // surface minus effective temperature today
     sensitivity_K: 8,           // warming per doubling of CO2 (with water-vapour and ice feedbacks)
-    co2_today_ppm: 280,         // pre-industrial reference: 1 PAL = 280 ppm
+    co2_today_ppm: 280,         // baseline reference: 1 PAL = 280 ppm
     weather_T_scale_C: 13.6,    // weathering rate doubles roughly every 9.4 °C
     weather_co2_exp: 0.3,       // direct CO2 dependence of weathering
     response_Gyr: 0.3,          // console response time (slowed so recovery is visible on a 4-billion-year chart)

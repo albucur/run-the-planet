@@ -113,7 +113,7 @@
    P("VII.4-P5", 5, "LAB", "p15.jpg", "A swaggering figure with a round glass-dome head full of fog sits beside a warm glowing Pacific hologram while the crew react", [
     ["n", "CAMEO: HOTHOUSE. \"IS IT WARM IN HERE, OR IS IT ME? IT'S ME.\""],
     ["f", "He brought the heatwave. Naturally he did."],
-    ["v", "El Niño years often rank among the warmest years worldwide, on top of the long-term trend."]]),
+    ["v", "El Niño years often rank among the warmest years worldwide because that warm Pacific surface water releases extra heat into the air."]]),
    P("VII.4-P6", 6, "LAB", "p16.jpg", "The crew stand together at the big window looking at a calm Earth with Pacific cloud bands in warm golden sunrise light", [
     ["n", "OCEAN & AIR CIRCULATION: STABLE. GAUGE 7 ONLINE."],
     ["a", "Spin bends the wind, wind moves the water, water moves the heat."],

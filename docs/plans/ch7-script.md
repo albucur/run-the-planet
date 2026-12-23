@@ -247,7 +247,7 @@
 **Art:** `assets/art/ch7/p15.jpg` · alt: A swaggering figure with a round glass-dome head full of fog sits beside a warm glowing Pacific hologram while the crew react
 - **n:** CAMEO: HOTHOUSE. "IS IT WARM IN HERE, OR IS IT ME? IT'S ME."
 - **f:** He brought the heatwave. Naturally he did.
-- **v:** El Niño years often rank among the warmest years worldwide, on top of the long-term trend.
+- **v:** El Niño years often rank among the warmest years worldwide because that warm Pacific surface water releases extra heat into the air.
 
 #### VII.4-P6 · LAB
 **Art:** `assets/art/ch7/p16.jpg` · alt: The crew stand together at the big window looking at a calm Earth with Pacific cloud bands in warm golden sunrise light
