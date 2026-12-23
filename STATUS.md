@@ -1,9 +1,34 @@
 # STATUS: Run the Planet
 
-**Updated:** Wed Dec 23, 2026 (ET) · **Build:** v1.8 (Chapter VI · The Oxygen Revolution) complete and gate-verified on the box, held for publishing with Chapter VII (v1.9); live site still v1.7 (Character Art Audit & Redraws + Chapter Opening/Closing Eye-Candy + Story Landing Thumbnails) published live on https://albucur.github.io/run-the-planet/index.html (Wed Dec 23, 2026 ET) · **Owner:** Alex Bucur
+**Updated:** Wed Dec 23, 2026 (ET) · **Build:** v1.9 (Chapter VII · Spinning Fluids), published live together with Chapter VI (v1.8) on https://albucur.github.io/run-the-planet/index.html (Wed Dec 23, 2026 ET) · **Owner:** Alex Bucur
 
-## v1.8 Chapter VI · The Oxygen Revolution (complete and gate-verified on box, Wed Dec 23, 2026 ET)
-- **Status:** **Complete and gate-verified on the box**, committed locally on `main`, **not published**. Held for publishing together with Chapter VII (`v1.9`) per Alex's instruction (queue Chapter VII and publish only after it is complete; keep version control and backups). The live site stays on `v1.7`. Build label `build v1.8`; service worker cache `rtp-v1.8` (359 precache entries; `refs/` and dev folders excluded).
+## v1.9 Chapter VII · Spinning Fluids (published live with v1.8, Wed Dec 23, 2026 ET)
+- **Status:** **Published live** on Wed Dec 23, 2026 (ET) to GitHub Pages (`main` root), together with Chapter VI (`v1.8`), per Alex's instruction to publish only after Chapter VII was complete: https://albucur.github.io/run-the-planet/index.html . Build label `build v1.9`; service worker cache `rtp-v1.9` (403 precache entries; `refs/` and dev folders excluded). 7 of 10 chapters open.
+- **What changed in `v1.9`:**
+  - Chapter VII *Spinning Fluids* (ocean & air circulation, Hub gauge 7): four files VII.1 *Why Winds Bend*, VII.2 *Trade Winds and the 30° Deserts*, VII.3 *The Ocean Conveyor*, VII.4 *When the Pacific Sloshes*, each with BRIEFING, CONSOLE, MANUAL, SURVEY and FIRMWARE tabs (`chapters/ch7/`).
+  - Signature console toy **SPIN TABLE** (`chapters/ch7/spintable.js`, model in `assets/js/ch7lib.js`): one mode per file (Coriolis, Hadley Cells, Conveyor, Pacific Slosh); rotation-rate and equator-to-pole-heating dials; desert latitude ≈ 30° × H^0.25 ÷ √R; map missions pass within 3° with the matching cell count; BREAK ONE RULE (BONUS, VII.1 to VII.3 M4: rotation stops, one giant cell); STORM MODE (BONUS, VII.4 M4: giant planet with at least 10 bands).
+  - Four Chapter VII Field Surveys (`chapters/ch7/surveys.js`): *Bend the Wind*, *Find the Desert Belt*, *Weigh the Seawater*, *Forecast an El Niño Year* (flagship).
+  - Chapter VII ROX ASKS checkride (`chapters/ch7/ride.html`, `ride-data.js`): 30 items, 4 tiers (8/8/8/6), 8 heavy items (data only). 20 Chapter VII PLANET MANUAL cards (`assets/js/deck-data-ch7.js`); 6 FIELD NOTES and 3 CORE SAMPLES records (`assets/js/ch7-extras.js`): *Hadley's Overlooked Paper*, *Why London Is Milder Than Labrador*, *The Sudden Chill* (Cold Case, opens in VII.3). Chapter VII art in `assets/art/ch7/`: 29 panels plus bespoke opening `open.jpg` and closing `close.jpg`. Chapter landing page uses the v1.7 layout.
+  - Finish-pass polish: removed the doubled "BONUS:" in the STORM MODE brief; compacted *Forecast an El Niño Year* so the whole survey, including the scored result, sits above the footer at 1180×820 with all text at 16 px or larger; fixed a leftover write to the removed readout cards ("ro is not defined") that stopped that survey from loading.
+  - Answer gate extended with `tests/answer-keys/ch7.json` and `tests/dump_ch7.cjs`; Playwright/flow gates extended to Chapter VII. Hub, archive, indexes and chapter pages wired for Chapter VII.
+- **Gate suite (final files, port 18975, `RTP_DEMO_PASS` via env; 7 chapters):** ALL GATES PASSED (exit 0):
+  - `answers`: exit 0 · 845/845 checks passed, 23,600 seeded draws verified (200 seeds x 20 numeric items).
+  - `qa_m1` (storyfit sweep flows offline uichecks demopass): exit 0.
+    - `sweep`: 760 page loads, 0 issues, 0 external requests.
+    - `storyfit`: 135 story steps per landscape viewport (student & Professor), 0 failures in all 16 viewport runs; portrait rotate prompt OK.
+    - `uichecks`: 2717 loads, 0 failures, 0 small-font hits, 0 banned-word hits, rotate prompt hidden in landscape.
+    - `demopass`: 5/5 passed.
+    - `flows`: Chapters II to VII files all close with 3-star toy missions and 3-star surveys; 0 page errors; Chapter VII: 8 heavy notes in data, 32 ride runs checked, 0 student/Demo-visible leaks.
+    - `offline`: 149/149 pages offline from `rtp-v1.9` (6743/6743 responses from SW; 403 precache entries, none missing), old caches deleted, 0 external requests.
+  - `smoke`: exit 0 · ALL CLEAN.
+  - `flow`: exit 0 · Chapters I to VII certified; Chapter VII guard violations over 300 seeds x 4 tiers: 0; archive 22 open / 0 sealed after Chapter VII; errors [].
+  - `greps`: exit 0 · all 9 PASS.
+- **Visual inspection (1180×820):** `/tmp/rtp-v19-*.png` screenshots (Hub, Chapter VII landing, briefing/story, SPIN TABLE, surveys, checkride). *Forecast an El Niño Year* fits above the footer before and after submitting at 1180×820; on smaller landscape screens (1024×768, 1180×740) the scored result can run under the footer and is reachable by scrolling.
+- **Release archive:** `rtp-v1.9.tar.gz` (+ `.sha256`, `.manifest.txt`) in the persistent store `releases/` folder; verified on a fresh extraction (`tools/verify_archive.sh --no-gates`, since the full gate suite had just passed on this exact tree): checksum OK, 574 manifest files, 0 mismatches.
+- As-built records: `docs/plans/ch7-script.md`, `docs/plans/ch7-checkride-plan.md`.
+
+## v1.8 Chapter VI · The Oxygen Revolution (published live with v1.9, Wed Dec 23, 2026 ET)
+- **Status:** **Published live** on Wed Dec 23, 2026 (ET) to GitHub Pages, together with Chapter VII (`v1.9`), per Alex's instruction (queue Chapter VII and publish only after it is complete; keep version control and backups). Build label `build v1.8`; service worker cache `rtp-v1.8` (359 precache entries; `refs/` and dev folders excluded).
 - **What changed in `v1.8`:**
   - Chapter VI *The Oxygen Revolution* (oxygen & ozone, Hub gauge 6): four files VI.1 *Rust in the Rocks*, VI.2 *The First Polluters*, VI.3 *The Methane Crash*, VI.4 *Learning to Breathe Poison*, each with BRIEFING, CONSOLE, MANUAL, SURVEY and FIRMWARE tabs (`chapters/ch6/`).
   - Signature console toy **OXYGEN LEDGER** (`chapters/ch6/oxygenledger.js`, model in `assets/js/ch6lib.js`): one mode per file (Iron Bands, Sources & Sinks, Methane, Ozone); oxygen-source, iron-sink and volcanic-gas-sink dials; RUN 1 BILLION YEARS draws oxygen (log scale) and surface temperature from 2.8 to 1.8 billion years ago with the 0.2% to 5% of today goal band; M1 to M3 + M4 BONUS; BREAK ONE RULE: REMOVE ALL IRON FROM THE OCEAN (BONUS, VI.1 to VI.3 M4); STORM MODE (BONUS, VI.4 M4: oxygen ends at or above 50% of today, ozone shield in place).
@@ -24,7 +49,7 @@
   - `flow`: exit 0 · Chapters I to VI certified; all Chapter VI files close with 3-star toy missions and 3-star surveys; Chapter VI guard violations over 300 seeds x 4 tiers: 0; archive 19 open / 0 sealed after Chapter VI; errors [].
   - `greps`: exit 0 · all 9 PASS.
 - **Visual inspection (1180×820):** 38 `/tmp/rtp-v18-*.png` screenshots (Hub, Chapter VI landing, briefing/story, toy, survey, checkride and per-file tabs). Lower parts of the VI.4 survey and the landing-page closing card sit below the fold at 1180×820 until scrolled, as in earlier chapters.
-- **Release archive:** Packing in progress (filled in below before commit).
+- **Release archive:** `rtp-v1.8.tar.gz` (+ `.sha256`, `.manifest.txt`) in the persistent store `releases/` folder, verified on a fresh extraction: 515 manifest files, 0 mismatches.
 - As-built records: `docs/plans/ch6-script.md`, `docs/plans/ch6-checkride-plan.md`.
 
 ## v1.7 Character Art Audit, Chapter Eye-Candy & Story Thumbnails (Wed Dec 23, 2026 ET)

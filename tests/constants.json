@@ -657,5 +657,84 @@
    "v": 2000,
    "u": "none"
   }
+ },
+ "ch7": {
+  "_note": "Chapter VII (Spinning Fluids) constants. Must match RTP_CH7.C in assets/js/ch7lib.js.",
+  "omega_earth_rad_s": {
+   "v": 7.2921e-05,
+   "u": "none"
+  },
+  "desert_earth_deg": {
+   "v": 30,
+   "u": "none"
+  },
+  "heat_power": {
+   "v": 0.25,
+   "u": "none"
+  },
+  "cells_earth": {
+   "v": 3,
+   "u": "none"
+  },
+  "match_tol_deg": {
+   "v": 3,
+   "u": "none"
+  },
+  "stopped_below": {
+   "v": 0.05,
+   "u": "none"
+  },
+  "giant_bands_goal": {
+   "v": 10,
+   "u": "none"
+  },
+  "jet_earth_m_s": {
+   "v": 30,
+   "u": "none"
+  },
+  "conveyor_years": {
+   "v": 1000,
+   "u": "none"
+  },
+  "rho0": {
+   "v": 1027,
+   "u": "none"
+  },
+  "t0": {
+   "v": 10,
+   "u": "none"
+  },
+  "s0": {
+   "v": 35,
+   "u": "none"
+  },
+  "alpha": {
+   "v": 0.15,
+   "u": "none"
+  },
+  "beta": {
+   "v": 0.78,
+   "u": "none"
+  },
+  "coriolis_year": {
+   "v": 1835,
+   "u": "none"
+  },
+  "hadley_year": {
+   "v": 1735,
+   "u": "none"
+  },
+  "stommel_year": {
+   "v": 1961,
+   "u": "none"
+  },
+  "broecker_year": {
+   "v": 1987,
+   "u": "none"
+  },
+  "bjerknes_year": {
+   "v": 1969,
+   "u": "none"
+  }
  }
 }

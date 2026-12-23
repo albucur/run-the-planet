@@ -531,3 +531,16 @@ button.btn.unit-pill,.btn.unit-pill{text-transform:none}
   .ctile.story-card,.ctile.ride-card{flex-direction:column}
   .ctile.story-card .cthumb,.ctile.ride-card .ride-thumb{flex:0 0 auto;height:150px;border-right:0;border-bottom:1px solid var(--hair)}
 }
+/* v1.9: compact Chapter VII flagship survey (Forecast an El Nino Year) so it fits one iPad landscape screen */
+.s4compact .choice.s4row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:1px 0!important}
+.s4compact .choice.s4row>.small{margin-bottom:0!important;flex:1 1 auto}
+.s4compact .choice.s4row>.row{flex:0 0 auto}
+.s4compact .commit{margin:4px 0}
+.s4compact .commit{grid-template-columns:auto minmax(0,1fr) minmax(0,130px);margin:3px 0}
+.s4compact .commit label{grid-column:auto;white-space:nowrap}
+.s4compact + .row, .toy .rcol:has(.s4compact) .feedback{margin:4px 0;padding:5px 10px}
+/* v1.9: S4 scored result sits under the controls in the right column, in the space beside the map */
+.toy.s4grid .rcol > .feedback{line-height:1.25;margin-top:4px!important;padding-top:3px;padding-bottom:3px}
+/* v1.9: S4 tighter choice rows (40px buttons) leave room for the full-width result line */
+.toy.s4grid .rcol .choice.s4row .btn{min-height:44px;padding-top:6px;padding-bottom:6px}
+.toy.s4grid .rcol > .row .btn{min-height:44px;padding-top:6px;padding-bottom:6px}

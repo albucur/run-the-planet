@@ -1,6 +1,17 @@
 # CHANGES
 
-## v1.8 — Wed Dec 23, 2026 (ET) · Chapter VI · The Oxygen Revolution (complete on box; held for publishing with Chapter VII v1.9)
+## v1.9 — Wed Dec 23, 2026 (ET) · Chapter VII · Spinning Fluids (published live with Chapter VI v1.8)
+- Added Chapter VII *Spinning Fluids* (ocean & air circulation, Hub gauge 7): files VII.1 *Why Winds Bend*, VII.2 *Trade Winds and the 30° Deserts*, VII.3 *The Ocean Conveyor*, VII.4 *When the Pacific Sloshes* (`chapters/ch7/`), each with briefing story, console, manual, survey and firmware tabs.
+- Added the SPIN TABLE console toy (`chapters/ch7/spintable.js`, model `assets/js/ch7lib.js`) with four modes (Coriolis, Hadley Cells, Conveyor, Pacific Slosh), rotation and heating dials, desert and rain belts on a planet map, M1 to M3 + M4 BONUS, BREAK ONE RULE (rotation stops), and STORM MODE (giant planet, at least 10 bands, VII.4).
+- Added four Chapter VII Field Surveys (`chapters/ch7/surveys.js`: *Bend the Wind*, *Find the Desert Belt*, *Weigh the Seawater*, *Forecast an El Niño Year*), the Chapter VII ROX ASKS checkride (30 items, 4 tiers), 20 Chapter VII PLANET MANUAL cards, 6 FIELD NOTES and 3 CORE SAMPLES records, and Chapter VII art (`assets/art/ch7/`: 29 panels, bespoke `open.jpg` and `close.jpg`).
+- Finish pass: removed the doubled "BONUS:" in the STORM MODE brief; compacted *Forecast an El Niño Year* to fit one 1180×820 landscape screen (16 px font floor kept); fixed "ro is not defined", which stopped that survey from loading.
+- Extended the answer gate (`tests/answer-keys/ch7.json`, `tests/dump_ch7.cjs`) and the Playwright/flow gates to cover Chapter VII.
+- Bumped build label to `build v1.9`; regenerated `sw.js` as `rtp-v1.9`.
+- Final 7-chapter gate suite: ALL GATES PASSED (answers 845/845, 23,600 seeded draws; sweep 760 page loads, 0 issues, 0 external requests; storyfit 0 failures; uichecks 2717 loads, 0 failures; Demo passcode 5/5; offline 149/149 pages from `rtp-v1.9`; smoke ALL CLEAN; flow Chapters I to VII certified; greps all 9 PASS).
+- Published Chapters VI (`v1.8`) and VII (`v1.9`) together to GitHub Pages, with a fresh backup branch first and only the 2 most recent backups kept.
+- As-built records for Alex's review: `docs/plans/ch7-script.md`, `docs/plans/ch7-checkride-plan.md`.
+
+## v1.8 — Wed Dec 23, 2026 (ET) · Chapter VI · The Oxygen Revolution (published live with Chapter VII v1.9)
 - Added Chapter VI *The Oxygen Revolution* (oxygen & ozone, Hub gauge 6): files VI.1 *Rust in the Rocks*, VI.2 *The First Polluters*, VI.3 *The Methane Crash*, VI.4 *Learning to Breathe Poison* (`chapters/ch6/`), each with briefing story, console, manual, survey and firmware tabs.
 - Added the OXYGEN LEDGER console toy (`chapters/ch6/oxygenledger.js`, model `assets/js/ch6lib.js`) with four modes (Iron Bands, Sources & Sinks, Methane, Ozone), oxygen-source, iron-sink and volcanic-gas-sink dials, a 1-billion-year oxygen and temperature chart with the goal band, M1 to M3 + M4 BONUS, BREAK ONE RULE: REMOVE ALL IRON FROM THE OCEAN, and STORM MODE (ozone shield, VI.4).
 - Added four Chapter VI Field Surveys (`chapters/ch6/surveys.js`: *Bands in the Core*, *Oxygen Budget*, *Methane Thermometer*, *Read the Rock Core*), the Chapter VI ROX ASKS checkride (30 items, 4 tiers), 23 Chapter VI PLANET MANUAL cards (`assets/js/deck-data-ch6.js`), 6 FIELD NOTES and 3 CORE SAMPLES records (`assets/js/ch6-extras.js`), and Chapter VI art (`assets/art/ch6/`: 28 panels, bespoke `open.jpg` / `close.jpg`).

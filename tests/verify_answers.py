@@ -132,7 +132,7 @@ def jpath(obj, path):
 if JS:
     sec = '3 constants'
     for key, rec in CONST.items():
-        if key.startswith('_') or key in ('ch2', 'ch3', 'ch4', 'ch5', 'ch6'): continue
+        if key.startswith('_') or key in ('ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7'): continue
         jv = JS['C'].get(key)
         check(jv is not None and rel(jv, rec['v']) < 1e-12, sec, 'constants.json == RTP_CH1.C.' + key, '%r vs %r' % (rec['v'], jv))
     check(abs(sum(CONST[k]['v'] for k in ['share_U238', 'share_U235', 'share_Th232', 'share_K40']) - 1) < 1e-9, sec, 'heat shares sum to 1')
@@ -995,6 +995,117 @@ if J6:
     for extra_ in ('open.jpg', 'close.jpg'):
         check(os.path.exists(os.path.join(art_dir, extra_)), sec, 'Chapter VI %s eye-candy art exists' % extra_)
     seed_count += ch6_draws
+
+
+# ---------------------------------------------------------------- 13. Chapter VII (Spinning Fluids, v1.9)
+sec = '13 chapter VII'
+K7 = json.load(open(os.path.join(HERE, 'answer-keys', 'ch7.json')))
+proc7 = subprocess.run(['node', os.path.join(HERE, 'dump_ch7.cjs'), str(SEEDS)], cwd=ROOT, capture_output=True, text=True)
+if proc7.returncode != 0:
+    check(False, sec, 'node dump of shipped Chapter VII JS', proc7.stderr[-800:]); J7 = None
+else:
+    J7 = json.loads(proc7.stdout); check(True, sec, 'node dump of shipped Chapter VII JS', '%d items, %d seeds' % (len(J7['items']), SEEDS))
+C7 = CONST.get('ch7', {})
+if J7:
+    for key, rec in C7.items():
+        if key.startswith('_'): continue
+        jv = J7['C'].get(key)
+        check(jv is not None and rel(jv, rec['v']) < 1e-12, sec, 'constants.json ch7.%s == RTP_CH7.C' % key, '%r vs %r' % (rec['v'], jv))
+    check(set(J7['C']) == set(k_ for k_ in C7 if not k_.startswith('_')), sec, 'every RTP_CH7.C constant is pinned in constants.json')
+    items7 = {it['id']: it for it in J7['items']}
+    check(len(items7) == K7['counts']['items'], sec, '30 items in shipped ch7 ride-data.js', str(len(items7)))
+    tiers7 = {}
+    for it in J7['items']: tiers7.setdefault(str(it['tier']), []).append(it)
+    check({k_: len(v_) for k_, v_ in tiers7.items()} == K7['counts']['tiers'], sec, 'tier pools 8/8/8/6')
+    check(sorted(it['id'] for it in J7['items'] if it['heavy'] == 1) == sorted(K7['heavy']), sec, 'heavy flags match the Chapter VII key (5 items)')
+    check(all((it['heavy'] == 1) == bool(it['heavyNote']) for it in J7['items']), sec, 'heavyNote present exactly when heavy: 1')
+    cvals7 = {k_: C7[k_]['v'] for k_ in C7 if not k_.startswith('_')}
+    ch7_draws = 0
+    for iid, spec in K7['seeded'].items():
+        it = items7[iid]; bad = []
+        syms = {g: sp.Symbol(g, positive=True) for g in spec['givens']}
+        loc = {'log': sp.log}; loc.update(syms); loc.update({c_: sp.Float(v_) for c_, v_ in cvals7.items()})
+        fn = sp.lambdify([syms[g] for g in spec['givens']], sp.sympify(spec['formula'], locals=loc), 'math')
+        names = list(spec['givens'].keys())
+        for d in it['draws']:
+            g = d['givens']
+            if len(d['parts']) != 1: bad.append('seed %d part count' % d['seed']); continue
+            jp = d['parts'][0]
+            pv = fn(*[g[n] for n in names])
+            if jp['unit'] != spec['unit']: bad.append('seed %d unit %s' % (d['seed'], jp['unit']))
+            if jp['unit'] not in jp['units'] or len(set(jp['units'])) < 3: bad.append('seed %d unit not offered' % d['seed'])
+            if not math.isfinite(jp['value']) or jp['value'] <= 0: bad.append('seed %d bad value' % d['seed'])
+            elif rel(jp['value'], pv) > 1e-6: bad.append('seed %d drift JS %.8g vs sympy %.8g' % (d['seed'], jp['value'], pv))
+            lo, hi = spec['band']
+            if not (lo <= jp['value'] <= hi): bad.append('seed %d out of band %.4g' % (d['seed'], jp['value']))
+            if d['tray'] is not None and (not any(x['ok'] for x in d['tray']) or all(x['ok'] for x in d['tray'])): bad.append('seed %d tray' % d['seed'])
+            ch7_draws += 1
+        check(not bad, sec, iid + ': %d seeds match sympy (%s), in band, units consistent' % (len(it['draws']), spec['formula']), '; '.join(bad[:4]))
+    for iid, it in items7.items():
+        bad = []
+        for d in it['draws']:
+            if it['fmt'] == 'mc' and (len(d['mc']) != 5 or sum(x['ok'] for x in d['mc']) != 1): bad.append('mc must be 5 options, one answer')
+            if it['fmt'] == 'commit' and (not d['commit'] or sum(x['ok'] for x in d['commit']) != 1): bad.append('commit needs one right option')
+            if it['fmt'] == 'plan' and (sum(x['decoy'] for x in d['steps']) != 1 or sum(x['ok'] for x in d['steps']) < 4): bad.append('plan structure')
+            if it['fmt'] == 'bug' and not (0 <= d['bug']['bad'] < d['bug']['n']): bad.append('bug index')
+            if it['fmt'] == 'argue' and (d['argue']['ok'] < d['argue']['need'] or d['argue']['rebutOk'] != 1): bad.append('argue structure')
+            if it['fmt'] == 'tools' and not d['tray']: bad.append('tools without tray')
+            if not d['hint']: bad.append('no hint')
+            if 'heavy' in (d['prompt'] or '').lower(): bad.append('heavy leaked into prompt')
+        check(not bad, sec, iid + ': %s structure over %d seeds' % (it['fmt'], len(it['draws'])), '; '.join(sorted(set(bad))[:3]))
+    S7 = J7['surveys']
+    bad = []
+    S7 = J7['surveys']
+    bad = []
+    for sv in S7['VII1']:
+        f_ = 2 * C7['omega_earth_rad_s']['v'] * math.sin(math.radians(sv['lat']))
+        if rel(sv['f'], f_) > 1e-9 or rel(sv['f1e5'], f_ * 1e5) > 1e-9: bad.append('f drift')
+        if rel(sv['accel'], f_ * sv['speed']) > 1e-9: bad.append('accel drift')
+    check(not bad, sec, 'Survey VII.1 Bend the Wind: %d seeds, f = 2 Omega sin(lat), a = f v' % len(S7['VII1']), '; '.join(sorted(set(bad))[:3]))
+    bad = []
+    for sv in S7['VII2']:
+        if rel(sv['desert'], min(85, 30 * sv['heat'] ** 0.25 / math.sqrt(sv['rot']))) > 1e-9: bad.append('desert drift')
+    check(not bad, sec, 'Survey VII.2 Find the Desert Belt: %d seeds, desert latitude = 30 x H^0.25 / sqrt(R)' % len(S7['VII2']), '; '.join(sorted(set(bad))[:3]))
+    bad = []
+    for sv in S7['VII3']:
+        if abs(sv['rho'] - (1027 - 0.15 * (sv['T'] - 10) + 0.78 * (sv['S'] - 35))) > 1e-9: bad.append('density drift')
+    check(not bad, sec, 'Survey VII.3 Weigh the Seawater: %d seeds, rho = 1027 - 0.15(T - 10) + 0.78(S - 35)' % len(S7['VII3']), '; '.join(sorted(set(bad))[:3]))
+    bad = []
+    for sv in S7['VII4']:
+        nino = {'peru': 'wetter', 'aus': 'drier', 'cal': 'wetter', 'wpac': 'drier'}
+        nina = {'peru': 'drier', 'aus': 'wetter', 'cal': 'drier', 'wpac': 'wetter'}
+        if sv['kind'] not in ('nino', 'nina'): bad.append('kind')
+        elif sv['answer'] != (nino if sv['kind'] == 'nino' else nina): bad.append('coast forecast')
+        if sv['kind'] == 'nino' and not (sv['sst'] > 0 and sv['wind'] < 100): bad.append('nino signs')
+        if sv['kind'] == 'nina' and not (sv['sst'] < 0 and sv['wind'] > 100): bad.append('nina signs')
+        if sv['monthsToPeak'] != (sv['peak'] - sv['onset']) % 12: bad.append('timing')
+        if len(sv['coasts']) != 4: bad.append('coasts')
+    check(not bad, sec, 'Survey VII.4 Forecast an El Nino Year: %d seeds, four coasts forecast from SST, winds and thermocline, timing consistent' % len(S7['VII4']), '; '.join(sorted(set(bad))[:3]))
+    check(len(set(sv['kind'] for sv in S7['VII4'])) == 2, sec, 'Survey VII.4 draws both El Nino and La Nina years')
+    ch7_draws += sum(len(v_) for v_ in S7.values())
+    cE = K7 and J7
+    e_ = J7
+    MS = J7['toy']['missions']
+    for key_, v_ in sorted(MS.items()):
+        so, st_ = v_['solved'], v_['start']
+        if v_['kind'] == 'storm':
+            check(so['bands'] >= C7['giant_bands_goal']['v'] and st_['bands'] < C7['giant_bands_goal']['v'], sec, 'SPIN TABLE %s STORM MODE: start has %d bands, Demo solution reaches %d bands' % (key_, st_['bands'], so['bands']))
+        elif v_['kind'] == 'rule':
+            check(so['stopped'] and so['cells'] == 1 and so['desert'] is None and not so['stormsSpin'] and not st_['stopped'], sec, 'SPIN TABLE %s Break One Rule: rotation stopped, one giant cell, 30 degree deserts gone, storms not spinning' % key_)
+        else:
+            check(v_['solvedVerdict'] == 'ok' and v_['startVerdict'] != 'ok', sec, 'SPIN TABLE %s: starting settings fail (%s), Demo solution matches the target map (desert %.1f deg)' % (key_, v_['startVerdict'], so['desert']))
+    c1 = J7
+    dk7 = J7['deck']
+    check(len(dk7) == K7['counts']['deck'], sec, 'PLANET MANUAL: 20 Chapter VII cards', str(len(dk7)))
+    check(sum(1 for c_ in dk7 if c_['badge'] == 'VECTOR') == 0, sec, 'Badge audit: zero VECTOR badges in Chapter VII')
+    check(len(J7['notes']) == K7['counts']['notes'], sec, 'FIELD NOTES: 6 Chapter VII entries', str(len(J7['notes'])))
+    check(len(J7['records']) == K7['counts']['records'] and J7['recordsAll'] == K7['counts']['recordsAll'], sec, 'CORE SAMPLES: 3 Chapter VII records (22 total)', str([r_['id'] for r_ in J7['records']]))
+    used = set(J7['storyImgs']) | set(i_ for r_ in J7['records'] for i_ in r_['imgs'])
+    art_dir = os.path.join(ROOT, 'assets', 'art', 'ch7')
+    check(all(os.path.exists(os.path.join(art_dir, i_)) for i_ in used), sec, 'every Chapter VII art file referenced exists', str(sorted(i_ for i_ in used if not os.path.exists(os.path.join(art_dir, i_)))))
+    for extra_ in ('open.jpg', 'close.jpg'):
+        check(os.path.exists(os.path.join(art_dir, extra_)), sec, 'Chapter VII %s eye-candy art exists' % extra_)
+    seed_count += ch7_draws
 
 
 # ---------------------------------------------------------------- report

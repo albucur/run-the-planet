@@ -1,0 +1,156 @@
+{
+ "seeded": {
+  "T1-02": {
+   "formula": "2*omega_earth_rad_s*sin(lat*pi/180)*1e5",
+   "givens": {
+    "lat": "degrees"
+   },
+   "unit": "10⁻⁵ per second",
+   "band": [
+    2,
+    15
+   ]
+  },
+  "T2-07": {
+   "formula": "2*omega_earth_rad_s*sin(lat*pi/180)*1e5",
+   "givens": {
+    "lat": "degrees"
+   },
+   "unit": "10⁻⁵ per second",
+   "band": [
+    2,
+    15
+   ]
+  },
+  "T2-01": {
+   "formula": "2*omega_earth_rad_s*sin(lat*pi/180)*v",
+   "givens": {
+    "lat": "degrees",
+    "v": "m/s"
+   },
+   "unit": "m/s²",
+   "band": [
+    0.0001,
+    0.01
+   ]
+  },
+  "T4-06": {
+   "formula": "2*omega_earth_rad_s*sin(lat*pi/180)*v",
+   "givens": {
+    "lat": "degrees",
+    "v": "m/s"
+   },
+   "unit": "m/s²",
+   "band": [
+    0.0001,
+    0.01
+   ]
+  },
+  "T4-01": {
+   "formula": "2*omega_earth_rad_s*R*sin(lat*pi/180)*1e5",
+   "givens": {
+    "lat": "degrees",
+    "R": "x Earth"
+   },
+   "unit": "10⁻⁵ per second",
+   "band": [
+    0.5,
+    45
+   ]
+  },
+  "T3-01": {
+   "formula": "1/sin(lat*pi/180)",
+   "givens": {
+    "lat": "degrees"
+   },
+   "unit": "times",
+   "band": [
+    1,
+    2.1
+   ]
+  },
+  "T1-06": {
+   "formula": "rho0 - alpha*(T - t0) + beta*(S - s0)",
+   "givens": {
+    "T": "C",
+    "S": "psu"
+   },
+   "unit": "kg/m³",
+   "band": [
+    1020,
+    1032
+   ]
+  },
+  "T3-04": {
+   "formula": "rho0 - alpha*(T - t0) + beta*(S - s0)",
+   "givens": {
+    "T": "C",
+    "S": "psu"
+   },
+   "unit": "kg/m³",
+   "band": [
+    1020,
+    1032
+   ]
+  },
+  "T4-03": {
+   "formula": "rho0 - alpha*(T - t0) + beta*(S - s0)",
+   "givens": {
+    "T": "C",
+    "S": "psu"
+   },
+   "unit": "kg/m³",
+   "band": [
+    1020,
+    1032
+   ]
+  },
+  "T2-02": {
+   "formula": "Min(85, desert_earth_deg*H**heat_power/sqrt(R))",
+   "givens": {
+    "R": "x Earth",
+    "H": "x Earth"
+   },
+   "unit": "degrees",
+   "band": [
+    10,
+    85
+   ]
+  },
+  "T4-02": {
+   "formula": "Min(85, desert_earth_deg*H**heat_power/sqrt(R))",
+   "givens": {
+    "R": "x Earth",
+    "H": "x Earth"
+   },
+   "unit": "degrees",
+   "band": [
+    10,
+    85
+   ]
+  }
+ },
+ "counts": {
+  "items": 30,
+  "tiers": {
+   "1": 8,
+   "2": 8,
+   "3": 8,
+   "4": 6
+  },
+  "deck": 20,
+  "notes": 6,
+  "records": 3,
+  "recordsAll": 22
+ },
+ "heavy": [
+  "T1-02",
+  "T1-06",
+  "T2-01",
+  "T2-02",
+  "T3-01",
+  "T4-01",
+  "T4-02",
+  "T4-03"
+ ]
+}

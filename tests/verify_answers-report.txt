@@ -764,6 +764,101 @@ PASS  CORE SAMPLES: 3 Chapter VI records (19 total)   [['CS6-1', 'CS6-2', 'CS6-3
 PASS  every Chapter VI art file referenced exists   [[]]
 PASS  Chapter VI open.jpg eye-candy art exists
 PASS  Chapter VI close.jpg eye-candy art exists
+== 13 chapter VII
+PASS  node dump of shipped Chapter VII JS   [30 items, 200 seeds]
+PASS  constants.json ch7.omega_earth_rad_s == RTP_CH7.C   [7.2921e-05 vs 7.2921e-05]
+PASS  constants.json ch7.desert_earth_deg == RTP_CH7.C   [30 vs 30]
+PASS  constants.json ch7.heat_power == RTP_CH7.C   [0.25 vs 0.25]
+PASS  constants.json ch7.cells_earth == RTP_CH7.C   [3 vs 3]
+PASS  constants.json ch7.match_tol_deg == RTP_CH7.C   [3 vs 3]
+PASS  constants.json ch7.stopped_below == RTP_CH7.C   [0.05 vs 0.05]
+PASS  constants.json ch7.giant_bands_goal == RTP_CH7.C   [10 vs 10]
+PASS  constants.json ch7.jet_earth_m_s == RTP_CH7.C   [30 vs 30]
+PASS  constants.json ch7.conveyor_years == RTP_CH7.C   [1000 vs 1000]
+PASS  constants.json ch7.rho0 == RTP_CH7.C   [1027 vs 1027]
+PASS  constants.json ch7.t0 == RTP_CH7.C   [10 vs 10]
+PASS  constants.json ch7.s0 == RTP_CH7.C   [35 vs 35]
+PASS  constants.json ch7.alpha == RTP_CH7.C   [0.15 vs 0.15]
+PASS  constants.json ch7.beta == RTP_CH7.C   [0.78 vs 0.78]
+PASS  constants.json ch7.coriolis_year == RTP_CH7.C   [1835 vs 1835]
+PASS  constants.json ch7.hadley_year == RTP_CH7.C   [1735 vs 1735]
+PASS  constants.json ch7.stommel_year == RTP_CH7.C   [1961 vs 1961]
+PASS  constants.json ch7.broecker_year == RTP_CH7.C   [1987 vs 1987]
+PASS  constants.json ch7.bjerknes_year == RTP_CH7.C   [1969 vs 1969]
+PASS  every RTP_CH7.C constant is pinned in constants.json
+PASS  30 items in shipped ch7 ride-data.js   [30]
+PASS  tier pools 8/8/8/6
+PASS  heavy flags match the Chapter VII key (5 items)
+PASS  heavyNote present exactly when heavy: 1
+PASS  T1-02: 200 seeds match sympy (2*omega_earth_rad_s*sin(lat*pi/180)*1e5), in band, units consistent
+PASS  T2-07: 200 seeds match sympy (2*omega_earth_rad_s*sin(lat*pi/180)*1e5), in band, units consistent
+PASS  T2-01: 200 seeds match sympy (2*omega_earth_rad_s*sin(lat*pi/180)*v), in band, units consistent
+PASS  T4-06: 200 seeds match sympy (2*omega_earth_rad_s*sin(lat*pi/180)*v), in band, units consistent
+PASS  T4-01: 200 seeds match sympy (2*omega_earth_rad_s*R*sin(lat*pi/180)*1e5), in band, units consistent
+PASS  T3-01: 200 seeds match sympy (1/sin(lat*pi/180)), in band, units consistent
+PASS  T1-06: 200 seeds match sympy (rho0 - alpha*(T - t0) + beta*(S - s0)), in band, units consistent
+PASS  T3-04: 200 seeds match sympy (rho0 - alpha*(T - t0) + beta*(S - s0)), in band, units consistent
+PASS  T4-03: 200 seeds match sympy (rho0 - alpha*(T - t0) + beta*(S - s0)), in band, units consistent
+PASS  T2-02: 200 seeds match sympy (Min(85, desert_earth_deg*H**heat_power/sqrt(R))), in band, units consistent
+PASS  T4-02: 200 seeds match sympy (Min(85, desert_earth_deg*H**heat_power/sqrt(R))), in band, units consistent
+PASS  T1-01: mc structure over 200 seeds
+PASS  T1-02: tools structure over 200 seeds
+PASS  T1-03: mc structure over 200 seeds
+PASS  T1-04: mc structure over 200 seeds
+PASS  T1-05: commit structure over 200 seeds
+PASS  T1-06: tools structure over 200 seeds
+PASS  T1-07: mc structure over 200 seeds
+PASS  T1-08: mc structure over 200 seeds
+PASS  T2-01: tools structure over 200 seeds
+PASS  T2-02: tools structure over 200 seeds
+PASS  T2-03: mc structure over 200 seeds
+PASS  T2-04: mc structure over 200 seeds
+PASS  T2-05: commit structure over 200 seeds
+PASS  T2-06: mc structure over 200 seeds
+PASS  T2-07: tools structure over 200 seeds
+PASS  T2-08: mc structure over 200 seeds
+PASS  T3-01: tools structure over 200 seeds
+PASS  T3-02: mc structure over 200 seeds
+PASS  T3-03: mc structure over 200 seeds
+PASS  T3-04: tools structure over 200 seeds
+PASS  T3-05: mc structure over 200 seeds
+PASS  T3-06: mc structure over 200 seeds
+PASS  T3-07: commit structure over 200 seeds
+PASS  T3-08: mc structure over 200 seeds
+PASS  T4-01: tools structure over 200 seeds
+PASS  T4-02: tools structure over 200 seeds
+PASS  T4-03: tools structure over 200 seeds
+PASS  T4-04: mc structure over 200 seeds
+PASS  T4-05: argue structure over 200 seeds
+PASS  T4-06: tools structure over 200 seeds
+PASS  Survey VII.1 Bend the Wind: 200 seeds, f = 2 Omega sin(lat), a = f v
+PASS  Survey VII.2 Find the Desert Belt: 200 seeds, desert latitude = 30 x H^0.25 / sqrt(R)
+PASS  Survey VII.3 Weigh the Seawater: 200 seeds, rho = 1027 - 0.15(T - 10) + 0.78(S - 35)
+PASS  Survey VII.4 Forecast an El Nino Year: 200 seeds, four coasts forecast from SST, winds and thermocline, timing consistent
+PASS  Survey VII.4 draws both El Nino and La Nina years
+PASS  SPIN TABLE 1-M1: starting settings fail (high), Demo solution matches the target map (desert 30.0 deg)
+PASS  SPIN TABLE 1-M2: starting settings fail (low), Demo solution matches the target map (desert 38.7 deg)
+PASS  SPIN TABLE 1-M3: starting settings fail (high), Demo solution matches the target map (desert 22.2 deg)
+PASS  SPIN TABLE 1-M4 Break One Rule: rotation stopped, one giant cell, 30 degree deserts gone, storms not spinning
+PASS  SPIN TABLE 2-M1: starting settings fail (low), Demo solution matches the target map (desert 32.6 deg)
+PASS  SPIN TABLE 2-M2: starting settings fail (high), Demo solution matches the target map (desert 22.4 deg)
+PASS  SPIN TABLE 2-M3: starting settings fail (low), Demo solution matches the target map (desert 47.0 deg)
+PASS  SPIN TABLE 2-M4 Break One Rule: rotation stopped, one giant cell, 30 degree deserts gone, storms not spinning
+PASS  SPIN TABLE 3-M1: starting settings fail (high), Demo solution matches the target map (desert 19.4 deg)
+PASS  SPIN TABLE 3-M2: starting settings fail (low), Demo solution matches the target map (desert 29.5 deg)
+PASS  SPIN TABLE 3-M3: starting settings fail (high), Demo solution matches the target map (desert 30.5 deg)
+PASS  SPIN TABLE 3-M4 Break One Rule: rotation stopped, one giant cell, 30 degree deserts gone, storms not spinning
+PASS  SPIN TABLE 4-M1: starting settings fail (low), Demo solution matches the target map (desert 38.3 deg)
+PASS  SPIN TABLE 4-M2: starting settings fail (high), Demo solution matches the target map (desert 24.1 deg)
+PASS  SPIN TABLE 4-M3: starting settings fail (cells), Demo solution matches the target map (desert 22.4 deg)
+PASS  SPIN TABLE 4-M4 STORM MODE: start has 6 bands, Demo solution reaches 10 bands
+PASS  PLANET MANUAL: 20 Chapter VII cards   [20]
+PASS  Badge audit: zero VECTOR badges in Chapter VII
+PASS  FIELD NOTES: 6 Chapter VII entries   [6]
+PASS  CORE SAMPLES: 3 Chapter VII records (22 total)   [['CS7-1', 'CS7-2', 'CS7-3']]
+PASS  every Chapter VII art file referenced exists   [[]]
+PASS  Chapter VII open.jpg eye-candy art exists
+PASS  Chapter VII close.jpg eye-candy art exists
 
-SUMMARY: 751 checks, 751 passed, 0 failed; 20600 seeded draws verified (200 seeds x 20 numeric items)
+SUMMARY: 845 checks, 845 passed, 0 failed; 23600 seeded draws verified (200 seeds x 20 numeric items)
 EXIT 0
