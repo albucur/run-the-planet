@@ -1,0 +1,136 @@
+{
+ "seeded": {
+  "T1-02": {
+   "formula": "Q0 + e + o + p",
+   "givens": {
+    "e": "W/m2",
+    "o": "W/m2",
+    "p": "W/m2"
+   },
+   "unit": "W/m²",
+   "band": [
+    430,
+    530
+   ]
+  },
+  "T1-06": {
+   "formula": "dt/N",
+   "givens": {
+    "dt": "kyr",
+    "N": "cycles"
+   },
+   "unit": "kyr",
+   "band": [
+    20,
+    110
+   ]
+  },
+  "T4-06": {
+   "formula": "dt/N",
+   "givens": {
+    "dt": "kyr",
+    "N": "cycles"
+   },
+   "unit": "kyr",
+   "band": [
+    20,
+    110
+   ]
+  },
+  "T2-01": {
+   "formula": "S0/4*(1 - alb)",
+   "givens": {
+    "alb": "fraction"
+   },
+   "unit": "W/m²",
+   "band": [
+    100,
+    300
+   ]
+  },
+  "T2-04": {
+   "formula": "A*cos(th*pi/180)",
+   "givens": {
+    "A": "W/m2",
+    "th": "degrees"
+   },
+   "unit": "W/m²",
+   "band": [
+    1,
+    25
+   ]
+  },
+  "T3-01": {
+   "formula": "Q0 + A_e*cos(2*pi*t/P_e + pe*pi/180) + A_o*cos(2*pi*t/P_o + po*pi/180) + A_p*cos(2*pi*t/P_p + pp*pi/180)",
+   "givens": {
+    "t": "kyr",
+    "pe": "degrees",
+    "po": "degrees",
+    "pp": "degrees"
+   },
+   "unit": "W/m²",
+   "band": [
+    430,
+    530
+   ]
+  },
+  "T3-05": {
+   "formula": "S0/4*(ai - aw)",
+   "givens": {
+    "ai": "fraction",
+    "aw": "fraction"
+   },
+   "unit": "W/m²",
+   "band": [
+    50,
+    100
+   ]
+  },
+  "T4-01": {
+   "formula": "(sin((25 + e2)*pi/180)/sin((25 + e1)*pi/180) - 1)*100",
+   "givens": {
+    "e1": "degrees",
+    "e2": "degrees"
+   },
+   "unit": "%",
+   "band": [
+    0.3,
+    6
+   ]
+  },
+  "T4-02": {
+   "formula": "warm - snow",
+   "givens": {
+    "co2": "x today",
+    "warm": "C",
+    "snow": "C"
+   },
+   "unit": "°C",
+   "band": [
+    30,
+    45
+   ]
+  }
+ },
+ "counts": {
+  "items": 30,
+  "tiers": {
+   "1": 8,
+   "2": 8,
+   "3": 8,
+   "4": 6
+  },
+  "deck": 23,
+  "notes": 6,
+  "records": 3,
+  "recordsAll": 25
+ },
+ "heavy": [
+  "T1-02",
+  "T2-04",
+  "T3-01",
+  "T3-05",
+  "T4-01",
+  "T4-02"
+ ]
+}

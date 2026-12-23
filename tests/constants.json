@@ -736,5 +736,112 @@
    "v": 1969,
    "u": "none"
   }
+ },
+ "ch8": {
+  "_note": "Chapter VIII (Wobbles and Ice) constants. Must match RTP_CH8.C in assets/js/ch8lib.js.",
+  "Q0": {
+   "v": 480,
+   "u": "none"
+  },
+  "A_e": {
+   "v": 6,
+   "u": "none"
+  },
+  "A_o": {
+   "v": 14,
+   "u": "none"
+  },
+  "A_p": {
+   "v": 24,
+   "u": "none"
+  },
+  "P_e": {
+   "v": 100,
+   "u": "none"
+  },
+  "P_o": {
+   "v": 41,
+   "u": "none"
+  },
+  "P_p": {
+   "v": 23,
+   "u": "none"
+  },
+  "ice_age_below": {
+   "v": 456,
+   "u": "none"
+  },
+  "end_above": {
+   "v": 504,
+   "u": "none"
+  },
+  "S0": {
+   "v": 1361,
+   "u": "none"
+  },
+  "A_olr": {
+   "v": 205,
+   "u": "none"
+  },
+  "B_olr": {
+   "v": 2.0,
+   "u": "none"
+  },
+  "g_co2": {
+   "v": 5.35,
+   "u": "none"
+  },
+  "alb_ice": {
+   "v": 0.52,
+   "u": "none"
+  },
+  "alb_warm": {
+   "v": 0.3,
+   "u": "none"
+  },
+  "alb_fixed": {
+   "v": 0.3,
+   "u": "none"
+  },
+  "T_cold": {
+   "v": -12,
+   "u": "none"
+  },
+  "T_warm": {
+   "v": 0,
+   "u": "none"
+  },
+  "snow_below_C": {
+   "v": -15,
+   "u": "none"
+  },
+  "escape_co2": {
+   "v": 32,
+   "u": "none"
+  },
+  "agassiz_year": {
+   "v": 1837,
+   "u": "none"
+  },
+  "milankovic_year": {
+   "v": 1941,
+   "u": "none"
+  },
+  "mud_year": {
+   "v": 1976,
+   "u": "none"
+  },
+  "kirschvink_year": {
+   "v": 1992,
+   "u": "none"
+  },
+  "hoffman_year": {
+   "v": 1998,
+   "u": "none"
+  },
+  "alvarez_year": {
+   "v": 1980,
+   "u": "none"
+  }
  }
 }

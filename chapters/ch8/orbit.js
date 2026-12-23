@@ -149,10 +149,10 @@
       g.fillStyle = '#dfe7ff'; g.textAlign = 'right'; g.font = 'bold 16px system-ui';
       [440, 480, 520].forEach(function (q) { g.fillText(String(q), x0 - 6, Y(q) + 5); });
       g.textAlign = 'center'; [0, 100, 200, 300].forEach(function (t) { g.fillText(String(t), X(t), yb + 20); });
-      g.fillText('time (kyr)  ·  65° N summer sunlight (W/m²)', (x0 + x1) / 2 + 30, yb + 20 > 0 ? 376 : 0);
+      
       var cue = spec().cue, qc = K.insol(cue, st);
       g.strokeStyle = '#ff8a6b'; g.lineWidth = 2; g.beginPath(); g.moveTo(X(cue), 36); g.lineTo(X(cue), yb); g.stroke();
-      g.fillStyle = '#ff8a6b'; g.textAlign = 'center'; g.fillText('CUE ' + cue, X(cue), 32 - 0);
+      g.fillStyle = '#ff8a6b'; g.textAlign = 'center'; g.textAlign = 'left'; g.fillText('CUE ' + cue + ' kyr', x1 - 110, 22);
       g.fillStyle = '#ff8a6b'; g.beginPath(); g.arc(X(cue), Y(qc), 7, 0, 7); g.fill();
       var ice = K.iceFromQ(qc);
       globeIce(g, 552, 200, 72, ice, false);
@@ -184,8 +184,9 @@
       g.fillStyle = cur.state === 'snowball' ? '#ffffff' : '#ff8a6b'; g.beginPath(); g.arc(X(Fx), Y(cur.T), 8, 0, 7); g.fill();
       g.font = 'bold 16px system-ui'; g.textAlign = 'left';
       g.fillStyle = '#7fd1ff'; g.fillText('cooling branch', x0 + 8, yt + 20);
+      g.fillStyle = '#f4f7ff'; g.textAlign = 'right'; g.fillText(r.fb ? 'FEEDBACK: ON' : 'FEEDBACK: OFF', x1 - 8, yt + 20); g.textAlign = 'left';
       g.fillStyle = '#ffd36b'; g.fillText('warming branch', x0 + 8, yt + 42);
-      g.fillStyle = '#f4f7ff'; g.fillText(r.fb ? 'ICE-ALBEDO FEEDBACK: ON' : 'ICE-ALBEDO FEEDBACK: OFF', x0 + 150, yt + 20);
+      
       var snow = cur.state === 'snowball';
       globeIce(g, 545, 150, 78, snow ? 1 : Math.max(0, Math.min(1, (16 - cur.T) / 30)), snow);
       g.fillStyle = '#dfe7ff'; g.textAlign = 'center'; g.fillText(snow ? 'SNOWBALL' : (cur.state === 'warm' ? 'WARM' : 'COLD'), 545, 256);
@@ -211,7 +212,6 @@
       panel(x0, 260, 41, '#7fd1ff', 'before: 41 kyr pace', 60);
       panel(350, 260, 100, '#ffd36b', 'after: 100 kyr pace', 60);
       g.fillStyle = '#f4f7ff'; g.font = 'bold 17px system-ui'; g.textAlign = 'center'; g.fillText('switch about 1 million years ago (Mid-Pleistocene Transition)', 335, 215);
-      panel(x0, 550, 41, '#b9a4ff', '', 0);  // overwritten below
       // redraw lower band cleanly
       var yt = 235, yb = 355;
       g.fillStyle = '#071233'; g.fillRect(x0 - 2, yt - 2, 556, 126);

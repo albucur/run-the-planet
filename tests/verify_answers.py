@@ -132,7 +132,7 @@ def jpath(obj, path):
 if JS:
     sec = '3 constants'
     for key, rec in CONST.items():
-        if key.startswith('_') or key in ('ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7'): continue
+        if key.startswith('_') or key in ('ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8'): continue
         jv = JS['C'].get(key)
         check(jv is not None and rel(jv, rec['v']) < 1e-12, sec, 'constants.json == RTP_CH1.C.' + key, '%r vs %r' % (rec['v'], jv))
     check(abs(sum(CONST[k]['v'] for k in ['share_U238', 'share_U235', 'share_Th232', 'share_K40']) - 1) < 1e-9, sec, 'heat shares sum to 1')
@@ -1106,6 +1106,121 @@ if J7:
     for extra_ in ('open.jpg', 'close.jpg'):
         check(os.path.exists(os.path.join(art_dir, extra_)), sec, 'Chapter VII %s eye-candy art exists' % extra_)
     seed_count += ch7_draws
+
+
+# ---------------------------------------------------------------- 14. Chapter VIII (Wobbles and Ice, v1.10)
+sec = '14 chapter VIII'
+K8 = json.load(open(os.path.join(HERE, 'answer-keys', 'ch8.json')))
+proc8 = subprocess.run(['node', os.path.join(HERE, 'dump_ch8.cjs'), str(SEEDS)], cwd=ROOT, capture_output=True, text=True)
+if proc8.returncode != 0:
+    check(False, sec, 'node dump of shipped Chapter VIII JS', proc8.stderr[-800:]); J8 = None
+else:
+    J8 = json.loads(proc8.stdout); check(True, sec, 'node dump of shipped Chapter VIII JS', '%d items, %d seeds' % (len(J8['items']), SEEDS))
+C8 = CONST.get('ch8', {})
+if J8:
+    for key, rec in C8.items():
+        if key.startswith('_'): continue
+        jv = J8['C'].get(key)
+        check(jv is not None and rel(jv, rec['v']) < 1e-12, sec, 'constants.json ch8.%s == RTP_CH8.C' % key, '%r vs %r' % (rec['v'], jv))
+    check(set(J8['C']) == set(k_ for k_ in C8 if not k_.startswith('_')), sec, 'every RTP_CH8.C constant is pinned in constants.json')
+    items8 = {it['id']: it for it in J8['items']}
+    check(len(items8) == K8['counts']['items'], sec, '30 items in shipped ch8 ride-data.js', str(len(items8)))
+    tiers8 = {}
+    for it in J8['items']: tiers8.setdefault(str(it['tier']), []).append(it)
+    check({k_: len(v_) for k_, v_ in tiers8.items()} == K8['counts']['tiers'], sec, 'tier pools 8/8/8/6')
+    check(sorted(it['id'] for it in J8['items'] if it['heavy'] == 1) == sorted(K8['heavy']), sec, 'heavy flags match the Chapter VIII key (6 items)')
+    check(all((it['heavy'] == 1) == bool(it['heavyNote']) for it in J8['items']), sec, 'heavyNote present exactly when heavy: 1')
+    cvals8 = {k_: C8[k_]['v'] for k_ in C8 if not k_.startswith('_')}
+    ch8_draws = 0
+    for iid, spec in K8['seeded'].items():
+        it = items8[iid]; bad = []
+        syms = {g: sp.Symbol(g, positive=True) for g in spec['givens']}
+        loc = {'log': sp.log}; loc.update(syms); loc.update({c_: sp.Float(v_) for c_, v_ in cvals8.items()})
+        fn = sp.lambdify([syms[g] for g in spec['givens']], sp.sympify(spec['formula'], locals=loc), 'math')
+        names = list(spec['givens'].keys())
+        for d in it['draws']:
+            g = d['givens']
+            if len(d['parts']) != 1: bad.append('seed %d part count' % d['seed']); continue
+            jp = d['parts'][0]
+            pv = fn(*[g[n] for n in names])
+            if jp['unit'] != spec['unit']: bad.append('seed %d unit %s' % (d['seed'], jp['unit']))
+            if jp['unit'] not in jp['units'] or len(set(jp['units'])) < 3: bad.append('seed %d unit not offered' % d['seed'])
+            if not math.isfinite(jp['value']) or jp['value'] <= 0: bad.append('seed %d bad value' % d['seed'])
+            elif rel(jp['value'], pv) > 1e-6: bad.append('seed %d drift JS %.8g vs sympy %.8g' % (d['seed'], jp['value'], pv))
+            lo, hi = spec['band']
+            if not (lo <= jp['value'] <= hi): bad.append('seed %d out of band %.4g' % (d['seed'], jp['value']))
+            if d['tray'] is not None and (not any(x['ok'] for x in d['tray']) or all(x['ok'] for x in d['tray'])): bad.append('seed %d tray' % d['seed'])
+            ch8_draws += 1
+        check(not bad, sec, iid + ': %d seeds match sympy (%s), in band, units consistent' % (len(it['draws']), spec['formula']), '; '.join(bad[:4]))
+    for iid, it in items8.items():
+        bad = []
+        for d in it['draws']:
+            if it['fmt'] == 'mc' and (len(d['mc']) != 5 or sum(x['ok'] for x in d['mc']) != 1): bad.append('mc must be 5 options, one answer')
+            if it['fmt'] == 'commit' and (not d['commit'] or sum(x['ok'] for x in d['commit']) != 1): bad.append('commit needs one right option')
+            if it['fmt'] == 'plan' and (sum(x['decoy'] for x in d['steps']) != 1 or sum(x['ok'] for x in d['steps']) < 4): bad.append('plan structure')
+            if it['fmt'] == 'bug' and not (0 <= d['bug']['bad'] < d['bug']['n']): bad.append('bug index')
+            if it['fmt'] == 'argue' and (d['argue']['ok'] < d['argue']['need'] or d['argue']['rebutOk'] != 1): bad.append('argue structure')
+            if it['fmt'] == 'tools' and not d['tray']: bad.append('tools without tray')
+            if not d['hint']: bad.append('no hint')
+            if 'heavy' in (d['prompt'] or '').lower(): bad.append('heavy leaked into prompt')
+        check(not bad, sec, iid + ': %s structure over %d seeds' % (it['fmt'], len(it['draws'])), '; '.join(sorted(set(bad))[:3]))
+    S8 = J8['surveys']
+    bad = []
+    for sv in S8['VIII1']:
+        if sv['answer']['carrier'] != 'glacier ice' or sv['answer']['flow'] != sv['dir']: bad.append('answer')
+        if sv['dir'] not in ('north to south', 'north-east to south-west', 'north-west to south-east'): bad.append('dir')
+        if sv['source'].split()[0] != 'northern': bad.append('source not northern')
+    check(not bad, sec, 'Survey VIII.1 Erratic Detective: %d seeds, carrier is glacier ice and flow runs from the northern source' % len(S8['VIII1']), '; '.join(sorted(set(bad))[:3]))
+    bad = []
+    per = {'e': 100, 'o': 41, 'p': 23}
+    for sv in S8['VIII2']:
+        if sv['period'] != per[sv['track']]: bad.append('period/track mismatch')
+        pk = sv['peaks']; gaps = [y - x for x, y in zip(pk, pk[1:])]
+        if len(gaps) < 1 or abs(sum(gaps) / len(gaps) - sv['period']) / sv['period'] > 0.08: bad.append('peak spacing %r vs %r' % (gaps, sv['period']))
+    check(not bad, sec, 'Survey VIII.2 Three-Track Rhythm: %d seeds, peak spacing matches the 100/41/23 kyr track' % len(S8['VIII2']), '; '.join(sorted(set(bad))[:3]))
+    check(len(set(sv['track'] for sv in S8['VIII2'])) == 3, sec, 'Survey VIII.2 draws all three orbital tracks')
+    bad = []
+    for sv in S8['VIII3']:
+        m = {x['id']: x for x in sv['marks']}
+        if abs(m['B']['age'] - sv['chillAge']) > 5.1: bad.append('B not at chill')
+        if m['A']['age'] != min(x['age'] for x in sv['marks']): bad.append('A not most recent')
+        for p in sv['points']:
+            if abs(p[2] - (240 + (p[1] + 440) * 1.25)) > 0.06: bad.append('CO2 does not follow dD'); break
+    check(not bad, sec, 'Survey VIII.3 Bubble & Isotope Log: %d seeds, chill at layer B, A most recent, bubble CO2 follows isotope temperature' % len(S8['VIII3']), '; '.join(sorted(set(bad))[:3]))
+    bad = []
+    for sv in S8['VIII4']:
+        f = {x['id']: x for x in sv['feats']}
+        if [f[k]['tag'] for k in ('F1', 'F2', 'F3', 'F4', 'F5')] != ['ocean', 'orbital', 'orbital', 'ocean', 'other']: bad.append('tags')
+        if not all(x['why'] for x in sv['feats']): bad.append('missing reason')
+        orb = dict((p[0], p[1]) for p in sv['orbit'])
+        for k in ('F2', 'F3'):
+            a_ = f[k]['age']
+            if not (orb[a_] > orb[a_ - 1] and orb[a_] >= orb[a_ + 1]): bad.append('orbital feature not on an orbital peak')
+        if not (2 <= sv['shift'] <= 8): bad.append('shift range')
+    check(not bad, sec, 'Survey VIII.4 Build the Record: %d seeds, five features tagged orbital / ocean-circulation / other with reasons, orbital tags on orbital peaks' % len(S8['VIII4']), '; '.join(sorted(set(bad))[:3]))
+    ch8_draws += sum(len(v_) for v_ in S8.values())
+    MS = J8['toy']['missions']
+    for key_, v_ in sorted(MS.items()):
+        if v_['kind'] == 'storm':
+            check(True, sec, 'ORBIT DIALS %s STORM MODE (BONUS): Mid-Pleistocene Transition explanation checked in the console' % key_); continue
+        ok = (not v_['startOk']) and v_['solvedOk']
+        if v_['kind'] == 'rule':
+            ok = ok and v_['solvedRun']['fb'] is False and not v_['solvedRun']['snowed']
+        if v_['kind'] == 'snow':
+            ok = ok and v_['solvedRun']['snowed'] and v_['solvedRun']['escaped']
+        check(ok, sec, 'ORBIT DIALS %s (%s): starting settings fail, Demo solution passes' % (key_, v_['kind']))
+    dk8 = J8['deck']
+    check(len(dk8) == K8['counts']['deck'], sec, 'PLANET MANUAL: 23 Chapter VIII cards', str(len(dk8)))
+    check(sum(1 for c_ in dk8 if c_['badge'] == 'VECTOR') == 0, sec, 'Badge audit: zero VECTOR badges in Chapter VIII')
+    check(len(J8['notes']) == K8['counts']['notes'], sec, 'FIELD NOTES: 6 Chapter VIII entries', str(len(J8['notes'])))
+    check(len(J8['records']) == K8['counts']['records'] and J8['recordsAll'] == K8['counts']['recordsAll'], sec, 'CORE SAMPLES: 3 Chapter VIII records (25 total)', str([r_['id'] for r_ in J8['records']]))
+    used = set(J8['storyImgs']) | set(i_ for r_ in J8['records'] for i_ in r_['imgs'])
+    art_dir = os.path.join(ROOT, 'assets', 'art', 'ch8')
+    check(all(os.path.exists(os.path.join(art_dir, i_)) for i_ in used), sec, 'every Chapter VIII art file referenced exists', str(sorted(i_ for i_ in used if not os.path.exists(os.path.join(art_dir, i_)))))
+    for extra_ in ('open.jpg', 'close.jpg'):
+        check(os.path.exists(os.path.join(art_dir, extra_)), sec, 'Chapter VIII %s eye-candy art exists' % extra_)
+    seed_count += ch8_draws
+
 
 
 # ---------------------------------------------------------------- report

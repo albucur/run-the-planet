@@ -859,6 +859,106 @@ PASS  CORE SAMPLES: 3 Chapter VII records (22 total)   [['CS7-1', 'CS7-2', 'CS7-
 PASS  every Chapter VII art file referenced exists   [[]]
 PASS  Chapter VII open.jpg eye-candy art exists
 PASS  Chapter VII close.jpg eye-candy art exists
+== 14 chapter VIII
+PASS  node dump of shipped Chapter VIII JS   [30 items, 200 seeds]
+PASS  constants.json ch8.Q0 == RTP_CH8.C   [480 vs 480]
+PASS  constants.json ch8.A_e == RTP_CH8.C   [6 vs 6]
+PASS  constants.json ch8.A_o == RTP_CH8.C   [14 vs 14]
+PASS  constants.json ch8.A_p == RTP_CH8.C   [24 vs 24]
+PASS  constants.json ch8.P_e == RTP_CH8.C   [100 vs 100]
+PASS  constants.json ch8.P_o == RTP_CH8.C   [41 vs 41]
+PASS  constants.json ch8.P_p == RTP_CH8.C   [23 vs 23]
+PASS  constants.json ch8.ice_age_below == RTP_CH8.C   [456 vs 456]
+PASS  constants.json ch8.end_above == RTP_CH8.C   [504 vs 504]
+PASS  constants.json ch8.S0 == RTP_CH8.C   [1361 vs 1361]
+PASS  constants.json ch8.A_olr == RTP_CH8.C   [205 vs 205]
+PASS  constants.json ch8.B_olr == RTP_CH8.C   [2.0 vs 2]
+PASS  constants.json ch8.g_co2 == RTP_CH8.C   [5.35 vs 5.35]
+PASS  constants.json ch8.alb_ice == RTP_CH8.C   [0.52 vs 0.52]
+PASS  constants.json ch8.alb_warm == RTP_CH8.C   [0.3 vs 0.3]
+PASS  constants.json ch8.alb_fixed == RTP_CH8.C   [0.3 vs 0.3]
+PASS  constants.json ch8.T_cold == RTP_CH8.C   [-12 vs -12]
+PASS  constants.json ch8.T_warm == RTP_CH8.C   [0 vs 0]
+PASS  constants.json ch8.snow_below_C == RTP_CH8.C   [-15 vs -15]
+PASS  constants.json ch8.escape_co2 == RTP_CH8.C   [32 vs 32]
+PASS  constants.json ch8.agassiz_year == RTP_CH8.C   [1837 vs 1837]
+PASS  constants.json ch8.milankovic_year == RTP_CH8.C   [1941 vs 1941]
+PASS  constants.json ch8.mud_year == RTP_CH8.C   [1976 vs 1976]
+PASS  constants.json ch8.kirschvink_year == RTP_CH8.C   [1992 vs 1992]
+PASS  constants.json ch8.hoffman_year == RTP_CH8.C   [1998 vs 1998]
+PASS  constants.json ch8.alvarez_year == RTP_CH8.C   [1980 vs 1980]
+PASS  every RTP_CH8.C constant is pinned in constants.json
+PASS  30 items in shipped ch8 ride-data.js   [30]
+PASS  tier pools 8/8/8/6
+PASS  heavy flags match the Chapter VIII key (6 items)
+PASS  heavyNote present exactly when heavy: 1
+PASS  T1-02: 200 seeds match sympy (Q0 + e + o + p), in band, units consistent
+PASS  T1-06: 200 seeds match sympy (dt/N), in band, units consistent
+PASS  T4-06: 200 seeds match sympy (dt/N), in band, units consistent
+PASS  T2-01: 200 seeds match sympy (S0/4*(1 - alb)), in band, units consistent
+PASS  T2-04: 200 seeds match sympy (A*cos(th*pi/180)), in band, units consistent
+PASS  T3-01: 200 seeds match sympy (Q0 + A_e*cos(2*pi*t/P_e + pe*pi/180) + A_o*cos(2*pi*t/P_o + po*pi/180) + A_p*cos(2*pi*t/P_p + pp*pi/180)), in band, units consistent
+PASS  T3-05: 200 seeds match sympy (S0/4*(ai - aw)), in band, units consistent
+PASS  T4-01: 200 seeds match sympy ((sin((25 + e2)*pi/180)/sin((25 + e1)*pi/180) - 1)*100), in band, units consistent
+PASS  T4-02: 200 seeds match sympy (warm - snow), in band, units consistent
+PASS  T1-01: mc structure over 200 seeds
+PASS  T1-02: tools structure over 200 seeds
+PASS  T1-03: mc structure over 200 seeds
+PASS  T1-04: commit structure over 200 seeds
+PASS  T1-05: mc structure over 200 seeds
+PASS  T1-06: tools structure over 200 seeds
+PASS  T1-07: mc structure over 200 seeds
+PASS  T1-08: mc structure over 200 seeds
+PASS  T2-01: tools structure over 200 seeds
+PASS  T2-02: mc structure over 200 seeds
+PASS  T2-03: commit structure over 200 seeds
+PASS  T2-04: tools structure over 200 seeds
+PASS  T2-05: mc structure over 200 seeds
+PASS  T2-06: mc structure over 200 seeds
+PASS  T2-07: commit structure over 200 seeds
+PASS  T2-08: mc structure over 200 seeds
+PASS  T3-01: tools structure over 200 seeds
+PASS  T3-02: mc structure over 200 seeds
+PASS  T3-03: commit structure over 200 seeds
+PASS  T3-04: mc structure over 200 seeds
+PASS  T3-05: tools structure over 200 seeds
+PASS  T3-06: mc structure over 200 seeds
+PASS  T3-07: commit structure over 200 seeds
+PASS  T3-08: mc structure over 200 seeds
+PASS  T4-01: tools structure over 200 seeds
+PASS  T4-02: tools structure over 200 seeds
+PASS  T4-03: mc structure over 200 seeds
+PASS  T4-04: commit structure over 200 seeds
+PASS  T4-05: mc structure over 200 seeds
+PASS  T4-06: tools structure over 200 seeds
+PASS  Survey VIII.1 Erratic Detective: 200 seeds, carrier is glacier ice and flow runs from the northern source
+PASS  Survey VIII.2 Three-Track Rhythm: 200 seeds, peak spacing matches the 100/41/23 kyr track
+PASS  Survey VIII.2 draws all three orbital tracks
+PASS  Survey VIII.3 Bubble & Isotope Log: 200 seeds, chill at layer B, A most recent, bubble CO2 follows isotope temperature
+PASS  Survey VIII.4 Build the Record: 200 seeds, five features tagged orbital / ocean-circulation / other with reasons, orbital tags on orbital peaks
+PASS  ORBIT DIALS 1-M1 (ice): starting settings fail, Demo solution passes
+PASS  ORBIT DIALS 1-M2 (end): starting settings fail, Demo solution passes
+PASS  ORBIT DIALS 1-M3 (snow): starting settings fail, Demo solution passes
+PASS  ORBIT DIALS 1-M4 (rule): starting settings fail, Demo solution passes
+PASS  ORBIT DIALS 2-M1 (ice): starting settings fail, Demo solution passes
+PASS  ORBIT DIALS 2-M2 (end): starting settings fail, Demo solution passes
+PASS  ORBIT DIALS 2-M3 (snow): starting settings fail, Demo solution passes
+PASS  ORBIT DIALS 2-M4 (rule): starting settings fail, Demo solution passes
+PASS  ORBIT DIALS 3-M1 (ice): starting settings fail, Demo solution passes
+PASS  ORBIT DIALS 3-M2 (end): starting settings fail, Demo solution passes
+PASS  ORBIT DIALS 3-M3 (snow): starting settings fail, Demo solution passes
+PASS  ORBIT DIALS 3-M4 (rule): starting settings fail, Demo solution passes
+PASS  ORBIT DIALS 4-M1 (ice): starting settings fail, Demo solution passes
+PASS  ORBIT DIALS 4-M2 (end): starting settings fail, Demo solution passes
+PASS  ORBIT DIALS 4-M3 (snow): starting settings fail, Demo solution passes
+PASS  ORBIT DIALS 4-M4 STORM MODE (BONUS): Mid-Pleistocene Transition explanation checked in the console
+PASS  PLANET MANUAL: 23 Chapter VIII cards   [23]
+PASS  Badge audit: zero VECTOR badges in Chapter VIII
+PASS  FIELD NOTES: 6 Chapter VIII entries   [6]
+PASS  CORE SAMPLES: 3 Chapter VIII records (25 total)   [['CS8-1', 'CS8-2', 'CS8-3']]
+PASS  every Chapter VIII art file referenced exists   [[]]
+PASS  Chapter VIII open.jpg eye-candy art exists
+PASS  Chapter VIII close.jpg eye-candy art exists
 
-SUMMARY: 845 checks, 845 passed, 0 failed; 23600 seeded draws verified (200 seeds x 20 numeric items)
+SUMMARY: 944 checks, 944 passed, 0 failed; 26200 seeded draws verified (200 seeds x 20 numeric items)
 EXIT 0

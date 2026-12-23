@@ -2,6 +2,10 @@
 
 **Updated:** Wed Dec 23, 2026 (ET) · **Build:** v1.9 (Chapter VII · Spinning Fluids), published live together with Chapter VI (v1.8) on https://albucur.github.io/run-the-planet/index.html (Wed Dec 23, 2026 ET) · **Owner:** Alex Bucur
 
+## v1.10 Chapter VIII · Wobbles and Ice (in progress, local only, not published)
+- Milestones 8A/8B: art and character-consistency audit committed.
+- Milestone 8C: Chapter VIII code, ORBIT DIALS console, 4 Field Surveys, 30-item checkride, 23 manual cards, 6 field notes, 3 core samples; hub opens Chapter VIII and gauge 9 reads "Opening soon"; build v1.10; service worker cache rtp-v1.10. `verify_answers.py` 944/944, `greps.sh` all PASS, `qa_smoke.py` ALL CLEAN. Not pushed.
+
 ## v1.9 Chapter VII · Spinning Fluids (published live with v1.8, Wed Dec 23, 2026 ET)
 - **Status:** **Published live** on Wed Dec 23, 2026 (ET) to GitHub Pages (`main` root), together with Chapter VI (`v1.8`), per Alex's instruction to publish only after Chapter VII was complete: https://albucur.github.io/run-the-planet/index.html . Build label `build v1.9`; service worker cache `rtp-v1.9` (403 precache entries; `refs/` and dev folders excluded). 7 of 10 chapters open.
 - **What changed in `v1.9`:**

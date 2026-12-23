@@ -132,14 +132,14 @@
   /* VIII.3 Bubble & Isotope Log */
   function S3(box) {
     var o = shell(box, 'Bubble & Isotope Log', 'An Antarctic ice core: the water-isotope value (δD) records temperature, and trapped bubbles give CO₂. Read the marked layers, find the sudden chill, and decide whether CO₂ and temperature move together.', '5 min');
-    tasks(o, [['a', 'Find the layer of the sudden chill.'], ['b', 'Find the warmest marked layer.'], ['c', 'Decide whether CO₂ and temperature move together.']]);
+    tasks(o, [['a', 'Find the layer of the sudden chill.'], ['b', 'Find the most recent marked layer (the warm spell near today).'], ['c', 'Decide whether CO₂ and temperature move together.']]);
     var cv = h('<canvas width="640" height="330" aria-label="ice core records of water isotopes and trapped CO2 over 800 thousand years"></canvas>'); o.l.appendChild(cv);
     var cold, warm, tog, d, seed = 1;
     function reset(sd) {
       seed = sd || seed; d = K.SV.VIII3(seed); clearCommits(o);
       var opts = d.marks.map(function (m) { return [m.id, 'Layer ' + m.id]; });
-      cold = choice(o, 'Which marked layer is the sudden chill?', opts);
-      warm = choice(o, 'Which marked layer is warmest?', opts);
+      cold = choice(o, 'Which marked layer is the sudden chill (the sharp dip soon after the last ice age)?', opts);
+      warm = choice(o, 'Which marked layer is the most recent?', opts);
       tog = choice(o, 'Do CO₂ and temperature move together?', [['yes', 'Yes, they rise and fall together'], ['no', 'No, they move in opposite ways']]);
       draw();
     }
@@ -167,7 +167,7 @@
       var good = (cold.value === 'B' ? 1 : 0) + (warm.value === 'A' ? 1 : 0) + (tog.value === 'yes' ? 1 : 0);
       tick(o, 'a', cold.value === 'B'); tick(o, 'b', warm.value === 'A'); tick(o, 'c', tog.value === 'yes');
       var B = d.marks[1];
-      return finish(o, 3, good === 3 ? 3 : good === 2 ? 2 : good === 1 ? 1 : 0, good + '/3. The sudden chill is layer B, about ' + Math.round(B.age) + ' kyr ago (δD ' + B.dD.toFixed(0) + '‰, CO₂ ' + B.co2.toFixed(0) + ' ppm). Layer A is the warmest. CO₂ and temperature rise and fall together.');
+      return finish(o, 3, good === 3 ? 3 : good === 2 ? 2 : good === 1 ? 1 : 0, good + '/3. The sudden chill is layer B, about ' + Math.round(B.age) + ' kyr ago (δD ' + B.dD.toFixed(0) + '‰, CO₂ ' + B.co2.toFixed(0) + ' ppm). Layer A is the most recent. CO₂ and temperature rise and fall together.');
     }
     o.act.onclick = function (e) { var a = e.target.getAttribute('data-a'); if (a === 'score') score(); if (a === 'reset') reset(seed + 1); };
     reset(1); best(o, 3);
@@ -187,6 +187,7 @@
     o.r.parentElement.classList.add('s4grid');
     function reset(sd) {
       seed = sd || seed; d = K.SV.VIII4(seed); clearCommits(o); tags = {};
+      o.ctr.querySelectorAll('.ctrl').forEach(function (e) { e.remove(); });
       sh = UI.ctrl(o.ctr, { label: 'Shift sediment core (kyr)', min: -10, max: 10, step: 1, value: 0, fmt: function (v) { return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(Math.round(v)); } }, function () { draw(); });
       d.feats.forEach(function (f) { tags[f.id] = choice(o, f.id + ' · ' + f.age + ' kyr', TAGS); o.ctr.lastChild.classList.add('s4row'); });
       o.fb.className = 'feedback info'; o.fb.textContent = 'Work through the tasks, then submit.';
@@ -206,11 +207,11 @@
       });
       d.feats.forEach(function (f) {
         g.strokeStyle = 'rgba(255,138,107,.8)'; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(X(f.age), 30); g.lineTo(X(f.age), 310); g.stroke(); g.setLineDash([]);
-        g.fillStyle = '#ff8a6b'; g.font = 'bold 16px system-ui'; g.textAlign = 'center'; g.fillText(f.id, X(f.age), 26);
+        g.fillStyle = '#ff8a6b'; g.font = 'bold 16px system-ui'; g.textAlign = 'center'; g.fillText(f.id, X(f.age) + (f.id === 'F1' ? -12 : f.id === 'F4' ? 12 : 0), (f.id === 'F2' || f.id === 'F5') ? 14 : 30);
       });
       g.fillStyle = '#dfe7ff'; g.font = 'bold 16px system-ui'; g.textAlign = 'center';
       [140, 105, 70, 35, 0].forEach(function (a) { g.fillText(String(a), X(a), 328); });
-      g.textAlign = 'right'; g.fillText('kyr ago', x0 - 8, 328);
+      g.textAlign = 'right'; g.fillText('kyr ago', x0 - 8, 20);
     }
     function score() {
       var s = Math.round(sh.value), aligned = s === -d.shift;
