@@ -237,3 +237,10 @@ See `docs/PATCH-LIST.md` (I.4 M4 STORM MODE balance, badge overlap, and the item
 - **Publish commit:** `2d2c848653d333670e80ec2f0261ff2dcfdeed3a` on `origin/main`
 - **Archive SHA-256:** `0cc0ae20dfa9f60b036c4d530afa600e48d3c4c9f4e5bf6ed16f1ad97dfe538d` (`repo-handover-20261213-overlay.tar.gz`, 231 files; every manifest hash matched after extract)
 - **Live:** https://albucur.github.io/run-the-planet/index.html HTTP 200; https://albucur.github.io/run-the-planet/README-FIRST.md HTTP 200; https://albucur.github.io/run-the-planet/sw.js HTTP 200, cache key `rtp-v1.1.1`. GitHub Pages build of `2d2c848` status `built` at 2026-12-13 20:24:10 UTC.
+
+## v1.6 publish
+- **Date:** Wed Dec 23, 2026, about 9:07 AM ET (Pages build `built` 9:08 AM ET)
+- **Backup branch:** `backup/main-2026-12-23-pre-v1.6` (pre-publish HEAD `92eee5d26d8637a7aeae963b2bbf650a7fff2944`). Backup branches kept on `origin`: the 2 most recent (`backup/main-2026-12-23-pre-v1.6`, `backup/main-581a5cb`); older `backup/main-ecd177b` deleted.
+- **Publish commit:** `1954d05457d71d05030d7b36e303c3df41aba649` on `origin/main` ("Release v1.6: Deep Time Control UI rebuild + Chapters II-V", 260 files changed)
+- **Archive SHA-256:** `a89b1700bce13ea37d05d36f9795e513b2e094772edbc58697e81f0a9b9f325b` (`rtp-v1.6.tar.gz`, 446 files; `verify_archive.sh` exit 0). Docs-only status lines were updated after packing.
+- **Live:** https://albucur.github.io/run-the-planet/index.html HTTP 200; `assets/js/store.js` build `v1.6`; `sw.js` cache key `rtp-v1.6`. Chapter II–V entry pages and `assets/art/ch2..ch5/p1.jpg` HTTP 200, byte-identical to the repo.
