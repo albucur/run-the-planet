@@ -1,0 +1,176 @@
+{
+ "_about": "Chapter IV (The Blanket) answer key. tests/verify_answers.py re-derives every formula with sympy and checks the shipped Chapter IV JS over 200+ seeds.",
+ "seeded": {
+  "T1-02": {
+   "formula": "S*(1-A)/4",
+   "givens": {
+    "S": "W/m²",
+    "A": "none"
+   },
+   "unit": "W/m²",
+   "band": [
+    100,
+    400
+   ]
+  },
+  "T1-06": {
+   "formula": "(S*(1-A)/4/sigma)**0.25",
+   "givens": {
+    "S": "W/m²",
+    "A": "none"
+   },
+   "unit": "K",
+   "band": [
+    200,
+    300
+   ]
+  },
+  "T2-03": {
+   "formula": "(I0-I)/I0*100",
+   "givens": {
+    "I0": "none",
+    "I": "none"
+   },
+   "unit": "%",
+   "band": [
+    10,
+    80
+   ]
+  },
+  "T2-05": {
+   "formula": "sigma*Tk**4",
+   "givens": {
+    "Tk": "K"
+   },
+   "unit": "W/m²",
+   "band": [
+    50,
+    700
+   ]
+  },
+  "T2-07": {
+   "formula": "2**0.25*Te",
+   "givens": {
+    "Te": "K"
+   },
+   "unit": "K",
+   "band": [
+    230,
+    360
+   ]
+  },
+  "T3-02": {
+   "formula": "S0/d**2",
+   "givens": {
+    "d": "AU"
+   },
+   "unit": "W/m²",
+   "band": [
+    400,
+    9000
+   ]
+  },
+  "T3-04": {
+   "formula": "forcing_coeff*log(ratio)",
+   "givens": {
+    "ratio": "none"
+   },
+   "unit": "W/m²",
+   "band": [
+    1,
+    8
+   ]
+  },
+  "T3-08": {
+   "formula": "(F/sigma)**0.25",
+   "givens": {
+    "F": "W/m²"
+   },
+   "unit": "K",
+   "band": [
+    200,
+    280
+   ]
+  },
+  "T4-01": {
+   "formula": "1-4*F/S",
+   "givens": {
+    "S": "W/m²",
+    "F": "W/m²"
+   },
+   "unit": "none (0 to 1)",
+   "band": [
+    0.1,
+    0.75
+   ]
+  },
+  "T4-04": {
+   "formula": "Ts/2**0.25",
+   "givens": {
+    "Ts": "K"
+   },
+   "unit": "K",
+   "band": [
+    200,
+    290
+   ]
+  },
+  "T4-06": {
+   "formula": "(1+n)**0.25*Te",
+   "givens": {
+    "Te": "K",
+    "n": "none"
+   },
+   "unit": "K",
+   "band": [
+    230,
+    430
+   ]
+  }
+ },
+ "fixed": {
+  "T1-07": {
+   "value": 17,
+   "unit": "°F",
+   "right": "17 °F"
+  },
+  "T2-06": {
+   "value": 255,
+   "unit": "K",
+   "right": "255 K"
+  }
+ },
+ "counts": {
+  "items": 30,
+  "tiers": {
+   "1": 8,
+   "2": 8,
+   "3": 8,
+   "4": 6
+  },
+  "deck": 23,
+  "notes": 6,
+  "records": 3,
+  "recordsAll": 13
+ },
+ "heavy": [
+  "T1-06",
+  "T2-07",
+  "T3-04",
+  "T3-08",
+  "T4-01",
+  "T4-04",
+  "T4-06"
+ ],
+ "toy": {
+  "targets": {
+   "V": 464,
+   "E": 15,
+   "M": -63
+  },
+  "tolC": 3,
+  "stormA": 0.45,
+  "stormG": 60
+ },
+ "unusedArt": []
+}

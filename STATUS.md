@@ -1,9 +1,136 @@
 # STATUS: Run the Planet
 
-**Updated:** Sun Dec 13, 2026 (ET) · **Build:** v1.1.1 live (handover files added; site unchanged) · **Owner:** Alex Bucur
+**Updated:** Wed Dec 23, 2026 (ET) · **Build:** v1.6 (Deep Time Control UI rebuild + Chapters II–V) published live on https://albucur.github.io/run-the-planet/index.html (Wed Dec 23, 2026 ET) · **Owner:** Alex Bucur
+
+## v1.6 Chapter V · The Thermostat (published live, Wed Dec 23, 2026 ET)
+- **Status:** **Published live** on Wed Dec 23, 2026 (ET) to GitHub Pages (`main` root): https://albucur.github.io/run-the-planet/index.html . `v1.6` includes the Deep Time Control UI rebuild (`v1.2`) and Chapters II, III, IV and V, and supersedes `v1.1.1`. Build label `build v1.6`; service worker cache `rtp-v1.6` (306 precache entries; `refs/` and dev folders excluded).
+- **What changed in `v1.6`:**
+  - Chapter V *The Thermostat* (carbon-silicate cycle, Hub gauge 5): four files V.1 *The Faint Young Sun*, V.2 *Rocks That Breathe In*, V.3 *The Slow Loop*, V.4 *Closing the Faint Sun Case*, each with BRIEFING, CONSOLE, MANUAL, SURVEY and FIRMWARE tabs (`chapters/ch5/`).
+  - Signature console toy **THERMOSTAT** (`chapters/ch5/thermostat.js`, model in `assets/js/ch5lib.js`): four modes (Faint Sun, Weathering, Slow Loop, Feedback); volcanism, land-area and continent-position controls; RUN 4 BILLION YEARS draws the surface temperature across 4 Gyr with the 0 to 35 °C liquid band and Big Burp's CO₂ pulses; M1 to M3 + M4 BONUS; BREAK ONE RULE: STOP PLATE TECTONICS (CO₂ drains, about −38 °C today); STORM MODE (BONUS, V.4 M4: all land at the poles, warmest about 48.7 °C).
+  - Four Chapter V Field Surveys (`chapters/ch5/surveys.js`): *The Dim Sun Test*, *Weathering Budget*, *One Lap of the Loop*, *Diagnose a Hothouse* (flagship: trigger, recovery time, feedback).
+  - Chapter V ROX ASKS checkride (`chapters/ch5/ride.html`, `ride-data.js`): 30 items, 4 tiers (Local Weather / Ice Age / Supercontinent / Snowball Earth, 8/8/8/6), 6 heavy items (data only). 23 Chapter V PLANET MANUAL cards (`assets/js/deck-data-ch5.js`); 6 FIELD NOTES and 3 CORE SAMPLES records (`assets/js/ch5-extras.js`): *Ebelmen's Notebook*, *A Dimmer Sun* (closes), *Snowball Escape* (opens). Chapter V art in `assets/art/ch5/` (24 panels).
+  - Hub shows *5 OF 10 OPEN* with Chapters I to V open and gauge 5 *Carbon-silicate cycle* calibrating; PLANET MANUAL 122 cards, CORE SAMPLES 16.
+  - Chapter list bottom board now names the current chapter (was always "CHAPTER I · PICK A FILE TO OPEN"); THERMOSTAT "LIQUID BAND" label moved inside the band so it no longer sits on the trace.
+  - Answer gate extended with `tests/answer-keys/ch5.json` and `tests/dump_ch5.cjs`; Playwright/flow gates extended to Chapter V.
+- **Gate suite (final files, started 07:44 ET, finished 08:15 ET, `RTP_DEMO_PASS` via env):** ALL GATES PASSED (exit 0):
+  - `answers`: exit 0 · 653/653 checks passed, 17600 seeded draws verified.
+  - `qa_m1` (storyfit sweep flows offline uichecks demopass): exit 0.
+    - `sweep`: 564 page loads, 0 issues, 0 external requests.
+    - `storyfit`: 135 story steps per landscape viewport (student & Professor), 0 failures; portrait rotate prompt OK.
+    - `uichecks`: 1961 loads, 0 failures, 0 small-font hits, 0 banned-word hits, rotate prompt hidden in landscape.
+    - `demopass`: 5/5 passed.
+    - `flows`: 0 page errors; Chapter V: 6 heavy notes in data, 32 ride runs checked, 0 student/Demo-visible leaks.
+    - `offline`: 107/107 pages offline from `rtp-v1.6` (4291/4291 responses from SW), old caches deleted, 0 external requests.
+  - `smoke`: exit 0 · ALL CLEAN.
+  - `flow`: exit 0 · Chapters I to V certified; all Chapter V files close with 3-star toy missions and 3-star surveys; Chapter V guard violations over 300 seeds x 4 tiers: 0; archive 16 open / 0 sealed after Chapter V; errors [].
+  - `greps`: exit 0 · all 9 PASS.
+- **Visual inspection (1180×820):** `/tmp/rtp-v16-hub.png`, `/tmp/rtp-v16-ch5.png`, `/tmp/rtp-v16-briefing.png`, `/tmp/rtp-v16-thermostat.png`, `/tmp/rtp-v16-hothouse.png`, `/tmp/rtp-v16-ride.png`. All clean after the two fixes above; THERMOSTAT readouts and STORM MODE explanation choices, and the Hothouse chart's time axis, sit below the fold at 1180×820 and are reachable by scrolling. The Hub deep-time dial's left label is clipped as in earlier builds.
+- **Release archive:** `rtp-v1.6.tar.gz` (+ `.sha256`, `.manifest.txt`) in the persistent store `releases/` folder. Verified on a fresh extraction (`tools/verify_archive.sh`, finished about 09:04 ET): archive OK, 446 manifest files, 0 mismatches, ALL GATES PASSED (answers 653/653, qa_m1, smoke, flow, greps), verify exit 0.
+- As-built records: `docs/plans/ch5-script.md`, `docs/plans/ch5-checkride-plan.md`.
+
+## v1.5 Chapter IV · The Blanket (complete and gate-verified on box, Wed Dec 23, 2026 ET)
+- **Status:** Completed and gate-verified on the box overnight, then **published live with `v1.6`** on Wed Dec 23, 2026 (ET) at https://albucur.github.io/run-the-planet/index.html (`v1.6` supersedes `v1.1.1`). Build label `build v1.5`; service worker cache `rtp-v1.5` (269 precache entries; `refs/` and dev folders excluded).
+- **What changed in `v1.5`:**
+  - Chapter IV *The Blanket* (atmosphere & radiation balance, Hub gauge 4): four files IV.1 *Why Isn't Earth Minus 18?*, IV.2 *Foote's Jars*, IV.3 *Tyndall's Tube*, IV.4 *Hell and the Deep Freeze*, each with BRIEFING story panels, CONSOLE, MANUAL, SURVEY and FIRMWARE tabs (`chapters/ch4/`).
+  - Signature console toy **ENERGY BALANCE** (`chapters/ch4/energybalance.js`, model in `assets/js/ch4lib.js`): four modes (Balance, Jars, Tube, Three Worlds); Venus / Earth / Mars; albedo and greenhouse-strength sliders; animated sunlight-in and infrared arrows; effective and surface temperature readouts; M1 to M3 + M4 BONUS (STORM MODE runaway greenhouse on IV.3 and IV.4); BREAK ONE RULE: TRANSPARENT TO INFRARED (every planet falls to its bare-rock effective temperature, Earth 255 K).
+  - Four Chapter IV Field Surveys (`chapters/ch4/surveys.js`): *Balance the Budget*, *Read Foote's Jars*, *Read Tyndall's Tube*, *Mystery Planet* (flagship: deduce albedo and greenhouse layers, decide whether liquid water is possible).
+  - Chapter IV ROX ASKS checkride (`chapters/ch4/ride.html`, `ride-data.js`): 30 items, 4 tiers (8/8/8/6), 7 heavy items (data only). 23 Chapter IV PLANET MANUAL cards (`assets/js/deck-data-ch4.js`); 6 FIELD NOTES and 3 CORE SAMPLES records (`assets/js/ch4-extras.js`): *Eunice Foote's Paper*, *Mars's Missing Air* (closes in IV.4), *A Dimmer Sun* (opens in IV.4). Chapter IV art in `assets/art/ch4/` (24 panels).
+  - Hub now shows *4 OF 10 OPEN* with Chapters I to IV open and gauge 4 *Atmosphere & radiation* flickering; PLANET MANUAL 99 cards, CORE SAMPLES 13, FIELD NOTES 26.
+  - Answer gate extended with `tests/answer-keys/ch4.json` and `tests/dump_ch4.cjs`; Playwright/flow gates extended to Chapter IV.
+  - Polish: ENERGY BALANCE CHECK/RESET and Mystery Planet SUBMIT moved above the fold at 1180×820; IV.2 M2 feedback now shows the warming to one decimal; Chapter IV multiple-choice items use 5 options like earlier chapters.
+- **Gate suite (started 05:49 ET, `RTP_DEMO_PASS` via env):** ALL GATES PASSED (exit 0):
+  - `answers`: exit 0 · 555/555 checks passed, 14600 seeded draws verified.
+  - `qa_m1` (storyfit sweep flows offline uichecks demopass): exit 0.
+    - `sweep`: 452 page loads, 0 issues, 0 external requests.
+    - `storyfit`: 111 story steps per landscape viewport (student & Professor), 0 failures; portrait rotate prompt OK.
+    - `uichecks`: 1583 loads, 0 failures, 0 small-font hits, 0 banned-word hits, rotate prompt hidden in landscape.
+    - `demopass`: 5/5 passed.
+    - `flows`: Chapters II, III and IV files all close with 3-star toy missions and 3-star surveys; 0 page errors; 0 `heavyNote` leaks (Chapter IV: 7 heavy notes in data, 32 ride runs checked, 0 leaks).
+    - `offline`: 86/86 pages offline from `rtp-v1.5` (3240/3240 responses from SW), old caches deleted, 0 external requests.
+  - `smoke`: exit 0 · ALL CLEAN.
+  - `flow`: exit 0 · Chapters I, II, III and IV certified, Chapter IV guard violations over 300 seeds x 4 tiers: 0, archive 13 open / 0 sealed after Chapter IV, errors [].
+  - `greps`: exit 0 · all 9 PASS.
+- **Visual inspection (1180×820):** `/tmp/rtp-v15-hub.png`, `/tmp/rtp-v15-ch4-f2.png`, `/tmp/rtp-v15-energy.png`, `/tmp/rtp-v15-mystery.png`, `/tmp/rtp-v15-ch4-ride.png`. Hub, IV.2 briefing and Chapter IV checkride are clean. ENERGY BALANCE shows CHECK and RESET, but the three target cards and some readouts are cut at the bottom footer (reachable by scrolling). Mystery Planet shows SUBMIT and all answer inputs, but the readout tiles under the canvas are cut at the footer.
+- **Release archive:** `rtp-v1.5.tar.gz` (+ `.sha256`, `.manifest.txt`) in the persistent store `releases/` folder, verified on a fresh extraction.
+
+## v1.4 Chapter III · Moving Plates (complete and gate-verified on box, Wed Dec 23, 2026 ET)
+- **Status:** Completed and gate-verified on the box overnight, then **published live with `v1.6`** on Wed Dec 23, 2026 (ET) at https://albucur.github.io/run-the-planet/index.html (`v1.6` supersedes `v1.1.1`). Build label `build v1.4`; service worker cache `rtp-v1.4` (232 precache entries; `refs/` and dev folders excluded).
+- **What changed in `v1.4`:**
+  - Chapter III *Moving Plates* (plate tectonics, Hub gauge 3): four files III.1 *The Puzzle That Fit Too Well*, III.2 *Mapping the Dark Floor*, III.3 *Stripes on the Seafloor*, III.4 *Where Plates Go to Die*, each with BRIEFING story panels, CONSOLE, MANUAL, SURVEY and FIRMWARE tabs (`chapters/ch3/`).
+  - Signature console toy **PLATE DRIVER** (`chapters/ch3/platedriver.js`, model in `assets/js/ch3lib.js`): four modes (Drift, Rift, Stripes, Subduction), M1 to M3 + M4 STORM MODE BONUS, BREAK ONE RULE: LOCK THE PLATES.
+  - Four Chapter III Field Surveys (`chapters/ch3/surveys.js`): *Rebuild Pangaea* (flagship: five continents, four kinds of clue), *Read the Echo*, *Measure the Stripes*, *Trace the Slab*.
+  - Chapter III ROX ASKS checkride (`chapters/ch3/ride.html`, `ride-data.js`): 30 items, 4 tiers; Chapter III PLANET MANUAL cards (`assets/js/deck-data-ch3.js`), FIELD NOTES and CORE SAMPLES records (`assets/js/ch3-extras.js`); Chapter III art in `assets/art/ch3/`.
+  - Hub now shows *3 OF 10 OPEN* with Chapters I to III open.
+  - Answer gate extended with `tests/answer-keys/ch3.json` and `tests/dump_ch3.cjs`; Playwright/flow gates extended to Chapter III.
+  - Visual polish pass after the first green run: PLATE DRIVER map (plates, targets and legend fully drawn), *Rebuild Pangaea* map (all five continents and labels placed), and `rtp.css` clipping fixes.
+- **Gate suite (re-run after the polish pass, started 04:45 ET, `RTP_DEMO_PASS` via env):** ALL GATES PASSED (exit 0):
+  - `answers`: exit 0 · 458/458 checks passed, 11200 seeded draws verified.
+  - `qa_m1` (storyfit sweep flows offline uichecks demopass): exit 0.
+    - `sweep`: 340 page loads, 0 issues, 0 external requests.
+    - `storyfit`: 87 story steps per landscape viewport (student & Professor), 0 failures; portrait rotate prompt OK.
+    - `uichecks`: 1205 loads, 0 failures, 0 small-font hits, 0 banned-word hits, rotate prompt hidden in landscape.
+    - `demopass`: 5/5 passed.
+    - `flows`: Chapter III files III.1 to III.4 all close with 3-star toy missions and 3-star surveys; 0 page errors; 0 `heavyNote` leaks.
+    - `offline`: 65/65 pages offline from `rtp-v1.4` (2280/2280 responses from SW), old caches deleted, 0 external requests.
+  - `smoke`: exit 0 · ALL CLEAN.
+  - `flow`: exit 0 · Chapters I, II and III certified, Chapter III guard violations over 300 seeds x 4 tiers: 0, archive 10 open / 0 sealed after Chapter III, errors [].
+  - `greps`: exit 0 · all 9 PASS.
+- **Visual inspection (1180×820):** `/tmp/rtp-v14-hub.png`, `/tmp/rtp-v14-ch3-f2.png`, `/tmp/rtp-v14-platedriver.png`, `/tmp/rtp-v14-pangaea.png`, `/tmp/rtp-v14-ch3-ride.png`. Hub, III.2 briefing and Chapter III checkride are clean. PLATE DRIVER and *Rebuild Pangaea* maps render fully, but both panes are taller than the 1180×820 viewport: the lesson pane scrolls, so on first view the PLATE DRIVER slab-pull slider of plate A is cut at the bottom board and the plates B/C sliders, RUN, CHECK and RESET sit below the fold; in *Rebuild Pangaea* the four live clue panels (Matching fossils, Rock belts, Glacial scratches, Magnetic latitude) sit below the fold. Everything is reachable by scrolling.
+- **Release archive:** `rtp-v1.4.tar.gz` (+ `.sha256`, `.manifest.txt`) in the persistent store `releases/` folder, verified on a fresh extraction.
+
+## v1.3 Chapter II · The Engine Room (complete and gate-verified on box, Wed Dec 23, 2026 ET)
+- **Status:** Completed and gate-verified on the box overnight, then **published live with `v1.6`** on Wed Dec 23, 2026 (ET) at https://albucur.github.io/run-the-planet/index.html (`v1.6` supersedes `v1.1.1`). Build label `build v1.3`; service worker cache `rtp-v1.3` (187 precache entries; `refs/` and dev folders excluded).
+- **What changed in `v1.3`:**
+  - Chapter II *The Engine Room* (core & dynamo, Hub gauge 2): four files II.1 *Listening Through the Planet*, II.2 *The Self-Winding Dynamo*, II.3 *Flipped Compass*, II.4 *What Happened to Mars?*, each with BRIEFING story panels, CONSOLE, MANUAL, SURVEY and FIRMWARE tabs (`chapters/ch2/`).
+  - Signature console toy **DYNAMO** (`chapters/ch2/dynamo.js`, model in `assets/js/ch2lib.js`): four modes (Listening, Self-winding, Reversal, Mars), M1 to M3 + M4 BONUS, FREEZE THE CORE "Break One Rule", PLANET: EARTH / MARS toggle in II.4, BOOST in II.3.
+  - Four Chapter II Field Surveys (`chapters/ch2/surveys.js`): *Find the Core* (shadow-zone seismometers), *Wind the Dynamo*, *Read the Lava Stack*, *Mars or Earth?*.
+  - Chapter II ROX ASKS checkride (`chapters/ch2/ride.html`, `ride-data.js`): 30 items, 4 tiers; Chapter II PLANET MANUAL cards (`assets/js/deck-data-ch2.js`), FIELD NOTES and CORE SAMPLES records (`assets/js/ch2-extras.js`); Chapter II art in `assets/art/ch2/`.
+  - Hub now shows *2 OF 10 OPEN* with Chapters I and II open; `AVI'S FIELD NOTES` logbook 14 notes; CORE SAMPLES 7 case files.
+  - Chapter I seams generalized for multi-chapter play (store, hub tiles, lesson/toys/field/deck/ride/archive, QA page lists); answer gate extended with `tests/answer-keys/ch2.json` and `tests/dump_ch2.cjs`.
+  - Fixed 126 sub-16 px subscript hits in Chapter II Field Surveys found by the earlier `uichecks` run (now 0).
+- **Gate suite (02:58 run, finished 03:11 ET, `RTP_DEMO_PASS` via env):** ALL GATES PASSED:
+  - `answers`: exit 0 · 361/361 checks passed, 7600 seeded draws verified.
+  - `qa_m1` (storyfit sweep flows offline uichecks demopass): exit 0.
+    - `sweep`: 236 page loads, 0 issues, 0 external requests.
+    - `storyfit`: 60 story steps per landscape viewport (student & Professor), 0 failures; portrait rotate prompt OK.
+    - `uichecks`: 845 loads, 0 failures, 0 small-font hits, 0 banned-word hits, rotate prompt hidden in landscape.
+    - `demopass`: 5/5 passed.
+    - `flows`: Chapter II files II.1 to II.4 all close with 3-star toy missions and surveys; 0 page errors; 0 `heavyNote` leaks (Chapter I 15 notes, Chapter II 9 notes).
+    - `offline`: 45/45 pages offline from `rtp-v1.3` (1433/1433 responses from SW), old caches deleted, 0 external requests.
+  - `smoke`: exit 0 · ALL CLEAN.
+  - `flow`: exit 0 · Chapter I and II certified, archive 7 open / 0 sealed after Chapter II, errors [].
+  - `greps`: exit 0 · all 9 PASS.
+- **Visual inspection:** Hub 1180×820 (`/tmp/rtp-v13-hub.png`), II.1 briefing, DYNAMO console, *Find the Core* survey, Chapter II checkride. Hub deep-time dial leftmost label `1 y` measured and inspected at 3× zoom: fully rendered, not clipped (text starts 12 px inside the panel; no clipping ancestor), so no CSS change was needed.
+- **Release archive:** `rtp-v1.3.tar.gz` (+ `.sha256`, `.manifest.txt`) in the persistent store `releases/` folder, verified on a fresh extraction (see archive verification below).
+
+## v1.2 Deep Time Control UI Rebuild (published live with v1.6, Wed Dec 23, 2026 ET)
+- **Status:** Completed on the box overnight, then **published live with `v1.6`** on Wed Dec 23, 2026 (ET) to GitHub Pages (`main` root) under Alex's Dec 22 direct-publish rule. `v1.6` supersedes `v1.1.1`.
+- **What changed in `v1.2`:**
+  - Deep Time Control navy UI rebuild: shared 64 px top bar (`BACK` session trail + `CONTROL`) and bottom instructions board, vendored OFL fonts (`assets/fonts/`), sleek orbital Earth telemetry canvas (`globe.js`), `AVI'S FIELD NOTES` logbook (`notes.js`), and `BRIEFING / CONSOLE / MANUAL / SURVEY / FIRMWARE` tabs.
+  - Global learner-name parameter (`RTP_LEARNER` / `RTPStore.setLearner()`) defaulted to `"Avi"` while keeping `localStorage` save key `rtp.v1` unchanged.
+  - Landscape-first layout with in-world `ROTATE TO LANDSCAPE` prompt on portrait viewports; **16 px** minimum font floor enforced across all visible text (including KaTeX glyphs); zero school words or hardcoded "Avram" in player-facing copy; audio skipped for now.
+  - Tappable inline units (`<abbr class="unit-tap">`) opening an in-world Unit Glossary modal (`>= 16 px`) with exact SI unit casing.
+  - Demo/Professor `SHOW ANSWER / PLUG IN` helper wired on Console, Field Survey, and Checkride (`ride.js` + `prof-answers.js`), with 0 `heavyNote` leaks.
+  - `sw.js` precache regenerated for `rtp-v1.2` (142 entries; `refs/` and dev folders excluded).
+- **Gate suite (Wed Dec 23, 2026 ET, `RTP_DEMO_PASS` via env):** ALL GATES PASSED (exit 0):
+  - `answers`: 260/260 checks passed, 4000 seeded draws verified.
+  - `sweep`: 132 page loads, 0 issues, 0 external requests.
+  - `storyfit`: 0 failures across landscape viewports (student & Professor) and portrait rotate prompt verified.
+  - `uichecks`: 485 loads, 0 failures, 0 small-font (<16 px) hits, 0 banned-word hits, rotate prompt hidden in landscape.
+  - `demopass`: 5/5 passed.
+  - `flows`: 0 page errors, 0 student-visible `heavyNote` leaks across 32 ride runs.
+  - `offline`: 25/25 pages loaded offline from `rtp-v1.2` (674/674 responses from SW), old caches deleted, 0 external requests.
+  - `smoke`: ALL CLEAN · `flow`: 0 errors · `greps`: all PASS.
+- **Visual inspection:** Reviewed Hub (1180×820 and reduced-height 1180×740), File I.1 briefing (`AVI` speaker), `AVI'S FIELD NOTES`, tappable Unit Glossary modal, Demo mode on Console & Checkride (`SHOW ANSWER / PLUG IN`), and portrait 768×1024 `ROTATE TO LANDSCAPE` prompt.
+- **Please test on the iPad:**
+  1. Open Hub in iPad landscape: check orbital Earth, Chapters rail, Planetary Systems, and `AVI'S FIELD NOTES`.
+  2. Rotate to portrait: confirm `ROTATE TO LANDSCAPE` prompt appears cleanly; rotate back to landscape.
+  3. Open File I.1 briefing, tap through panels, and tap an underlined inline unit (e.g. `°C`, `TW`, `m²/s`) to open the Unit Glossary modal.
+  4. Unlock Demo mode and test `SHOW ANSWER / PLUG IN` on Console, Field Survey, and Checkride, plus the `BACK` session trail across hub → chapter → file → checkride.
 
 ## What's live
-- **v1.1.1 is live** on GitHub Pages (main root): https://albucur.github.io/run-the-planet/index.html . Cache key `rtp-v1.1.1`, label `build v1.1.1`. Publish details are in the publish sections at the bottom of this file.
+- **v1.6 is live** on GitHub Pages (main root): https://albucur.github.io/run-the-planet/index.html (published Wed Dec 23, 2026 ET). Cache key `rtp-v1.6`, label `build v1.6`. It includes the Deep Time Control UI rebuild and Chapters I–V. Publish details are in the publish sections at the bottom of this file.
+- Previous live build: **v1.1.1** (cache key `rtp-v1.1.1`, label `build v1.1.1`), live from Dec 13, 2026 until the v1.6 publish.
 - **Handover added (Dec 13, 2026, ET):** the repo now carries everything a bot on a different account needs to continue with no other access: `README-FIRST.md`, `handover/` (rules, onboarding prompt, character bible, art pipeline, skills), `docs/HANDOVER.md`, `docs/m0/`, `refs/` (Avram likeness refs; the repo is going private), `tools/` and `tests/`. Site files are unchanged by the handover (still `v1.1.1`); a docs/tools-only publish.
 - Pre-publish history of v1 (kept for reference): as of 10:45 AM ET Dec 13, 2026 the repo and Pages returned 404; v1 was packed and verified on the box, then published; v1.1 and v1.1.1 followed the same day.
 

@@ -1,0 +1,161 @@
+{
+ "_about": "Chapter V (The Thermostat) answer key. tests/verify_answers.py re-derives every formula with sympy and checks the shipped Chapter V JS over 200+ seeds.",
+ "seeded": {
+  "T1-02": {
+   "formula": "100/(1+0.4*(1-t/4.57))",
+   "givens": {
+    "t": "Gyr"
+   },
+   "unit": "%",
+   "band": [
+    70,
+    95
+   ]
+  },
+  "T1-06": {
+   "formula": "(1361*pct/100*(1-A)/4/sigma)**0.25",
+   "givens": {
+    "pct": "%",
+    "A": "none"
+   },
+   "unit": "K",
+   "band": [
+    225,
+    250
+   ]
+  },
+  "T2-03": {
+   "formula": "2*(ca+mg)",
+   "givens": {
+    "ca": "1e12 mol/yr",
+    "mg": "1e12 mol/yr"
+   },
+   "unit": "10¹² mol/yr",
+   "band": [
+    10,
+    45
+   ]
+  },
+  "T2-05": {
+   "formula": "res*1e6/flux/1000",
+   "givens": {
+    "res": "1e18 mol",
+    "flux": "1e12 mol/yr"
+   },
+   "unit": "thousand years",
+   "band": [
+    250,
+    850
+   ]
+  },
+  "T2-07": {
+   "formula": "8*log(ratio)/log(2)",
+   "givens": {
+    "ratio": "none"
+   },
+   "unit": "°C",
+   "band": [
+    4,
+    30
+   ]
+  },
+  "T3-02": {
+   "formula": "1361/(1+0.4*(1-t/4.57))",
+   "givens": {
+    "t": "Gyr"
+   },
+   "unit": "W/m²",
+   "band": [
+    950,
+    1300
+   ]
+  },
+  "T3-04": {
+   "formula": "tau*log(E0/0.1)",
+   "givens": {
+    "tau": "Myr",
+    "E0": "none"
+   },
+   "unit": "million years",
+   "band": [
+    0.5,
+    3
+   ]
+  },
+  "T3-08": {
+   "formula": "res*1e6/(tau*1000)",
+   "givens": {
+    "res": "1e18 mol",
+    "tau": "thousand years"
+   },
+   "unit": "10¹² mol/yr",
+   "band": [
+    4,
+    14
+   ]
+  },
+  "T4-01": {
+   "formula": "log(ratio)/log(2)",
+   "givens": {
+    "ratio": "none"
+   },
+   "unit": "doublings",
+   "band": [
+    0.9,
+    5
+   ]
+  },
+  "T4-04": {
+   "formula": "(1361/(1+0.4*(1-0.57/4.57))*(1-A)/4/sigma)**0.25",
+   "givens": {
+    "A": "none"
+   },
+   "unit": "K",
+   "band": [
+    230,
+    242
+   ]
+  },
+  "T4-06": {
+   "formula": "tau*log(E0/0.1)",
+   "givens": {
+    "tau": "Myr",
+    "E0": "none"
+   },
+   "unit": "million years",
+   "band": [
+    0.8,
+    3.5
+   ]
+  }
+ },
+ "fixed": {},
+ "counts": {
+  "items": 30,
+  "tiers": {
+   "1": 8,
+   "2": 8,
+   "3": 8,
+   "4": 6
+  },
+  "deck": 23,
+  "notes": 6,
+  "records": 3,
+  "recordsAll": 16
+ },
+ "heavy": [
+  "T1-06",
+  "T2-07",
+  "T3-04",
+  "T4-01",
+  "T4-04",
+  "T4-06"
+ ],
+ "toy": {
+  "band": [
+   0,
+   35
+  ],
+  "pass": 0.995
+ }
+}

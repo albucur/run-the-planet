@@ -7,7 +7,7 @@
     var h = '';
     Object.keys(save.ch || {}).forEach(function (n) {
       var c = save.ch[n]; h += '<h3>Chapter ' + n + '</h3><table class="small" style="width:100%;border-collapse:collapse">';
-      [1, 2, 3, 4].forEach(function (s) { var k = 'I.' + s, t = (c.toy || {})[k] || {}; h += '<tr><td>' + k + '</td><td>' + ((c.subs || {})[s] ? '✔ complete' : '…') + '</td><td>story ' + ((c.story || {})[s] ? '✔' : '–') + '</td><td>toy ' + ['M1', 'M2', 'M3', 'M4'].map(function (m) { return m + ':' + (t[m] || 0) + '★'; }).join(' ') + '</td><td>survey ' + ((c.ft || {})[k] || 0) + '★</td></tr>'; });
+      [1, 2, 3, 4].forEach(function (s) { var k = ((root.RTPStore.fkey && root.RTPStore.fkey(+n, s)) || 'I.' + s), t = (c.toy || {})[k] || {}; h += '<tr><td>' + k + '</td><td>' + ((c.subs || {})[s] ? '✔ complete' : '…') + '</td><td>story ' + ((c.story || {})[s] ? '✔' : '–') + '</td><td>toy ' + ['M1', 'M2', 'M3', 'M4'].map(function (m) { return m + ':' + (t[m] || 0) + '★'; }).join(' ') + '</td><td>survey ' + ((c.ft || {})[k] || 0) + '★</td></tr>'; });
       h += '</table><p class="small">ROX ASKS: ' + [1, 2, 3, 4].map(function (t) { var r = (c.ride || {})['t' + t] || {}; return 'T' + t + ' ' + (r.pass ? 'PASS' : '–') + (r.perfect ? ' (perfect)' : '') + ' best ' + (r.best || 0); }).join(' · ') + '</p><p class="small">Manual filed: ' + ((c.deck || {}).filed || []).length + ' · Trilobites: ' + (c.tri || []).length + '</p>';
     });
     return h || '<p class="muted">Empty save.</p>';
@@ -21,8 +21,10 @@
     var out = document.getElementById('out');
     document.getElementById('dec').onclick = function () { var r = root.RTPSave.decode(document.getElementById('code').value); out.innerHTML = r.ok ? '<p class="small muted">Saved ' + new Date(r.t * 1000).toLocaleString() + '</p>' + table(r.save) : '<div class="feedback bad">' + esc(r.err) + '</div>'; };
     document.getElementById('mine').onclick = function () { out.innerHTML = table(root.RTPStore.get()); };
-    var D = root.RTP_RIDE_CH1, hv = document.getElementById('heavy');
-    if (D && hv) hv.innerHTML = '<table class="small">' + D.items.filter(function (i) { return i.heavy; }).map(function (i) { return '<tr><td class="mono">' + i.id + '</td><td>' + esc(i.heavyNote) + '</td></tr>'; }).join('') + '</table><p class="small muted">' + D.items.filter(function (i) { return i.heavy; }).length + ' of 30 items flagged.</p>';
+    var D = root.RTP_RIDE_CH1, D2 = root.RTP_RIDE_CH2, D3 = root.RTP_RIDE_CH3, D4 = root.RTP_RIDE_CH4, D5 = root.RTP_RIDE_CH5, D5 = root.RTP_RIDE_CH5, hv = document.getElementById('heavy');
+    if (D && hv) var rows = function (DD, tag) { return DD ? DD.items.filter(function (i) { return i.heavy; }).map(function (i) { return '<tr><td class="mono">' + tag + ' ' + i.id + '</td><td>' + esc(i.heavyNote) + '</td></tr>'; }).join('') : ''; };
+      var cnt = function (DD) { return DD ? DD.items.filter(function (i) { return i.heavy; }).length : 0; };
+      hv.innerHTML = '<table class="small">' + rows(D, 'I') + rows(D2, 'II') + rows(D3, 'III') + rows(D4, 'IV') + rows(D5, 'V') + '</table><p class="small muted">Chapter I: ' + cnt(D) + ' of 30 items flagged.' + (D2 ? ' Chapter II: ' + cnt(D2) + ' of 30 items flagged.' : '') + (D3 ? ' Chapter III: ' + cnt(D3) + ' of 30 items flagged.' : '') + (D4 ? ' Chapter IV: ' + cnt(D4) + ' of 30 items flagged.' : '') + (D5 ? ' Chapter V: ' + cnt(D5) + ' of 30 items flagged.' : '') + (D5 ? ' Chapter V: ' + cnt(D5) + ' of 30 items flagged.' : '') + '</p>';
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })(window);

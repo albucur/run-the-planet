@@ -77,7 +77,8 @@
     hub: { href: 'index.html', label: '← CONTROL' },
     deck: { href: 'deck/index.html', label: '← PLANET MANUAL' },
     archive: { href: 'archive/index.html', label: '← CORE SAMPLES' },
-    ch1: { href: 'chapters/ch1/index.html', label: '← CHAPTER I' }
+    ch1: { href: 'chapters/ch1/index.html', label: '← CHAPTER I' },
+    ch2: { href: 'chapters/ch2/index.html', label: '← CHAPTER II' }, ch3: { href: 'chapters/ch3/index.html', label: '← CHAPTER III' }, ch4: { href: 'chapters/ch4/index.html', label: '← CHAPTER IV' }, ch5: { href: 'chapters/ch5/index.html', label: '← CHAPTER V' }
   };
   function returnLink(fallback) {
     var f = new URLSearchParams(location.search).get('from') || fallback || 'hub';
@@ -85,7 +86,7 @@
     if (m) {
       var st = null; try { st = JSON.parse(ss().getItem('rtp.ret.' + f) || 'null'); } catch (e) { }
       var tab = (st && st.tab) || 'story';
-      return { href: BASE + 'chapters/ch' + m[1] + '/f' + m[2] + '/index.html?ret=1#' + tab, label: '← BACK TO I.' + m[2], key: f };
+      return { href: BASE + 'chapters/ch' + m[1] + '/f' + m[2] + '/index.html?ret=1#' + tab, label: '← BACK TO ' + (['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'][+m[1]] || m[1]) + '.' + m[2], key: f };
     }
     var r = FROM[f] || FROM.hub; return { href: BASE + r.href, label: r.label, key: f };
   }

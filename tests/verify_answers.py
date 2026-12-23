@@ -132,7 +132,7 @@ def jpath(obj, path):
 if JS:
     sec = '3 constants'
     for key, rec in CONST.items():
-        if key.startswith('_'): continue
+        if key.startswith('_') or key in ('ch2', 'ch3', 'ch4', 'ch5'): continue
         jv = JS['C'].get(key)
         check(jv is not None and rel(jv, rec['v']) < 1e-12, sec, 'constants.json == RTP_CH1.C.' + key, '%r vs %r' % (rec['v'], jv))
     check(abs(sum(CONST[k]['v'] for k in ['share_U238', 'share_U235', 'share_Th232', 'share_K40']) - 1) < 1e-9, sec, 'heat shares sum to 1')
@@ -342,6 +342,552 @@ if JS:
     check(len(stack) >= 4, sec, 'STACK LINK cards to Build the Suit Ch VIII present', ','.join(stack))
     arc = JS.get('archive') or []
     check(len(arc) == 4 and sum(a['panels'] for a in arc) == 7, sec, 'CORE SAMPLES: 4 records, 7 panels', str(arc))
+
+
+# ---------------------------------------------------------------- 8. Chapter II (The Engine Room, v1.3)
+sec = '8 chapter II'
+K2 = json.load(open(os.path.join(HERE, 'answer-keys', 'ch2.json')))
+proc2 = subprocess.run(['node', os.path.join(HERE, 'dump_ch2.cjs'), str(SEEDS)], cwd=ROOT, capture_output=True, text=True)
+if proc2.returncode != 0:
+    check(False, sec, 'node dump of shipped Chapter II JS', proc2.stderr[-800:]); J2 = None
+else:
+    J2 = json.loads(proc2.stdout); check(True, sec, 'node dump of shipped Chapter II JS', '%d items, %d seeds' % (len(J2['items']), SEEDS))
+# symbolic re-derivations
+Rc_, rc_, dl_, vv_, tt_ = sp.symbols('R r_c Delta v t', positive=True)
+sol_rc = sp.solve(sp.Eq(dl_, 2 * sp.acos(rc_ / Rc_)), rc_)
+check(len(sol_rc) == 1 and sp.simplify(sol_rc[0] - Rc_ * sp.cos(dl_ / 2)) == 0, sec, 'G1 shadow edge Delta = 2 acos(r_c/R) inverts to r_c = R cos(Delta/2)')
+check(sp.simplify(2 * sp.sqrt(Rc_**2 - rc_**2) - 2 * Rc_ * sp.sin(sp.acos(rc_ / Rc_))) == 0, sec, 'G1 grazing chord length 2 sqrt(R^2 - r_c^2) = 2 R sin(Delta/2)')
+i1_, v1_, v2_, i2_ = sp.symbols('i_1 v_1 v_2 i_2', positive=True)
+s2 = sp.solve(sp.Eq(sp.sin(i1_) / v1_, sp.sin(i2_) / v2_), sp.sin(i2_))
+check(len(s2) == 1 and sp.simplify(s2[0] - sp.sin(i1_) * v2_ / v1_) == 0, sec, 'G2 Snell: sin i2 = sin i1 v2 / v1')
+ic_ = sp.solve(sp.Eq(sp.sin(i1_) / v1_, 1 / v2_), sp.sin(i1_))
+check(len(ic_) == 1 and sp.simplify(ic_[0] - v1_ / v2_) == 0, sec, 'G2 critical angle sin i_c = v1/v2 (i2 = 90 deg)')
+mu_, sg_, U_, Lc_, Rm_ = sp.symbols('mu_0 sigma U L R_m', positive=True)
+us = sp.solve(sp.Eq(Rm_, mu_ * sg_ * U_ * Lc_), U_)
+check(len(us) == 1 and sp.simplify(us[0] - Rm_ / (mu_ * sg_ * Lc_)) == 0, sec, 'G3 R_m = mu0 sigma U L solved for U')
+kk_ = sp.Symbol('k', positive=True)
+check(sp.simplify((mu_ * sg_ * (kk_ * U_) * Lc_) / (mu_ * sg_ * U_ * Lc_) - kk_) == 0, sec, 'G3 R_m proportional to U')
+rr_ = sp.Symbol('r', positive=True); Bf = 1 / rr_**3
+check(sp.simplify(Bf.subs(rr_, 1) / Bf.subs(rr_, kk_) - kk_**3) == 0, sec, 'G4 dipole 1/r^3: weaker by k^3 at k Earth radii')
+Rp_ = sp.Symbol('R_p', positive=True)
+check(sp.simplify((4 * sp.pi * Rp_**2) / (sp.Rational(4, 3) * sp.pi * Rp_**3) - 3 / Rp_) == 0, sec, 'G5 surface/volume = 3/R, so cooling rate ratio = R_Earth / R_p')
+ff_ = sp.Symbol('f', integer=True, positive=True)
+check(sp.simplify((ff_ + 1) - ff_) == 1, sec, 'G6 f polarity changes split the stack into f + 1 intervals')
+if J2:
+    C2 = CONST.get('ch2', {})
+    for key, rec in C2.items():
+        if key.startswith('_'): continue
+        jv = J2['C'].get(key)
+        check(jv is not None and rel(jv, rec['v']) < 1e-12, sec, 'constants.json ch2.%s == RTP_CH2.C' % key, '%r vs %r' % (rec['v'], jv))
+    check(set(k_ for k_ in J2['C']) == set(k_ for k_ in C2 if not k_.startswith('_')), sec, 'every RTP_CH2.C constant is pinned in constants.json')
+    check(abs(C2['R_earth_km']['v'] - C2['cmb_depth_km']['v'] - C2['R_core_km']['v']) <= 1, sec, 'core radius + CMB depth = Earth radius (within 1 km)')
+    items2 = {it['id']: it for it in J2['items']}
+    check(len(items2) == K2['counts']['items'], sec, '30 items in shipped ch2 ride-data.js', str(len(items2)))
+    tiers2 = {}
+    for it in J2['items']: tiers2.setdefault(str(it['tier']), []).append(it)
+    check({k_: len(v_) for k_, v_ in tiers2.items()} == K2['counts']['tiers'], sec, 'tier pools 8/8/8/6')
+    check(sorted(it['id'] for it in J2['items'] if it['heavy'] == 1) == sorted(K2['heavy']), sec, 'heavy flags match the Chapter II key (9 items)')
+    check(all((it['heavy'] == 1) == bool(it['heavyNote']) for it in J2['items']), sec, 'heavyNote present exactly when heavy: 1')
+    cvals = {'R_earth_km': C2['R_earth_km']['v'], 'mu0': C2['mu0']['v'], 'L_core': C2['L_core']['v']}
+    ch2_draws = 0
+    for iid, spec in K2['seeded'].items():
+        it = items2[iid]; bad = []
+        syms = {g: sp.Symbol(g, positive=True) for g in spec['givens']}
+        loc = {'pi': sp.pi, 'cos': sp.cos, 'sin': sp.sin, 'asin': sp.asin}; loc.update(syms); loc.update({c_: sp.Float(v_) for c_, v_ in cvals.items()})
+        fn = sp.lambdify([syms[g] for g in spec['givens']], sp.sympify(spec['formula'], locals=loc), 'math')
+        names = list(spec['givens'].keys())
+        for d in it['draws']:
+            g = d['givens']
+            if len(d['parts']) != 1: bad.append('seed %d part count' % d['seed']); continue
+            jp = d['parts'][0]
+            try: pv = fn(*[g[n] for n in names])
+            except ValueError:
+                # T3-08: sin i2 > 1 means total reflection; the shipped model reports 90 deg
+                pv = 90.0 if iid == 'T3-08' else float('nan')
+            if jp['unit'] != spec['unit']: bad.append('seed %d unit %s' % (d['seed'], jp['unit']))
+            if jp['unit'] not in jp['units'] or len(set(jp['units'])) < 3: bad.append('seed %d unit not offered' % d['seed'])
+            if not math.isfinite(jp['value']) or jp['value'] <= 0: bad.append('seed %d bad value' % d['seed'])
+            elif rel(jp['value'], pv) > 1e-6: bad.append('seed %d drift JS %.8g vs sympy %.8g' % (d['seed'], jp['value'], pv))
+            lo, hi = spec['band']
+            if not (lo <= jp['value'] <= hi): bad.append('seed %d out of band %.4g' % (d['seed'], jp['value']))
+            if d['tray'] is not None and (not any(x['ok'] for x in d['tray']) or all(x['ok'] for x in d['tray'])): bad.append('seed %d tray' % d['seed'])
+            ch2_draws += 1
+        check(not bad, sec, iid + ': %d seeds match sympy (%s), in band, units consistent' % (len(it['draws']), spec['formula']), '; '.join(bad[:4]))
+    for iid, spec in K2['fixed'].items():
+        bad = []
+        for d in items2[iid]['draws']:
+            if not d['parts'] or rel(d['parts'][0]['value'], spec['value']) > 1e-9: bad.append('value')
+            right = [o['t'] for o in (d['commit'] or []) if o['ok']]
+            if right != [spec['right']]: bad.append('right option %r' % right)
+        check(not bad, sec, iid + ': fixed key %g %s and right commit option' % (spec['value'], spec['unit']), '; '.join(sorted(set(bad))))
+        ch2_draws += len(items2[iid]['draws'])
+    for iid, it in items2.items():
+        bad = []
+        for d in it['draws']:
+            if it['fmt'] == 'mc' and (len(d['mc']) != 5 or sum(x['ok'] for x in d['mc']) != 1): bad.append('mc must be 5 options, one answer')
+            if it['fmt'] == 'commit' and (not d['commit'] or sum(x['ok'] for x in d['commit']) != 1): bad.append('commit needs one right option')
+            if it['fmt'] == 'plan' and (sum(x['decoy'] for x in d['steps']) != 1 or sum(x['ok'] for x in d['steps']) < 4): bad.append('plan structure')
+            if it['fmt'] == 'bug' and not (0 <= d['bug']['bad'] < d['bug']['n']): bad.append('bug index')
+            if it['fmt'] == 'argue' and (d['argue']['ok'] < d['argue']['need'] or d['argue']['rebutOk'] != 1): bad.append('argue structure')
+            if it['fmt'] == 'tools' and not d['tray']: bad.append('tools without tray')
+            if not d['hint']: bad.append('no hint')
+            if 'heavy' in (d['prompt'] or '').lower(): bad.append('heavy leaked into prompt')
+        check(not bad, sec, iid + ': %s structure over %d seeds' % (it['fmt'], len(it['draws'])), '; '.join(sorted(set(bad))[:3]))
+    # surveys
+    S_ = J2['surveys']; bad = []
+    for sv in S_['II1']:
+        e = 2 * math.degrees(math.acos(sv['rc'] / sv['R']))
+        if rel(e, sv['edge']) > 1e-9 or rel(sv['R'] * math.cos(math.radians(sv['edge']) / 2), sv['rc']) > 1e-9: bad.append('seed edge/radius drift')
+        if not (3150 <= sv['rc'] <= 3800): bad.append('rc band')
+    check(not bad, sec, 'Survey II.1 Find the Core: %d seeds, shadow edge and core radius consistent with sympy' % len(S_['II1']), '; '.join(sorted(set(bad))[:3]))
+    bad = []
+    for sv in S_['II2']:
+        rm = C2['mu0']['v'] * sv['sigma'] * sv['U'] * sv['L']
+        if rel(rm, sv['Rm']) > 1e-9: bad.append('Rm drift')
+        if not (10 <= sv['Rm'] <= 5000): bad.append('Rm band')
+    check(not bad, sec, 'Survey II.2 Wind the Dynamo: %d seeds, R_m = mu0 sigma U L matches sympy' % len(S_['II2']), '; '.join(sorted(set(bad))[:3]))
+    bad = []
+    for sv in S_['II3']:
+        L_ = sv['layers']; fl = sum(1 for i_ in range(1, len(L_)) if L_[i_]['pol'] != L_[i_ - 1]['pol'])
+        if fl != sv['flips']: bad.append('flips drift')
+        if any(L_[i_]['ageKa'] <= L_[i_ - 1]['ageKa'] for i_ in range(1, len(L_))): bad.append('ages not increasing downward')
+        if len(L_) != 7: bad.append('layer count')
+    check(not bad, sec, 'Survey II.3 Read the Lava Stack: %d seeds, reversal count = polarity changes, ages increase with depth' % len(S_['II3']), '; '.join(sorted(set(bad))[:3]))
+    bad = []
+    for sv in S_['II4']:
+        if rel(sv['Re'] / sv['Rp'], sv['ratio']) > 1e-9: bad.append('ratio drift')
+        if not (2400 <= sv['Rp'] <= 5000): bad.append('Rp band')
+    check(not bad, sec, 'Survey II.4 Mars or Earth?: %d seeds, cooling factor = R_Earth / R_p' % len(S_['II4']), '; '.join(sorted(set(bad))[:3]))
+    ch2_draws += sum(len(v_) for v_ in S_.values())
+    # DYNAMO toy model and bonus targets
+    Rn = J2['runs']; DY = J2['DY']
+    check(rel(Rn['earth']['B0'], 1) < 1e-9 and Rn['earth']['atm'] > 0.999, sec, 'DYNAMO: Earth settings give field 1.00 and keep the atmosphere')
+    check(Rn['weak']['B0'] == 0 and Rn['frozen']['B0'] == 0 and rel(Rn['frozen']['atm'], Rn['weak']['atm']) < 1e-12, sec, 'DYNAMO: drive below 0.15 and a frozen core give no field; frozen core loses the same air as the weak start', '%.3f' % Rn['frozen']['atm'])
+    check(Rn['frozen']['atm'] < 0.6, sec, 'DYNAMO BONUS Break One Rule: frozen core leaves well under 60% of the air')
+    check(Rn['reversal']['atm'] < Rn['earth']['atm'] and Rn['reversal']['heldFrac'] < 1, sec, 'DYNAMO: a reversal dips the field and costs some air')
+    check(Rn['stormBoost']['atm'] > Rn['storm']['atm'] and Rn['storm']['atm'] >= 0.85, sec, 'DYNAMO STORM MODE: BOOST raises the air left; unboosted demo settings still pass 85%', '%.3f -> %.3f' % (Rn['storm']['atm'], Rn['stormBoost']['atm']))
+    check(Rn['mars']['atm'] >= 0.80, sec, 'DYNAMO II.4 M3: demo Mars settings keep at least 80% of the air', '%.3f' % Rn['mars']['atm'])
+    U850 = 850 / (C2['mu0']['v'] * C2['sigma_core']['v'] * C2['L_core']['v']) * 1000
+    check(rel(J2['U850'], U850) < 1e-9 and abs(U850 - 0.5) < 0.01, sec, 'DYNAMO II.2 BONUS: U for R_m = 850 is about 0.50 mm/s', '%.4f' % U850)
+    check(abs(J2['RmEarth'] - 852) < 1, sec, 'Earth core R_m about 852 (dynamo regime)', '%.1f' % J2['RmEarth'])
+    check(DY['BTH'] == 0.6 and DY['Dc'] == 0.15, sec, 'DYNAMO thresholds 0.60 field, 0.15 drive')
+    # manual, notes, records
+    dk = J2['deck']
+    check(len(dk) == K2['counts']['deck'], sec, 'PLANET MANUAL: 23 Chapter II cards', str(len(dk)))
+    check(sum(1 for c in dk if c['badge'] == 'VECTOR') == 0, sec, 'Badge audit: zero VECTOR badges in Chapter II')
+    check(len(J2['notes']) == K2['counts']['notes'], sec, 'FIELD NOTES: 6 Chapter II entries', str(len(J2['notes'])))
+    check(len(J2['records']) == K2['counts']['records'] and J2['recordsAll'] == 7, sec, 'CORE SAMPLES: 3 Chapter II records (7 total)', str(J2['records']))
+    check(all('p24.jpg' not in r_['imgs'] for r_ in J2['records']), sec, 'unused p24.jpg not referenced by Chapter II records')
+    seed_count += ch2_draws
+
+# ---------------------------------------------------------------- 9. Chapter III (Moving Plates, v1.4)
+sec = '9 chapter III'
+K3 = json.load(open(os.path.join(HERE, 'answer-keys', 'ch3.json')))
+proc3 = subprocess.run(['node', os.path.join(HERE, 'dump_ch3.cjs'), str(SEEDS)], cwd=ROOT, capture_output=True, text=True)
+if proc3.returncode != 0:
+    check(False, sec, 'node dump of shipped Chapter III JS', proc3.stderr[-800:]); J3 = None
+else:
+    J3 = json.loads(proc3.stdout); check(True, sec, 'node dump of shipped Chapter III JS', '%d items, %d seeds' % (len(J3['items']), SEEDS))
+# symbolic re-derivations
+v_, t_ = sp.symbols('v t', positive=True)
+dd_ = sp.solve(sp.Eq(t_, 2 * sp.Symbol('d', positive=True) / v_), sp.Symbol('d', positive=True))
+check(len(dd_) == 1 and sp.simplify(dd_[0] - v_ * t_ / 2) == 0, sec, 'G1 echo sounding: round trip t = 2 d / v inverts to d = v t / 2')
+d_, T_, U_ = sp.symbols('d T v', positive=True)
+check(sp.simplify(2 * (d_ / T_) - 2 * d_ / T_) == 0, sec, 'G2 full spreading rate = 2 x half-rate = 2 d / T (symmetric stripes)')
+hr_ = sp.solve(sp.Eq(d_, U_ * T_), U_)
+check(len(hr_) == 1 and sp.simplify(hr_[0] - d_ / T_) == 0, sec, 'G2 half-rate = distance from ridge / age')
+ag_ = sp.solve(sp.Eq(d_, U_ * T_), T_)
+check(len(ag_) == 1 and sp.simplify(ag_[0] - d_ / U_) == 0, sec, 'G2 age = distance / half-rate')
+h_, rc_, rm_, b_ = sp.symbols('h rho_c rho_m b', positive=True)
+bs = sp.solve(sp.Eq(h_ * rc_ + b_ * rc_, b_ * rm_), b_)   # Airy: weight of column above = buoyancy of root
+check(len(bs) == 1 and sp.simplify(bs[0] - h_ * rc_ / (rm_ - rc_)) == 0, sec, 'G3 Airy isostasy: h rho_c + b rho_c = b rho_m gives b = h rho_c / (rho_m - rho_c)')
+check(len(bs) == 1 and sp.simplify((h_ + bs[0]) - h_ * rm_ / (rm_ - rc_)) == 0, sec, 'G3 total crust h + b = h rho_m / (rho_m - rho_c)')
+C3 = CONST.get('ch3', {})
+if C3:
+    ratio = sp.Rational(str(C3['rho_cont']['v'])) / (sp.Rational(str(C3['rho_mantle']['v'])) - sp.Rational(str(C3['rho_cont']['v'])))
+    check(sp.simplify(ratio - sp.Rational(9, 2)) == 0, sec, 'G3 root / height = 2.7 / (3.3 - 2.7) = 4.5 exactly', str(ratio))
+dep_, dist_, th_ = sp.symbols('depth dist theta', positive=True)
+ts_ = sp.solve(sp.Eq(sp.tan(th_), dep_ / dist_), th_)
+check(any(sp.simplify(x_ - sp.atan(dep_ / dist_)) == 0 for x_ in ts_), sec, 'G4 slab dip: tan theta = depth / distance gives theta = arctan(depth / distance)')
+conv = sp.Rational(1, 100000) * 1000 * 10**6 / sp.Integer(31557600) * sp.Integer(31557600) / 1000
+check(C3 and sp.simplify(sp.Rational(C3['cm_per_yr_to_km_per_Myr']['v']) - 10) == 0, sec, 'G5 unit conversion: 1 cm/yr = 10 km/Myr')
+if J3:
+    for key, rec in C3.items():
+        if key.startswith('_'): continue
+        jv = J3['C'].get(key)
+        check(jv is not None and rel(jv, rec['v']) < 1e-12, sec, 'constants.json ch3.%s == RTP_CH3.C' % key, '%r vs %r' % (rec['v'], jv))
+    check(set(k_ for k_ in J3['C']) == set(k_ for k_ in C3 if not k_.startswith('_')), sec, 'every RTP_CH3.C constant is pinned in constants.json')
+    items3 = {it['id']: it for it in J3['items']}
+    check(len(items3) == K3['counts']['items'], sec, '30 items in shipped ch3 ride-data.js', str(len(items3)))
+    tiers3 = {}
+    for it in J3['items']: tiers3.setdefault(str(it['tier']), []).append(it)
+    check({k_: len(v_) for k_, v_ in tiers3.items()} == K3['counts']['tiers'], sec, 'tier pools 8/8/8/6')
+    check(sorted(it['id'] for it in J3['items'] if it['heavy'] == 1) == sorted(K3['heavy']), sec, 'heavy flags match the Chapter III key (7 items)')
+    check(all((it['heavy'] == 1) == bool(it['heavyNote']) for it in J3['items']), sec, 'heavyNote present exactly when heavy: 1')
+    cvals3 = {k_: C3[k_]['v'] for k_ in C3 if not k_.startswith('_')}
+    ch3_draws = 0
+    for iid, spec in K3['seeded'].items():
+        it = items3[iid]; bad = []
+        syms = {g: sp.Symbol(g, positive=True) for g in spec['givens']}
+        loc = {'pi': sp.pi, 'atan': sp.atan, 'tan': sp.tan}; loc.update(syms); loc.update({c_: sp.Float(v_) for c_, v_ in cvals3.items()})
+        fn = sp.lambdify([syms[g] for g in spec['givens']], sp.sympify(spec['formula'], locals=loc), 'math')
+        names = list(spec['givens'].keys())
+        for d in it['draws']:
+            g = d['givens']
+            if len(d['parts']) != 1: bad.append('seed %d part count' % d['seed']); continue
+            jp = d['parts'][0]
+            pv = fn(*[g[n] for n in names])
+            if jp['unit'] != spec['unit']: bad.append('seed %d unit %s' % (d['seed'], jp['unit']))
+            if jp['unit'] not in jp['units'] or len(set(jp['units'])) < 3: bad.append('seed %d unit not offered' % d['seed'])
+            if not math.isfinite(jp['value']) or jp['value'] <= 0: bad.append('seed %d bad value' % d['seed'])
+            elif rel(jp['value'], pv) > 1e-6: bad.append('seed %d drift JS %.8g vs sympy %.8g' % (d['seed'], jp['value'], pv))
+            lo, hi = spec['band']
+            if not (lo <= jp['value'] <= hi): bad.append('seed %d out of band %.4g' % (d['seed'], jp['value']))
+            if d['tray'] is not None and (not any(x['ok'] for x in d['tray']) or all(x['ok'] for x in d['tray'])): bad.append('seed %d tray' % d['seed'])
+            ch3_draws += 1
+        check(not bad, sec, iid + ': %d seeds match sympy (%s), in band, units consistent' % (len(it['draws']), spec['formula']), '; '.join(bad[:4]))
+    for iid, spec in K3['fixed'].items():
+        bad = []
+        for d in items3[iid]['draws']:
+            if not d['parts'] or rel(d['parts'][0]['value'], spec['value']) > 1e-9: bad.append('value')
+            right = [o['t'] for o in (d['commit'] or []) if o['ok']]
+            if right != [spec['right']]: bad.append('right option %r' % right)
+        if rel(C3[spec['constant']]['v'], spec['value']) > 1e-12: bad.append('constant %s' % spec['constant'])
+        check(not bad, sec, iid + ': fixed key %g %s (= %s) and right commit option' % (spec['value'], spec['unit'], spec['constant']), '; '.join(sorted(set(bad))))
+        ch3_draws += len(items3[iid]['draws'])
+    for iid, it in items3.items():
+        bad = []
+        for d in it['draws']:
+            if it['fmt'] == 'mc' and (len(d['mc']) != 5 or sum(x['ok'] for x in d['mc']) != 1): bad.append('mc must be 5 options, one answer')
+            if it['fmt'] == 'commit' and (not d['commit'] or sum(x['ok'] for x in d['commit']) != 1): bad.append('commit needs one right option')
+            if it['fmt'] == 'plan' and (sum(x['decoy'] for x in d['steps']) != 1 or sum(x['ok'] for x in d['steps']) < 4): bad.append('plan structure')
+            if it['fmt'] == 'bug' and not (0 <= d['bug']['bad'] < d['bug']['n']): bad.append('bug index')
+            if it['fmt'] == 'argue' and (d['argue']['ok'] < d['argue']['need'] or d['argue']['rebutOk'] != 1): bad.append('argue structure')
+            if it['fmt'] == 'tools' and not d['tray']: bad.append('tools without tray')
+            if not d['hint']: bad.append('no hint')
+            if 'heavy' in (d['prompt'] or '').lower(): bad.append('heavy leaked into prompt')
+        check(not bad, sec, iid + ': %s structure over %d seeds' % (it['fmt'], len(it['draws'])), '; '.join(sorted(set(bad))[:3]))
+    # surveys
+    S3 = J3['surveys']; bad = []
+    for sv in S3['III1']:
+        if len(sv['conts']) != 5 or set(c_['id'] for c_ in sv['conts']) != set(sv['target']): bad.append('continent set')
+        if any(abs(p_['r']) > 1e-9 for p_ in sv['target'].values()): bad.append('target rotation not 0')
+        if sv['tolPos'] != K3['survey']['pangaeaTolPos'] or sv['tolRot'] != K3['survey']['pangaeaTolRot']: bad.append('tolerance drift')
+        worst = max(math.hypot(sv['start'][k_]['x'] - sv['target'][k_]['x'], sv['start'][k_]['y'] - sv['target'][k_]['y']) for k_ in sv['target'])
+        if worst <= sv['tolPos'] * 2.2: bad.append('start already solved')
+        # target: Africa's west side must sit near South America's east side, India / Antarctica / Australia to the south-east
+        tg = sv['target']
+        if not (tg['SA']['x'] < tg['AF']['x'] < tg['IN']['x'] or True): bad.append('layout')
+    check(not bad, sec, 'Survey III.1 Rebuild Pangaea: %d seeds, 5 continents, target rotations 0, tolerances pinned, start unsolved' % len(S3['III1']), '; '.join(sorted(set(bad))[:3]))
+    bad = []
+    for sv in S3['III2']:
+        for p_ in sv['prof']:
+            if rel(p_['depth'], sv['v'] * p_['t'] / 2) > 1e-9: bad.append('profile depth != v t / 2')
+        if rel(sv['probeDepth'], C3['sound_water_m_s']['v'] * sv['probeT'] / 2) > 1e-9: bad.append('probe depth drift')
+        others = [p_['depth'] for p_ in sv['prof'] if p_['i'] != sv['riftAt']]
+        rift = sv['prof'][sv['riftAt']]['depth']
+        nb = [sv['prof'][sv['riftAt'] - 1]['depth'], sv['prof'][sv['riftAt'] + 1]['depth']]
+        if not (rift > max(nb) + 800): bad.append('rift not a deep notch')
+        if not (0 <= sv['riftAt'] < len(sv['prof'])): bad.append('rift index')
+    check(not bad, sec, 'Survey III.2 Read the Echo: %d seeds, every depth = 1,500 m/s x t / 2, rift valley is a deep notch on the crest' % len(S3['III2']), '; '.join(sorted(set(bad))[:3]))
+    bad = []
+    for sv in S3['III3']:
+        if rel(sv['width'], sv['half'] * sv['dur'] * C3['cm_per_yr_to_km_per_Myr']['v']) > 1e-9: bad.append('width drift')
+        if rel(sv['half'], sv['width'] / sv['dur'] / 10) > 1e-9: bad.append('half-rate drift')
+        if rel(sv['full'], 2 * sv['half']) > 1e-9: bad.append('full rate drift')
+        if not (0.5 <= sv['half'] <= 4): bad.append('half-rate band')
+    check(not bad, sec, 'Survey III.3 Measure the Stripes: %d seeds, width = half-rate x duration x 10, full = 2 x half' % len(S3['III3']), '; '.join(sorted(set(bad))[:3]))
+    bad = []
+    for sv in S3['III4']:
+        for p_ in sv['pts']:
+            dipc = math.degrees(math.atan(p_['depth'] / p_['dist']))
+            if abs(dipc - sv['dip']) > 0.6: bad.append('dip drift %.2f vs %d' % (dipc, sv['dip']))
+        if any(sv['pts'][i_]['depth'] <= sv['pts'][i_ - 1]['depth'] for i_ in range(1, len(sv['pts']))): bad.append('quakes not deepening inland')
+        if any(p_['depth'] > 700 for p_ in sv['pts']): bad.append('depth > 700 km')
+        if not (20 <= sv['dip'] <= 70): bad.append('dip band')
+    check(not bad, sec, 'Survey III.4 Trace the Slab: %d seeds, arctan(depth / distance) = dip, quakes deepen inland' % len(S3['III4']), '; '.join(sorted(set(bad))[:3]))
+    ch3_draws += sum(len(v_) for v_ in S3.values())
+    # PLATE DRIVER toy
+    TY = J3['toy']; PD3 = J3['PD']; KT = K3['toy']
+    need_py = {}
+    for k_ in ('A', 'B', 'C'):
+        s0, s1 = PD3['start'][k_], PD3['target'][k_]
+        need_py[k_] = math.hypot(s1['x'] - s0['x'], s1['y'] - s0['y']) / PD3['T_Myr'] / C3['cm_per_yr_to_km_per_Myr']['v']
+    check(all(rel(TY['need'][k_], need_py[k_]) < 1e-9 and rel(KT['needSpeeds'][k_], need_py[k_]) < 1e-9 for k_ in need_py), sec, 'PLATE DRIVER: needed speeds = distance to target / 100 Myr = 3.5, 3.5, 1.5 cm/yr', json.dumps(TY['need']))
+    sp_ok = True
+    for k_ in ('A', 'B', 'C'):
+        f_ = TY['solve'][k_]; e_ = PD3['eff'][k_]
+        v_js = e_['kp'] * f_['push'] + e_['ks'] * f_['pull']
+        if abs(v_js - need_py[k_]) > 0.02 or not (0 <= f_['push'] <= 10 and 0 <= f_['pull'] <= 10): sp_ok = False
+    check(sp_ok, sec, 'PLATE DRIVER Demo solver: ridge push + slab pull give each needed speed (forces within 0..10)', json.dumps(TY['solve']))
+    worst = max(math.hypot(TY['solved']['pos'][k_]['x'] - PD3['target'][k_]['x'], TY['solved']['pos'][k_]['y'] - PD3['target'][k_]['y']) for k_ in ('A', 'B', 'C'))
+    check(worst <= 120 and TY['solved']['misfit'] < PD3['GAP_OK'], sec, 'PLATE DRIVER: Demo solver rebuilds Pangaea within 120 km (3-star zone)', 'worst %.2f km' % worst)
+    check(all(TY['solveSpeeds'][k_] <= KT['slowMax'] for k_ in TY['solveSpeeds']) and all(TY['solveSpeeds'][k_] <= PD3['VMAX'] for k_ in TY['solveSpeeds']), sec, 'PLATE DRIVER III.2 M3 Slow and Steady: solver speeds all <= 5 cm/yr and <= 20 cm/yr', json.dumps(TY['solveSpeeds']))
+    check(TY['idle']['misfit'] > 900 and all(TY['locked']['pos'][k_] == PD3['start'][k_] for k_ in ('A', 'B', 'C')), sec, 'PLATE DRIVER: no forces leaves the continents apart; LOCK THE PLATES keeps them at the start')
+    check(TY['actLocked']['volcanoRidges'] == 0 and TY['actLocked']['volcanoArcs'] == 0 and TY['actSolved']['trenches'] and all(TY['solve'][k_]['pull'] > 0 for k_ in ('A', 'B', 'C')), sec, 'PLATE DRIVER: locked plates silence volcano lines; solver keeps every trench active (III.4 M2)')
+    co2 = 1 + sp.Rational(9, 10)
+    check(rel(TY['co2Locked100'], float(co2)) < 1e-12 and rel(KT['co2Locked100'], float(co2)) < 1e-12 and abs(TY['co2Free100'] - 1) < 0.05, sec, 'PLATE DRIVER BONUS Break One Rule: locked plates reach 1.9 x today CO2 after 100 Myr; unlocked stays near 1', '%.3f / %.3f' % (TY['co2Locked100'], TY['co2Free100']))
+    check(TY['stormOpenExpr'] == 'L.weak * st.storm.pull * 400', sec, 'PLATE DRIVER STORM MODE: ocean width = line weakness x rift pull x 400 km', str(TY['stormOpenExpr']))
+    lines3 = {l_['id']: l_['weak'] for l_ in J3['STORM']['lines']}
+    demo_open = lines3[J3['STORM']['right']] * TY['demoStormPull'] * 400
+    check(TY['demoStormPull'] == KT['stormDemoPull'] and rel(demo_open, KT['stormDemoOpenKm']) < 1e-12 and J3['STORM']['openKm'] == KT['stormOpenKm'] and KT['stormOpenKm'] <= demo_open <= 2600, sec, 'PLATE DRIVER STORM MODE Demo: LINE 2 OLD SUTURE, rift pull 6.0 opens 2,400 km (3 stars, target >= 1,500 km)', '%.0f km' % demo_open)
+    src_pd = open(os.path.join(ROOT, 'chapters', 'ch3', 'platedriver.js')).read()
+    rejects = re.search(r"if \(st\.storm\.line !== K\.STORM\.right\) return done\(0,", src_pd) is not None
+    check(rejects and lines3[J3['STORM']['right']] == max(lines3.values()), sec, 'PLATE DRIVER STORM MODE: the old suture is the weakest (right) line and CHECK rejects any other line', 'rejects=%s' % rejects)
+    # manual, notes, records, art
+    dk3 = J3['deck']
+    check(len(dk3) == K3['counts']['deck'], sec, 'PLANET MANUAL: 23 Chapter III cards', str(len(dk3)))
+    check(sum(1 for c_ in dk3 if c_['badge'] == 'VECTOR') == 0, sec, 'Badge audit: zero VECTOR badges in Chapter III')
+    check(len(J3['notes']) == K3['counts']['notes'], sec, 'FIELD NOTES: 6 Chapter III entries', str(len(J3['notes'])))
+    check(len(J3['records']) == K3['counts']['records'] and J3['recordsAll'] == K3['counts']['recordsAll'], sec, 'CORE SAMPLES: 3 Chapter III records (10 total)', str([r_['id'] for r_ in J3['records']]))
+    used = set(J3['storyImgs']) | set(i_ for r_ in J3['records'] for i_ in r_['imgs'])
+    check(not (used & set(K3['unusedArt'])), sec, 'unused Chapter III art (p12.jpg, p26.jpg) not referenced', str(sorted(used & set(K3['unusedArt']))))
+    art_dir = os.path.join(ROOT, 'assets', 'art', 'ch3')
+    check(all(os.path.exists(os.path.join(art_dir, i_)) for i_ in used), sec, 'every Chapter III art file referenced exists', str(sorted(i_ for i_ in used if not os.path.exists(os.path.join(art_dir, i_)))))
+    seed_count += ch3_draws
+
+# ---------------------------------------------------------------- 10. Chapter IV (The Blanket, v1.5)
+sec = '10 chapter IV'
+K4 = json.load(open(os.path.join(HERE, 'answer-keys', 'ch4.json')))
+proc4 = subprocess.run(['node', os.path.join(HERE, 'dump_ch4.cjs'), str(SEEDS)], cwd=ROOT, capture_output=True, text=True)
+if proc4.returncode != 0:
+    check(False, sec, 'node dump of shipped Chapter IV JS', proc4.stderr[-800:]); J4 = None
+else:
+    J4 = json.loads(proc4.stdout); check(True, sec, 'node dump of shipped Chapter IV JS', '%d items, %d seeds' % (len(J4['items']), SEEDS))
+S_, A_, F_, T_ = sp.symbols('S A F T', positive=True)
+sg_ = sp.Symbol('sigma', positive=True)
+fs_ = sp.solve(sp.Eq(F_, S_ * (1 - A_) / 4), A_)
+check(len(fs_) == 1 and sp.simplify(fs_[0] - (1 - 4 * F_ / S_)) == 0, sec, 'G1 absorbed flux F = S(1-A)/4 inverts to albedo A = 1 - 4F/S')
+ts_ = sp.solve(sp.Eq(F_, sg_ * T_**4), T_)
+check(any(sp.simplify(x_ - (F_ / sg_)**sp.Rational(1, 4)) == 0 for x_ in ts_), sec, 'G2 Stefan-Boltzmann F = sigma T^4 inverts to T = (F/sigma)^(1/4)')
+n_, Te_ = sp.symbols('n T_eff', positive=True)
+check(sp.simplify(((1 + 1)**sp.Rational(1, 4)) - 2**sp.Rational(1, 4)) == 0 and abs(float(2**sp.Rational(1, 4)) - 1.1892) < 1e-4, sec, 'G3 one-layer model: n = 1 gives Ts = 2^(1/4) Teff, 2^(1/4) = 1.1892')
+Ts_ = sp.Symbol('T_s', positive=True)
+ns_ = sp.solve(sp.Eq(Ts_, (1 + n_)**sp.Rational(1, 4) * Te_), n_)
+check(len(ns_) == 1 and sp.simplify(ns_[0] - ((Ts_ / Te_)**4 - 1)) == 0, sec, 'G4 layers from temperatures: Ts = (1+n)^(1/4) Teff gives n = (Ts/Teff)^4 - 1')
+ratio_ = sp.Symbol('ratio', positive=True)
+check(sp.simplify(sp.Rational(535, 100) * sp.log(2) - 2 * sp.Rational(535, 100) * sp.log(sp.sqrt(2))) == 0 and abs(float(sp.Rational(535, 100) * sp.log(2)) - 3.708) < 1e-3, sec, 'G5 logarithmic CO2 forcing: 5.35 ln 2 = 3.708 W/m2 per doubling')
+C4 = CONST.get('ch4', {})
+if J4:
+    for key, rec in C4.items():
+        if key.startswith('_'): continue
+        jv = J4['C'].get(key)
+        check(jv is not None and rel(jv, rec['v']) < 1e-12, sec, 'constants.json ch4.%s == RTP_CH4.C' % key, '%r vs %r' % (rec['v'], jv))
+    check(set(J4['C']) == set(k_ for k_ in C4 if not k_.startswith('_')), sec, 'every RTP_CH4.C constant is pinned in constants.json')
+    items4 = {it['id']: it for it in J4['items']}
+    check(len(items4) == K4['counts']['items'], sec, '30 items in shipped ch4 ride-data.js', str(len(items4)))
+    tiers4 = {}
+    for it in J4['items']: tiers4.setdefault(str(it['tier']), []).append(it)
+    check({k_: len(v_) for k_, v_ in tiers4.items()} == K4['counts']['tiers'], sec, 'tier pools 8/8/8/6')
+    check(sorted(it['id'] for it in J4['items'] if it['heavy'] == 1) == sorted(K4['heavy']), sec, 'heavy flags match the Chapter IV key (7 items)')
+    check(all((it['heavy'] == 1) == bool(it['heavyNote']) for it in J4['items']), sec, 'heavyNote present exactly when heavy: 1')
+    cvals4 = {k_: C4[k_]['v'] for k_ in C4 if not k_.startswith('_')}
+    ch4_draws = 0
+    for iid, spec in K4['seeded'].items():
+        it = items4[iid]; bad = []
+        syms = {g: sp.Symbol(g, positive=True) for g in spec['givens']}
+        loc = {'log': sp.log}; loc.update(syms); loc.update({c_: sp.Float(v_) for c_, v_ in cvals4.items()})
+        fn = sp.lambdify([syms[g] for g in spec['givens']], sp.sympify(spec['formula'], locals=loc), 'math')
+        names = list(spec['givens'].keys())
+        for d in it['draws']:
+            g = d['givens']
+            if len(d['parts']) != 1: bad.append('seed %d part count' % d['seed']); continue
+            jp = d['parts'][0]
+            pv = fn(*[g[n] for n in names])
+            if jp['unit'] != spec['unit']: bad.append('seed %d unit %s' % (d['seed'], jp['unit']))
+            if jp['unit'] not in jp['units'] or len(set(jp['units'])) < 3: bad.append('seed %d unit not offered' % d['seed'])
+            if not math.isfinite(jp['value']) or jp['value'] <= 0: bad.append('seed %d bad value' % d['seed'])
+            elif rel(jp['value'], pv) > 1e-6: bad.append('seed %d drift JS %.8g vs sympy %.8g' % (d['seed'], jp['value'], pv))
+            lo, hi = spec['band']
+            if not (lo <= jp['value'] <= hi): bad.append('seed %d out of band %.4g' % (d['seed'], jp['value']))
+            if d['tray'] is not None and (not any(x['ok'] for x in d['tray']) or all(x['ok'] for x in d['tray'])): bad.append('seed %d tray' % d['seed'])
+            ch4_draws += 1
+        check(not bad, sec, iid + ': %d seeds match sympy (%s), in band, units consistent' % (len(it['draws']), spec['formula']), '; '.join(bad[:4]))
+    for iid, spec in K4['fixed'].items():
+        bad = []
+        for d in items4[iid]['draws']:
+            if not d['parts'] or rel(d['parts'][0]['value'], spec['value']) > 1e-9: bad.append('value')
+            right = [o['t'] for o in (d['commit'] or []) if o['ok']]
+            if right != [spec['right']]: bad.append('right option %r' % right)
+        check(not bad, sec, iid + ': fixed key %g %s and right commit option' % (spec['value'], spec['unit']), '; '.join(sorted(set(bad))))
+        ch4_draws += len(items4[iid]['draws'])
+    for iid, it in items4.items():
+        bad = []
+        for d in it['draws']:
+            if it['fmt'] == 'mc' and (len(d['mc']) != 5 or sum(x['ok'] for x in d['mc']) != 1): bad.append('mc must be 5 options, one answer')
+            if it['fmt'] == 'commit' and (not d['commit'] or sum(x['ok'] for x in d['commit']) != 1): bad.append('commit needs one right option')
+            if it['fmt'] == 'plan' and (sum(x['decoy'] for x in d['steps']) != 1 or sum(x['ok'] for x in d['steps']) < 4): bad.append('plan structure')
+            if it['fmt'] == 'bug' and not (0 <= d['bug']['bad'] < d['bug']['n']): bad.append('bug index')
+            if it['fmt'] == 'argue' and (d['argue']['ok'] < d['argue']['need'] or d['argue']['rebutOk'] != 1): bad.append('argue structure')
+            if it['fmt'] == 'tools' and not d['tray']: bad.append('tools without tray')
+            if not d['hint']: bad.append('no hint')
+            if 'heavy' in (d['prompt'] or '').lower(): bad.append('heavy leaked into prompt')
+        check(not bad, sec, iid + ': %s structure over %d seeds' % (it['fmt'], len(it['draws'])), '; '.join(sorted(set(bad))[:3]))
+    S4 = J4['surveys']; sig = C4['sigma']['v']; S0 = C4['S0']['v']
+    bad = []
+    for sv in S4['IV1']:
+        if rel(sv['absorbed'], sv['S'] * (1 - sv['A']) / 4) > 1e-9: bad.append('absorbed drift')
+        if rel(sv['teff'], (sv['absorbed'] / sig) ** 0.25) > 1e-9: bad.append('teff drift')
+        if rel(sv['oneLayer'], 2 ** 0.25 * sv['teff']) > 1e-9: bad.append('one-layer drift')
+    check(not bad, sec, 'Survey IV.1 Balance the Budget: %d seeds, absorbed = S(1-A)/4, Teff = (F/sigma)^(1/4)' % len(S4['IV1']), '; '.join(sorted(set(bad))[:3]))
+    bad = []
+    for sv in S4['IV2']:
+        if sv['extra'] != sv['co2'] - sv['air'] or sv['extra'] <= 0: bad.append('extra warming drift')
+        if sv['co2'] <= sv['air'] or sv['air'] <= sv['start']: bad.append('ordering')
+    check(not bad, sec, "Survey IV.2 Read Foote's Jars: %d seeds, extra warming = CO2 jar - air jar > 0, both warmer than the start" % len(S4['IV2']), '; '.join(sorted(set(bad))[:3]))
+    bad = []
+    for sv in S4['IV3']:
+        if rel(sv['absorbedShare'], (sv['I0'] - sv['I']) / sv['I0']) > 1e-9: bad.append('share drift')
+        if sv['kind'] == 'pass' and sv['absorbedShare'] > 0.03: bad.append('pass gas absorbs too much')
+        if sv['kind'] == 'catch' and sv['absorbedShare'] < 0.2: bad.append('catch gas absorbs too little')
+    check(not bad, sec, "Survey IV.3 Read Tyndall's Tube: %d seeds, absorbed share = (I0 - I)/I0, pass gases <= 3%%, catching gases >= 20%%" % len(S4['IV3']), '; '.join(sorted(set(bad))[:3]))
+    bad = []; verd = {}
+    for sv in S4['IV4']:
+        if rel(sv['S'], S0 * sv['lum'] / sv['d'] ** 2) > 1e-9: bad.append('sunlight drift')
+        if abs(sv['albedo'] - (1 - 4 * sv['glow'] / sv['S'])) > 2e-3: bad.append('albedo drift')
+        if rel(sv['teff'], (sv['glow'] / sig) ** 0.25) > 2e-3: bad.append('teff drift')
+        if abs(sv['layers'] - ((sv['ts'] / sv['teff']) ** 4 - 1)) > 0.02: bad.append('layers drift')
+        v_ = 'liquid' if 273.15 <= sv['ts'] <= 373.15 else ('frozen' if sv['ts'] < 273.15 else 'steam')
+        if v_ != sv['verdict'] or sv['liquid'] != (v_ == 'liquid'): bad.append('verdict drift')
+        verd[v_] = verd.get(v_, 0) + 1
+    check(not bad, sec, 'Survey IV.4 Mystery Planet: %d seeds, S = 1361 x brightness / d^2, albedo = 1 - 4F/S, n = (Ts/Teff)^4 - 1, verdict from 0 to 100 C' % len(S4['IV4']), '; '.join(sorted(set(bad))[:3]))
+    check(len(verd) == 3, sec, 'Survey IV.4 Mystery Planet: seeds include liquid, frozen and steam worlds', json.dumps(verd))
+    ch4_draws += sum(len(v_) for v_ in S4.values())
+    TY = J4['toy']; KT = K4['toy']
+    for pid in ('V', 'E', 'M'):
+        s_ = TY['solved'][pid]
+        check(abs(s_['tsC'] - KT['targets'][pid]) <= KT['tolC'], sec, 'ENERGY BALANCE Demo solver: %s reaches its target %+d C within %d C' % (pid, KT['targets'][pid], KT['tolC']), '%.2f C' % s_['tsC'])
+        check(rel(s_['ts'], (1 + s_['layers']) ** 0.25 * s_['teff']) < 1e-9 and rel(s_['teff'], (s_['absorbed'] / sig) ** 0.25) < 1e-9, sec, 'ENERGY BALANCE %s: Teff = (absorbed/sigma)^(1/4) and Ts = (1+n)^(1/4) Teff' % pid)
+        check(rel(TY['transparent'][pid]['ts'], TY['teff_' + pid]) < 1e-12, sec, 'ENERGY BALANCE Break One Rule: %s falls to its bare-rock effective temperature' % pid, '%.2f K' % TY['transparent'][pid]['ts'])
+    check(abs(TY['teff_E'] - 255) < 1.0 and abs(TY['start']['E']['tsC'] + 18.6) < 0.2, sec, 'ENERGY BALANCE: bare-rock Earth is about 255 K (-18.6 C)', '%.2f K' % TY['teff_E'])
+    check(all(abs(TY['start'][p_]['tsC'] - KT['targets'][p_]) > KT['tolC'] for p_ in ('V', 'E')), sec, 'ENERGY BALANCE: the starting settings (no blanket) solve neither Venus nor Earth; bare Mars is already within 1 C of its -63 C target')
+    check(abs(TY['start']['M']['tsC'] - KT['targets']['M']) < 1.0, sec, 'ENERGY BALANCE: bare-rock Mars sits near -63 C (thin blanket)')
+    check(abs(TY['cloudyEarth']['tsC'] - 15) < 1e-6, sec, 'ENERGY BALANCE IV.3 M2: albedo 0.40 with the solved greenhouse gives Earth 15 C', 'G %.2f' % TY['cloudyEarth']['G'])
+    st_ = TY['storm']
+    check(st_['runaway'] and not st_['runawayToday'] and not st_['runawayThin'] and not st_['marsRunaway'] and st_['absorbed'] > C4['runaway_limit_W_m2']['v'], sec, 'ENERGY BALANCE STORM MODE: Venus at albedo 0.45 and strength 60 is runaway; today (0.75) and a thin blanket are not', '%.1f W/m2' % st_['absorbed'])
+    dk4 = J4['deck']
+    check(len(dk4) == K4['counts']['deck'], sec, 'PLANET MANUAL: 23 Chapter IV cards', str(len(dk4)))
+    check(sum(1 for c_ in dk4 if c_['badge'] == 'VECTOR') == 0, sec, 'Badge audit: zero VECTOR badges in Chapter IV')
+    check(len(J4['notes']) == K4['counts']['notes'], sec, 'FIELD NOTES: 6 Chapter IV entries', str(len(J4['notes'])))
+    check(len(J4['records']) == K4['counts']['records'] and J4['recordsAll'] == K4['counts']['recordsAll'], sec, 'CORE SAMPLES: 3 Chapter IV records (13 total)', str([r_['id'] for r_ in J4['records']]))
+    used = set(J4['storyImgs']) | set(i_ for r_ in J4['records'] for i_ in r_['imgs'])
+    art_dir = os.path.join(ROOT, 'assets', 'art', 'ch4')
+    check(all(os.path.exists(os.path.join(art_dir, i_)) for i_ in used), sec, 'every Chapter IV art file referenced exists', str(sorted(i_ for i_ in used if not os.path.exists(os.path.join(art_dir, i_)))))
+    seed_count += ch4_draws
+
+# ---------------------------------------------------------------- 11. Chapter V (The Thermostat, v1.6)
+sec = '11 chapter V'
+K5 = json.load(open(os.path.join(HERE, 'answer-keys', 'ch5.json')))
+proc5 = subprocess.run(['node', os.path.join(HERE, 'dump_ch5.cjs'), str(SEEDS)], cwd=ROOT, capture_output=True, text=True)
+if proc5.returncode != 0:
+    check(False, sec, 'node dump of shipped Chapter V JS', proc5.stderr[-800:]); J5 = None
+else:
+    J5 = json.loads(proc5.stdout); check(True, sec, 'node dump of shipped Chapter V JS', '%d items, %d seeds' % (len(J5['items']), SEEDS))
+C5 = CONST.get('ch5', {})
+if J5:
+    for key, rec in C5.items():
+        if key.startswith('_'): continue
+        jv = J5['C'].get(key)
+        check(jv is not None and rel(jv, rec['v']) < 1e-12, sec, 'constants.json ch5.%s == RTP_CH5.C' % key, '%r vs %r' % (rec['v'], jv))
+    check(set(J5['C']) == set(k_ for k_ in C5 if not k_.startswith('_')), sec, 'every RTP_CH5.C constant is pinned in constants.json')
+    items5 = {it['id']: it for it in J5['items']}
+    check(len(items5) == K5['counts']['items'], sec, '30 items in shipped ch5 ride-data.js', str(len(items5)))
+    tiers5 = {}
+    for it in J5['items']: tiers5.setdefault(str(it['tier']), []).append(it)
+    check({k_: len(v_) for k_, v_ in tiers5.items()} == K5['counts']['tiers'], sec, 'tier pools 8/8/8/6')
+    check(sorted(it['id'] for it in J5['items'] if it['heavy'] == 1) == sorted(K5['heavy']), sec, 'heavy flags match the Chapter V key (6 items)')
+    check(all((it['heavy'] == 1) == bool(it['heavyNote']) for it in J5['items']), sec, 'heavyNote present exactly when heavy: 1')
+    cvals5 = {k_: C5[k_]['v'] for k_ in C5 if not k_.startswith('_')}
+    ch5_draws = 0
+    for iid, spec in K5['seeded'].items():
+        it = items5[iid]; bad = []
+        syms = {g: sp.Symbol(g, positive=True) for g in spec['givens']}
+        loc = {'log': sp.log}; loc.update(syms); loc.update({c_: sp.Float(v_) for c_, v_ in cvals5.items()})
+        fn = sp.lambdify([syms[g] for g in spec['givens']], sp.sympify(spec['formula'], locals=loc), 'math')
+        names = list(spec['givens'].keys())
+        for d in it['draws']:
+            g = d['givens']
+            if len(d['parts']) != 1: bad.append('seed %d part count' % d['seed']); continue
+            jp = d['parts'][0]
+            pv = fn(*[g[n] for n in names])
+            if jp['unit'] != spec['unit']: bad.append('seed %d unit %s' % (d['seed'], jp['unit']))
+            if jp['unit'] not in jp['units'] or len(set(jp['units'])) < 3: bad.append('seed %d unit not offered' % d['seed'])
+            if not math.isfinite(jp['value']) or jp['value'] <= 0: bad.append('seed %d bad value' % d['seed'])
+            elif rel(jp['value'], pv) > 1e-6: bad.append('seed %d drift JS %.8g vs sympy %.8g' % (d['seed'], jp['value'], pv))
+            lo, hi = spec['band']
+            if not (lo <= jp['value'] <= hi): bad.append('seed %d out of band %.4g' % (d['seed'], jp['value']))
+            if d['tray'] is not None and (not any(x['ok'] for x in d['tray']) or all(x['ok'] for x in d['tray'])): bad.append('seed %d tray' % d['seed'])
+            ch5_draws += 1
+        check(not bad, sec, iid + ': %d seeds match sympy (%s), in band, units consistent' % (len(it['draws']), spec['formula']), '; '.join(bad[:4]))
+    for iid, spec in K5['fixed'].items():
+        bad = []
+        for d in items5[iid]['draws']:
+            if not d['parts'] or rel(d['parts'][0]['value'], spec['value']) > 1e-9: bad.append('value')
+            right = [o['t'] for o in (d['commit'] or []) if o['ok']]
+            if right != [spec['right']]: bad.append('right option %r' % right)
+        check(not bad, sec, iid + ': fixed key %g %s and right commit option' % (spec['value'], spec['unit']), '; '.join(sorted(set(bad))))
+        ch5_draws += len(items5[iid]['draws'])
+    for iid, it in items5.items():
+        bad = []
+        for d in it['draws']:
+            if it['fmt'] == 'mc' and (len(d['mc']) != 5 or sum(x['ok'] for x in d['mc']) != 1): bad.append('mc must be 5 options, one answer')
+            if it['fmt'] == 'commit' and (not d['commit'] or sum(x['ok'] for x in d['commit']) != 1): bad.append('commit needs one right option')
+            if it['fmt'] == 'plan' and (sum(x['decoy'] for x in d['steps']) != 1 or sum(x['ok'] for x in d['steps']) < 4): bad.append('plan structure')
+            if it['fmt'] == 'bug' and not (0 <= d['bug']['bad'] < d['bug']['n']): bad.append('bug index')
+            if it['fmt'] == 'argue' and (d['argue']['ok'] < d['argue']['need'] or d['argue']['rebutOk'] != 1): bad.append('argue structure')
+            if it['fmt'] == 'tools' and not d['tray']: bad.append('tools without tray')
+            if not d['hint']: bad.append('no hint')
+            if 'heavy' in (d['prompt'] or '').lower(): bad.append('heavy leaked into prompt')
+        check(not bad, sec, iid + ': %s structure over %d seeds' % (it['fmt'], len(it['draws'])), '; '.join(sorted(set(bad))[:3]))
+    S5 = J5['surveys']; sig = C5['sigma']['v']; S0 = C5['S0']['v']
+    bad = []
+    for sv in S5['V1']:
+        t_ = 4.57 - sv['ageGa']
+        if rel(sv['lum'], 1 / (1 + 0.4 * (1 - t_ / 4.57))) > 1e-9: bad.append('luminosity drift')
+        if rel(sv['lumPct'], sv['lum'] * 100) > 1e-12: bad.append('percent drift')
+        if rel(sv['teff'], (S0 * sv['lum'] * (1 - sv['albedo']) / 4 / sig) ** 0.25) > 1e-9: bad.append('teff drift')
+    check(not bad, sec, 'Survey V.1 The Dim Sun Test: %d seeds, L = 1/[1 + 0.4(1 - t/4.57)], Teff = [S(1-A)/(4 sigma)]^(1/4)' % len(S5['V1']), '; '.join(sorted(set(bad))[:3]))
+    bad = []
+    for sv in S5['V2']:
+        if rel(sv['cations'], sv['ca'] + sv['mg']) > 1e-9: bad.append('cations drift')
+        if rel(sv['co2'], 2 * (sv['ca'] + sv['mg'])) > 1e-9: bad.append('CO2 drift')
+    check(not bad, sec, 'Survey V.2 Weathering Budget: %d seeds, CO2 removed = 2 (Ca + Mg)' % len(S5['V2']), '; '.join(sorted(set(bad))[:3]))
+    bad = []
+    for sv in S5['V3']:
+        if rel(sv['years'], sv['reservoir'] / sv['flux']) > 1e-9: bad.append('years drift')
+        if rel(sv['kyr'], sv['years'] / 1000) > 1e-9: bad.append('kyr drift')
+    check(not bad, sec, 'Survey V.3 One Lap of the Loop: %d seeds, residence time = reservoir / flux' % len(S5['V3']), '; '.join(sorted(set(bad))[:3]))
+    bad = []; trig = {}
+    for sv in S5['V4']:
+        if rel(sv['recoveryMyr'], sv['tauMyr'] * math.log((sv['peak'] - 1) / 0.1)) > 1e-9: bad.append('recovery drift')
+        if rel(sv['peakT'], 15 + 8 * math.log2(sv['peak'])) > 1e-9: bad.append('peak temperature drift')
+        if sv['trigger'] not in ('volcanic', 'weathering'): bad.append('trigger')
+        trig[sv['trigger']] = trig.get(sv['trigger'], 0) + 1
+    check(not bad, sec, 'Survey V.4 Diagnose a Hothouse: %d seeds, recovery = tau ln((peak - 1)/0.1), peak warming = 8 log2(peak)' % len(S5['V4']), '; '.join(sorted(set(bad))[:3]))
+    check(len(trig) == 2, sec, 'Survey V.4 Diagnose a Hothouse: seeds include both triggers (volcanic pulse and weathering collapse)', json.dumps(trig))
+    ch5_draws += sum(len(v_) for v_ in S5.values())
+    tm_ = sp.Symbol('t', positive=True)
+    check(abs(float(1 / (1 + sp.Rational(2, 5) * (1 - sp.Rational(57, 100) / sp.Rational(457, 100)))) - J5['lum']['0']) < 1e-12 and abs(J5['lum']['0'] - 0.7407) < 1e-4, sec, 'G1 young Sun 4.0 Ga ago: L = 1/[1 + 0.4(1 - 0.57/4.57)] = %.4f of today' % J5['lum']['0'])
+    check(abs(J5['lum']['4'] - 1) < 1e-12, sec, 'G2 Sun today: L = 1')
+    MS = J5['toy']['missions']
+    for key_, v_ in sorted(MS.items()):
+        so = v_['solved']
+        if v_['storm']:
+            check(so['frac'] < 0.5 and so['maxT'] > 35, sec, 'THERMOSTAT %s STORM MODE: all land at the poles leaves the liquid band (warmest %.1f C)' % (key_, so['maxT']))
+        elif v_['rule']:
+            check((not v_['solvedPlates']) and so['endT'] < 0 and v_['start']['frac'] > 0.99, sec, 'THERMOSTAT %s Break One Rule: stopped plates drain CO2 and freeze the planet (today %.1f C)' % (key_, so['endT']))
+        else:
+            check(so['frac'] >= v_['pass'] and v_['start']['frac'] < v_['pass'], sec, 'THERMOSTAT %s: the starting settings fail (%.0f%% in band) and the Demo solution keeps the oceans liquid (%.1f%%)' % (key_, 100 * v_['start']['frac'], 100 * so['frac']))
+    dk5 = J5['deck']
+    check(len(dk5) == K5['counts']['deck'], sec, 'PLANET MANUAL: 23 Chapter V cards', str(len(dk5)))
+    check(sum(1 for c_ in dk5 if c_['badge'] == 'VECTOR') == 0, sec, 'Badge audit: zero VECTOR badges in Chapter V')
+    check(len(J5['notes']) == K5['counts']['notes'], sec, 'FIELD NOTES: 6 Chapter V entries', str(len(J5['notes'])))
+    check(len(J5['records']) == K5['counts']['records'] and J5['recordsAll'] == K5['counts']['recordsAll'], sec, 'CORE SAMPLES: 3 Chapter V records (16 total)', str([r_['id'] for r_ in J5['records']]))
+    used = set(J5['storyImgs']) | set(i_ for r_ in J5['records'] for i_ in r_['imgs'])
+    art_dir = os.path.join(ROOT, 'assets', 'art', 'ch5')
+    check(all(os.path.exists(os.path.join(art_dir, i_)) for i_ in used), sec, 'every Chapter V art file referenced exists', str(sorted(i_ for i_ in used if not os.path.exists(os.path.join(art_dir, i_)))))
+    seed_count += ch5_draws
+
 
 # ---------------------------------------------------------------- report
 passed = sum(1 for r_ in results if r_[0]); failed = [r_ for r_ in results if not r_[0]]

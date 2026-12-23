@@ -20,24 +20,44 @@
     return pick.map(function (it, k) { var g = it.gen(L.rng(seed * 101 + k * 13 + tier)); return { item: it, g: g, R: L.rng(seed * 31 + k + 1) }; });
   }
 
-  var view, data, run = null;
+  var view, data, run = null, RCH = 1, RRN = 'I';
+  function rideChapter() { var m = /chapters\/ch(\d+)\//.exec(location.pathname); return m ? +m[1] : 1; }
+
+  function rideBoard(activeItem) {
+    var C = root.RTPChrome; if (!C) return;
+    if (activeItem) {
+      C.board({ msg: 'ROX ASKS · ANSWER THE ITEM, THEN LOCK IT IN', label: 'CHECKRIDE', active: true, right: '' });
+      if (root.RTPAdmin && root.RTPAdmin.active()) {
+        var R = C.ensureBoard().querySelector('[data-board-r]');
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'btn bgold'; b.setAttribute('data-demo-solve', ''); b.textContent = 'SHOW ANSWER / PLUG IN';
+        b.onclick = function () { if (root.RTPProfAnswers) root.RTPProfAnswers.open(); };
+        R.appendChild(b);
+      }
+      C.board({});
+    } else {
+      C.board({ msg: 'ROX ASKS · PICK A TIER, THEN ANSWER EACH ITEM', label: 'CHECKRIDE', active: true, right: '' });
+    }
+    if (root.RTPProfAnswers) root.RTPProfAnswers.refresh();
+  }
+
   function home() {
-    run = null; var back = root.RTPAdmin.returnLink('ch1');
-    if (root.RTPChrome) root.RTPChrome.set({ back: back, kicker: 'ROX ASKS · CHAPTER I CHECKRIDE', title: 'How Old, How Hot?' });
+    run = null; var back = root.RTPAdmin.returnLink('ch' + RCH);
+    if (root.RTPChrome) root.RTPChrome.set({ back: back, kicker: 'ROX ASKS · CHAPTER ' + RRN + ' CHECKRIDE', title: (root.RTPChapters ? root.RTPChapters.get(RCH).title : 'How Old, How Hot?') });
     var h = '<div class="ride-head" style="margin:4px 0 10px"><img class="rox-portrait" src="' + BASE + 'assets/art/cast/rox-examiner.jpg" alt="Rox, examiner" onerror="this.style.visibility=\'hidden\'"><div><div class="kicker">' + ic('ride') + ' ROX ASKS</div><p class="muted" style="margin:2px 0 0">Formulas are never handed over. Every number needs its unit. Hints cost fuel.</p></div></div>';
-    h += (S.certified(1) ? '<p><span class="stamp-big" style="color:var(--gold);border-color:var(--gold)">HABITABILITY CERTIFIED</span></p>' : '');
+    h += (S.certified(RCH) ? '<p><span class="stamp-big" style="color:var(--gold);border-color:var(--gold)">HABITABILITY CERTIFIED</span></p>' : '');
     h += '<div class="tier-tiles">';
     data.tiers.forEach(function (T) {
-      var open = S.rideUnlocked(1, T.n), r = S.ride(1, T.n), cloak = T.cloaked && !open;
+      var open = S.rideUnlocked(RCH, T.n), r = S.ride(RCH, T.n), cloak = T.cloaked && !open;
       h += '<button class="btn ttile' + (cloak ? ' cloaked' : '') + '" type="button" data-tier="' + T.n + '" ' + (open ? '' : 'disabled') + '><b>TIER ' + T.n + ' · ' + (cloak ? '▒▒▒▒▒▒' : esc(T.name)) + '</b><span class="small">' + (cloak ? 'CLOAKED · perfect Tier 3 reveals it' : esc(T.scale) + ' · ' + T.draw + ' items · pass ' + T.pass) + '</span><span class="small">' + (r.tries ? 'best ' + r.best.toFixed(2) + (r.perfect ? ' · PERFECT' : r.pass ? ' · PASSED' : '') : open ? 'not flown yet' : 'locked') + '</span></button>';
     });
-    h += '</div><p class="small muted" style="margin-top:12px">Tier 1 unlocks Tier 2; Tier 2 unlocks Tier 3. A Tier 3 pass stamps HABITABILITY CERTIFIED on Clock &amp; interior heat.</p>';
+    h += '</div><p class="small muted" style="margin-top:12px">Tier 1 unlocks Tier 2; Tier 2 unlocks Tier 3. A Tier 3 pass stamps HABITABILITY CERTIFIED on ' + (root.RTPChapters ? root.RTPChapters.get(RCH).system.replace('&', '&amp;') : 'Clock &amp; interior heat') + '.</p>';
     view.innerHTML = h;
     view.querySelectorAll('[data-tier]').forEach(function (b) { b.onclick = function () { start(+b.dataset.tier); }; });
+    rideBoard(false);
   }
 
   function start(tier, seed, opt) {
-    opt = opt || {}; if (!S.rideUnlocked(1, tier)) return null;
+    opt = opt || {}; if (!S.rideUnlocked(RCH, tier)) return null;
     var qs = new URLSearchParams(location.search).get('seed');
     seed = seed || (qs ? +qs : (Date.now() % 1000000007));
     run = { tier: tier, seed: seed, list: drawItems(data, tier, seed), i: 0, fuel: CFG.fuel, credits: [], hints: [] };
@@ -66,6 +86,7 @@
     var pb = view.querySelector('[data-parts]'); e.inputs = (g.parts || []).map(function (p, k) {
       var row = el('<div class="commit"><label>' + esc(p.label) + '</label><input class="num" inputmode="decimal" autocomplete="off" aria-label="' + esc(p.label) + '"><select class="unit" aria-label="unit for ' + esc(p.label) + '"><option value="">unit…</option>' + L.shuffle(e.R, p.units.slice()).map(function (u) { return '<option value="' + esc(u) + '">' + esc(u) + '</option>'; }).join('') + '</select></div>'); pb.appendChild(row); return row; });
     if (prof) view.querySelector('[data-key]').innerHTML = 'KEY · ' + keyText(e);
+    rideBoard(true);
     view.querySelector('[data-quit]').onclick = function () { if (confirm('End this ride? It will not count.')) home(); };
     view.querySelector('[data-hint]').onclick = function () { if (run.fuel < CFG.hintCost || run.hints[run.i]) return; run.fuel -= CFG.hintCost; run.hints[run.i] = true; this.disabled = true; view.querySelector('.fuel i').style.width = run.fuel + '%'; fb('info', 'ROX: ' + esc(g.hint) + ' <span class="small muted">(credit on this item now capped at ' + CFG.hintCap + ')</span>'); };
     view.querySelector('[data-lock]').onclick = function () { lock(); };
@@ -155,15 +176,16 @@
   }
   function result() {
     var T = data.tiers[run.tier - 1], sum = run.credits.reduce(function (a, b) { return a + b; }, 0), pass = sum >= T.pass - 1e-9, perfect = run.credits.every(function (c) { return c >= 0.999; });
-    var wasCert = S.certified(1);
-    S.setRide(1, run.tier, { score: sum, pass: pass, perfect: perfect });
+    var wasCert = S.certified(RCH);
+    S.setRide(RCH, run.tier, { score: sum, pass: pass, perfect: perfect });
     var h = '<div class="card" style="margin-top:10px;text-align:center"><div class="kicker">TIER ' + run.tier + ' · ' + esc(T.name) + ' · RESULT</div><h2>' + sum.toFixed(2) + ' of ' + T.draw + ' · need ' + T.pass + '</h2>' +
       '<p>' + (pass ? (perfect ? 'ROX: “Perfect. Don\'t let it go to your head.”' : 'ROX: “Pass. Signed.”') : 'ROX: “Not yet. Fly it again.”') + '</p>';
-    if (pass && run.tier === 3) h += '<p><span class="stamp-big" style="color:var(--gold);border-color:var(--gold)">HABITABILITY CERTIFIED</span></p>' + (!wasCert ? '<p class="small">Stamped on Clock &amp; interior heat at CONTROL.</p>' : '');
+    if (pass && run.tier === 3) h += '<p><span class="stamp-big" style="color:var(--gold);border-color:var(--gold)">HABITABILITY CERTIFIED</span></p>' + (!wasCert ? '<p class="small">Stamped on ' + (root.RTPChapters ? root.RTPChapters.get(RCH).system.replace('&', '&amp;') : 'Clock &amp; interior heat') + ' at CONTROL.</p>' : '');
     if (perfect && run.tier === 3) h += '<p class="small">Something on the board just uncloaked.</p>';
     h += '<div class="row" style="justify-content:center"><button class="btn primary" type="button" data-home>BACK TO TIERS</button><a class="btn" href="' + BASE + 'index.html">CONTROL</a></div></div>';
     view.innerHTML = h; view.querySelector('[data-home]').onclick = home;
     run.result = { sum: sum, pass: pass, perfect: perfect };
+    rideBoard(false);
   }
   function keyText(e) {
     var g = e.g, out = [];
@@ -192,7 +214,9 @@
     lock(); return true;
   }
   function init() {
-    data = root.RTP_RIDE_CH1; view = document.querySelector('[data-ride]'); home();
+    RCH = rideChapter(); data = root['RTP_RIDE_CH' + RCH] || root.RTP_RIDE_CH1; RRN = (root.RTPChapters && root.RTPChapters.roman(RCH)) || 'I'; view = document.querySelector('[data-ride]');
+    if (root.RTP_QZ) root.RTP_QZ.register({ id: 'ch' + RCH + '-ride', ch: RCH, sub: 'CHECKRIDE', kind: 'ride', active: function () { return !!(run && run.i < run.list.length && !run.result); }, answers: function () { if (!run || run.i >= run.list.length) return ''; var e = run.list[run.i]; return '<b>' + esc(e.item.title) + '</b><br>' + keyText(e); }, solve: function () { return solveCurrent(); } });
+    home();
     root.RTP_RIDE = { draw: function (tier, seed) { return drawItems(data, tier, seed).map(function (e) { return { id: e.item.id, fmt: e.item.fmt, nc: e.item.nc }; }); }, start: start, home: home, solveCurrent: solveCurrent, next: function () { var b = view.querySelector('[data-lock]'); if (b) b.click(); }, state: function () { return run ? { tier: run.tier, i: run.i, n: run.list.length, fuel: run.fuel, credits: run.credits.slice(), result: run.result || null, ids: run.list.map(function (e) { return e.item.id; }) } : null; }, move: function (from, to) { var e = run.list[run.i]; if (e.planMove) e.planMove(from, to); return e.state.order.slice(); } };
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

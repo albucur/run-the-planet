@@ -1,0 +1,45 @@
+{
+  "_about": "Chapter III (Moving Plates) answer key. tests/verify_answers.py re-derives every formula with sympy and checks the shipped Chapter III JS over 200+ seeds.",
+  "seeded": {
+    "T1-02": { "formula": "sound_water_m_s*t/2", "givens": { "t": "s" }, "unit": "m", "band": [1500, 6750] },
+    "T1-06": { "formula": "d/t/cm_per_yr_to_km_per_Myr", "givens": { "d": "km", "t": "Myr" }, "unit": "cm/yr", "band": [0.2, 10] },
+    "T1-08": { "formula": "2*d/sound_water_m_s", "givens": { "d": "m" }, "unit": "s", "band": [2, 8] },
+    "T2-03": { "formula": "2*d/t/cm_per_yr_to_km_per_Myr", "givens": { "d": "km", "t": "Myr" }, "unit": "cm/yr", "band": [0.3, 30] },
+    "T2-05": { "formula": "v*t*cm_per_yr_to_km_per_Myr", "givens": { "v": "cm/yr", "t": "Myr" }, "unit": "km", "band": [50, 6500] },
+    "T2-07": { "formula": "h*rho_cont/(rho_mantle-rho_cont)", "givens": { "h": "km" }, "unit": "km", "band": [4, 23] },
+    "T3-02": { "formula": "atan(depth/dist)*180/pi", "givens": { "depth": "km", "dist": "km" }, "unit": "°", "band": [15, 65] },
+    "T3-04": { "formula": "h + h*rho_cont/(rho_mantle-rho_cont)", "givens": { "h": "km" }, "unit": "km", "band": [2.5, 22.5] },
+    "T3-08": { "formula": "d/(v*cm_per_yr_to_km_per_Myr)", "givens": { "d": "km", "v": "cm/yr" }, "unit": "Myr", "band": [0.5, 70] },
+    "T4-01": { "formula": "h*rho_cont/(rho_mantle-rho_cont)", "givens": { "h": "km" }, "unit": "km", "band": [4, 28] },
+    "T4-04": { "formula": "d/t/cm_per_yr_to_km_per_Myr", "givens": { "d": "km", "t": "Myr" }, "unit": "cm/yr", "band": [2, 40] },
+    "T4-06": { "formula": "sound_water_m_s*t/2/1000", "givens": { "t": "s" }, "unit": "km", "band": [6, 11.3] }
+  },
+  "fixed": {
+    "T2-06": { "value": 2.5, "unit": "cm/yr", "right": "2.5 cm/yr", "constant": "spread_atlantic_cm_yr" },
+    "T4-03": { "value": 10.9, "unit": "km", "right": "10.9 km", "constant": "trench_max_km" }
+  },
+  "counts": {
+    "items": 30,
+    "tiers": { "1": 8, "2": 8, "3": 8, "4": 6 },
+    "deck": 23,
+    "notes": 6,
+    "records": 3,
+    "recordsAll": 10
+  },
+  "heavy": ["T1-06", "T2-03", "T2-07", "T3-04", "T3-08", "T4-01", "T4-04"],
+  "toy": {
+    "needSpeeds": { "A": 3.5, "B": 3.5, "C": 1.5 },
+    "gapOk": 250,
+    "vmax": 20,
+    "slowMax": 5,
+    "co2Locked100": 1.9,
+    "stormDemoPull": 6,
+    "stormDemoOpenKm": 2400,
+    "stormOpenKm": 1500
+  },
+  "survey": {
+    "pangaeaTolPos": 26,
+    "pangaeaTolRot": 10
+  },
+  "unusedArt": ["p12.jpg", "p26.jpg"]
+}

@@ -1,13 +1,13 @@
-/* SHOW ANSWERS + PLUG THEM IN (Professor / Demo Mode only). Reads straight from window.RTP_QZ registrations. */
+/* SHOW ANSWER / PLUG IN (Professor / Demo Mode only). Reads straight from window.RTP_QZ registrations. */
 (function (root) {
   'use strict';
   function el(h) { var d = document.createElement('div'); d.innerHTML = h.trim(); return d.firstChild; }
-  function items() { return root.RTP_QZ ? root.RTP_QZ.list().filter(function (q) { return (q.kind === 'toy' || q.kind === 'survey') && typeof q.answers === 'function'; }) : []; }
+  function items() { return root.RTP_QZ ? root.RTP_QZ.list().filter(function (q) { return (q.kind === 'toy' || q.kind === 'survey' || q.kind === 'ride') && typeof q.answers === 'function' && (!q.active || q.active()); }) : []; }
   function open() {
     if (!(root.RTPAdmin && root.RTPAdmin.active())) return;
     var list = items(); if (!list.length) return;
-    var html = '<div class="modal-back" role="dialog" aria-modal="true"><div class="modal"><div class="kicker">SHOW ANSWERS</div>';
-    list.forEach(function (q, i) { html += '<div class="card" style="margin:10px 0"><h3>' + (q.kind === 'toy' ? 'TOY' : 'Field Survey') + ' · ' + q.sub + '</h3><div class="ans">' + q.answers() + '</div><button class="btn gold" data-plug="' + i + '">PLUG THEM IN</button></div>'; });
+    var html = '<div class="modal-back" role="dialog" aria-modal="true"><div class="modal"><div class="kicker">SHOW ANSWER / PLUG IN</div>';
+    list.forEach(function (q, i) { var k = q.kind === 'toy' ? 'CONSOLE' : q.kind === 'ride' ? 'CHECKRIDE' : 'FIELD SURVEY'; html += '<div class="card" style="margin:10px 0"><h3>' + k + ' · ' + q.sub + '</h3><div class="ans">' + q.answers() + '</div><button class="btn gold" data-plug="' + i + '">' + (q.kind === 'ride' ? 'PLUG IT IN' : 'PLUG THEM IN') + '</button></div>'; });
     html += '<button class="btn ghost" data-x>CLOSE</button></div></div>';
     var back = el(html); document.body.appendChild(back);
     if (root.RTPMath) root.RTPMath.render(back);

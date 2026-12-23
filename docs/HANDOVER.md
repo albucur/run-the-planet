@@ -1,6 +1,6 @@
 # HANDOVER: Run the Planet (zero-start guide)
 
-**Dated:** Sun Dec 13, 2026 (ET) · **Owner:** Alex Bucur (GitHub `albucur`) · **Current live build:** `v1.1.1` (cache `rtp-v1.1.1`)
+**Dated:** Wed Dec 23, 2026 (ET) · **Owner:** Alex Bucur (GitHub `albucur`) · **Current build:** `v1.6` (Deep Time Control UI rebuild + Chapters II–V) published live on https://albucur.github.io/run-the-planet/index.html on Wed Dec 23, 2026 (ET) (cache `rtp-v1.6`)
 **Audience:** a Grok Bot on a DIFFERENT account that knows nothing about this app, has no access to the previous bot's computer or store, and has only this repo.
 
 Read in this order: `README-FIRST.md` → `handover/WORKFLOW-RULES.md` (the rules, binding) → this file → `STATUS.md` → `docs/PATCH-LIST.md` → `handover/CHARACTER-BIBLE.md` and `handover/ART-PIPELINE.md` (before any art) → `docs/m0/Run-the-Planet-M0-Proposal.md` (the approved concept and all nine chapters) → `docs/plans/` (the approved Chapter I script and checkride plan).
@@ -32,6 +32,10 @@ An interactive Earth-science, climate and deep-time course for **Avram (14, 8th 
 | `chapters/ch1/f1..f4/index.html` | The four lessons (I.1 Kelvin's Cooling Ball, I.2 The Hidden Furnace, I.3 Clocks in Crystals, I.4 Patterson's Clean Room) |
 | `chapters/ch1/ch1-data.js` | Chapter I copy: `lessons`, `story` (panels with `id img alt lines`), `firmware` (FIRMWARE NOTES), `stable` (SYSTEM STABLE card) |
 | `chapters/ch1/ride.html` + `ride-data.js`, `ride.js`, `ride-config.js`, `ride-splash.js` | ROX ASKS checkride: 30 items, 4 tiers, deep-time spiral splash |
+| `chapters/ch2/` + `dynamo.js`, `surveys.js`, `ch2-data.js`, `ride-data.js`; `assets/js/ch2lib.js`, `ch2-extras.js`, `deck-data-ch2.js`; `assets/art/ch2/` | Chapter II *The Engine Room* (v1.3): pages, DYNAMO toy, surveys, data, checkride, manual cards, art |
+| `chapters/ch3/` + `platedriver.js`, `surveys.js`, `ch3-data.js`, `ride-data.js`; `assets/js/ch3lib.js`, `ch3-extras.js`, `deck-data-ch3.js`; `assets/art/ch3/` | Chapter III *Moving Plates* (v1.4): pages, PLATE DRIVER toy, surveys, data, checkride, manual cards, art |
+| `chapters/ch4/` + `energybalance.js`, `surveys.js`, `ch4-data.js`, `ride-data.js`; `assets/js/ch4lib.js`, `ch4-extras.js`, `deck-data-ch4.js`; `assets/art/ch4/` | Chapter IV *The Blanket* (v1.5) |
+| `chapters/ch5/` + `thermostat.js`, `surveys.js`, `ch5-data.js`, `ride-data.js`; `assets/js/ch5lib.js`, `ch5-extras.js`, `deck-data-ch5.js`; `assets/art/ch5/` | Chapter V *The Thermostat* (v1.6) |
 | `assets/js/ch1lib.js` | Physics constants, models, targets (`RTP_CH1`), test registry (`RTP_QZ`) |
 | `assets/js/toys.js` | The two toys (COOLING BALL, HALF-LIFE CLOCK), 4 modes, M1 to M4 STORM MODE each |
 | `assets/js/field.js` | The four Field Surveys |
@@ -100,10 +104,15 @@ Work in conservative milestones: **one chapter per milestone**, published only o
 | v1.1 | Dec 13, published 2:00 PM | Alex's iPad review: one-screen story panels, Oil and Water navigation on dark navy, shared icon set, navy palette, blue-hair fix (panel I.2-P1) | `1c242f13437879c030f1c473dad7ff9ca71ba84dc2135186c9a27111a131558d` |
 | v1.1.1 | Dec 13, published 2:36 PM | Real Demo passcode hash; Professor stays placeholder; Playwright demo-passcode check | `2a68cfdf208e5313ce722b9326fe6eec72ea6815a61b185bf7dc66760cc85407` |
 | handover | Dec 13 | Zero-start handover added (docs, tools, tests, refs, skills); site files unchanged, still `v1.1.1` | see `STATUS.md` |
+| v1.2 | Dec 23, published live with v1.6 | Deep Time Control UI rebuild: orbital Earth, `AVI'S FIELD NOTES`, landscape-first + rotate prompt, 16 px floor, learner-name parameter | see `STATUS.md` |
+| v1.3 | Dec 23, published live with v1.6 | M2: Chapter II *The Engine Room* (4 files, DYNAMO toy, 4 surveys, checkride, manual cards, records); multi-chapter seams generalized | see `STATUS.md` |
+| v1.4 | Dec 23, published live with v1.6 | M3: Chapter III *Moving Plates* (4 files, PLATE DRIVER toy, 4 surveys incl. *Rebuild Pangaea*, checkride, manual cards, records) | see `STATUS.md` |
+| v1.5 | Dec 23, published live with v1.6 | M4: Chapter IV *The Blanket* (4 files, ENERGY BALANCE toy, 4 surveys incl. *Mystery Planet*, checkride, manual cards, records) | see `STATUS.md` |
+| v1.6 | Dec 23, published live | M5: Chapter V *The Thermostat* (4 files, THERMOSTAT toy, 4 surveys incl. *Diagnose a Hothouse*, checkride, manual cards, records) | see `STATUS.md` |
 Commits and backup branches for each publish are in `STATUS.md` (publish sections at the bottom).
 
 ## 10. Roadmap
-**Next: M2 = Chapter II, *The Engine Room*** (core and dynamo; lessons II.1 Listening Through the Planet, II.2 The Self-Winding Dynamo, II.3 Flipped Compass, II.4 What Happened to Mars?; toy DYNAMO; Field Survey "Find the Core"; unlocks gauge 2). Then III Moving Plates (Marie Tharp joins; Wegener), IV The Blanket, V The Thermostat, VI The Oxygen Revolution, VII Spinning Fluids, VIII Wobbles and Ice, IX The Human Era (facts and agency, no doom), and X Finale (run the whole planet; ALL-UP TEST). Full table: `docs/m0/` section 3. Also on the M0 list: the DEEP CORE booster shelf, the hidden-trilobite running gag (10 across the course), Hazen's *The Story of Earth* as optional spine.
+**M2 = Chapter II, *The Engine Room*: built in `v1.3`; M3 = Chapter III, *Moving Plates*: built in `v1.4`; M4 = Chapter IV, *The Blanket*: built in `v1.5` (all published live with `v1.6` on Dec 23).** M5 = Chapter V, *The Thermostat*: built in `v1.6` (published live Dec 23). Next: M6 = Chapter VI, *The Oxygen Revolution*. M2 scope was Chapter II (core and dynamo; lessons II.1 Listening Through the Planet, II.2 The Self-Winding Dynamo, II.3 Flipped Compass, II.4 What Happened to Mars?; toy DYNAMO; Field Survey "Find the Core"; unlocks gauge 2). Then III Moving Plates (Marie Tharp joins; Wegener), IV The Blanket, V The Thermostat, VI The Oxygen Revolution, VII Spinning Fluids, VIII Wobbles and Ice, IX The Human Era (facts and agency, no doom), and X Finale (run the whole planet; ALL-UP TEST). Full table: `docs/m0/` section 3. Also on the M0 list: the DEEP CORE booster shelf, the hidden-trilobite running gag (10 across the course), Hazen's *The Story of Earth* as optional spine.
 
 ## 11. Known open items (also in `docs/PATCH-LIST.md`)
 1. **Professor passcode deferred** (placeholder hash; Alex: no saved games or scores to watch yet). Demo passcode is set; Alex has it. Typing is exact: no case folding or trimming.

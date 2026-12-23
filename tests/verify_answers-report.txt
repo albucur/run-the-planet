@@ -268,6 +268,403 @@ PASS  22 LITE cards
 PASS  calculus only on DEEP MANUAL cards
 PASS  STACK LINK cards to Build the Suit Ch VIII present   [c1.radheat,c1.fade,c1.balance.d,c1.half,c1.dpclock,c1.dpclock.d]
 PASS  CORE SAMPLES: 4 records, 7 panels   [[{'id': 'CS1-1', 'unlock': 1, 'panels': 2}, {'id': 'CS1-2', 'unlock': 2, 'panels': 2}, {'id': 'CS1-3', 'unlock': 3, 'panels': 1}, {'id': 'CS1-4', 'unlock': 4, 'panels': 2}]]
+== 8 chapter II
+PASS  node dump of shipped Chapter II JS   [30 items, 200 seeds]
+PASS  G1 shadow edge Delta = 2 acos(r_c/R) inverts to r_c = R cos(Delta/2)
+PASS  G1 grazing chord length 2 sqrt(R^2 - r_c^2) = 2 R sin(Delta/2)
+PASS  G2 Snell: sin i2 = sin i1 v2 / v1
+PASS  G2 critical angle sin i_c = v1/v2 (i2 = 90 deg)
+PASS  G3 R_m = mu0 sigma U L solved for U
+PASS  G3 R_m proportional to U
+PASS  G4 dipole 1/r^3: weaker by k^3 at k Earth radii
+PASS  G5 surface/volume = 3/R, so cooling rate ratio = R_Earth / R_p
+PASS  G6 f polarity changes split the stack into f + 1 intervals
+PASS  constants.json ch2.R_earth_km == RTP_CH2.C   [6371 vs 6371]
+PASS  constants.json ch2.R_core_km == RTP_CH2.C   [3480 vs 3480]
+PASS  constants.json ch2.R_inner_km == RTP_CH2.C   [1220 vs 1220]
+PASS  constants.json ch2.cmb_depth_km == RTP_CH2.C   [2891 vs 2891]
+PASS  constants.json ch2.vp_mantle == RTP_CH2.C   [10 vs 10]
+PASS  constants.json ch2.vs_mantle == RTP_CH2.C   [5.8 vs 5.8]
+PASS  constants.json ch2.vp_outer == RTP_CH2.C   [9 vs 9]
+PASS  constants.json ch2.vp_inner == RTP_CH2.C   [11 vs 11]
+PASS  constants.json ch2.shadow_S_deg == RTP_CH2.C   [103 vs 103]
+PASS  constants.json ch2.shadow_P_from_deg == RTP_CH2.C   [103 vs 103]
+PASS  constants.json ch2.shadow_P_to_deg == RTP_CH2.C   [143 vs 143]
+PASS  constants.json ch2.mu0 == RTP_CH2.C   [1.25663706212e-06 vs 1.25663706212e-06]
+PASS  constants.json ch2.sigma_core == RTP_CH2.C   [600000.0 vs 600000]
+PASS  constants.json ch2.U_core == RTP_CH2.C   [0.0005 vs 0.0005]
+PASS  constants.json ch2.L_core == RTP_CH2.C   [2260000.0 vs 2260000]
+PASS  constants.json ch2.B_earth_uT == RTP_CH2.C   [50 vs 50]
+PASS  constants.json ch2.day_s == RTP_CH2.C   [86164 vs 86164]
+PASS  constants.json ch2.mars_day_s == RTP_CH2.C   [88642 vs 88642]
+PASS  constants.json ch2.year_s == RTP_CH2.C   [31557600.0 vs 31557600]
+PASS  constants.json ch2.mars_R_km == RTP_CH2.C   [3390 vs 3390]
+PASS  constants.json ch2.mars_pressure_frac == RTP_CH2.C   [0.006 vs 0.006]
+PASS  constants.json ch2.reversal_kyr == RTP_CH2.C   [780 vs 780]
+PASS  constants.json ch2.reversal_duration_kyr == RTP_CH2.C   [5 vs 5]
+PASS  every RTP_CH2.C constant is pinned in constants.json
+PASS  core radius + CMB depth = Earth radius (within 1 km)
+PASS  30 items in shipped ch2 ride-data.js   [30]
+PASS  tier pools 8/8/8/6
+PASS  heavy flags match the Chapter II key (9 items)
+PASS  heavyNote present exactly when heavy: 1
+PASS  T1-02: 200 seeds match sympy (R_earth_km*cos(delta*pi/180/2)), in band, units consistent
+PASS  T1-03: 200 seeds match sympy (2*R_earth_km*sin(delta*pi/180/2)/v), in band, units consistent
+PASS  T1-08: 200 seeds match sympy (v*t), in band, units consistent
+PASS  T2-03: 200 seeds match sympy (mu0*sigma*U*L_core), in band, units consistent
+PASS  T2-05: 200 seeds match sympy (k**3), in band, units consistent
+PASS  T2-07: 200 seeds match sympy (Rm/(mu0*sigma*L_core)*1000), in band, units consistent
+PASS  T3-02: 200 seeds match sympy (f+1), in band, units consistent
+PASS  T3-04: 200 seeds match sympy (rate*span), in band, units consistent
+PASS  T3-08: 200 seeds match sympy (asin(sin(i1*pi/180)*v2/v1)*180/pi), in band, units consistent
+PASS  T4-01: 200 seeds match sympy (R_earth_km/Rp), in band, units consistent
+PASS  T4-04: 200 seeds match sympy (asin(v1/v2)*180/pi), in band, units consistent
+PASS  T4-06: 200 seeds match sympy (Rm*k), in band, units consistent
+PASS  T1-07: fixed key 1220 km and right commit option
+PASS  T4-03: fixed key 0.6 % and right commit option
+PASS  T1-01: mc structure over 200 seeds
+PASS  T1-02: tools structure over 200 seeds
+PASS  T1-03: tools structure over 200 seeds
+PASS  T1-04: commit structure over 200 seeds
+PASS  T1-05: bug structure over 200 seeds
+PASS  T1-06: mc structure over 200 seeds
+PASS  T1-07: commit structure over 200 seeds
+PASS  T1-08: tools structure over 200 seeds
+PASS  T2-01: commit structure over 200 seeds
+PASS  T2-02: bug structure over 200 seeds
+PASS  T2-03: tools structure over 200 seeds
+PASS  T2-04: mc structure over 200 seeds
+PASS  T2-05: tools structure over 200 seeds
+PASS  T2-06: commit structure over 200 seeds
+PASS  T2-07: tools structure over 200 seeds
+PASS  T2-08: mc structure over 200 seeds
+PASS  T3-01: commit structure over 200 seeds
+PASS  T3-02: tools structure over 200 seeds
+PASS  T3-03: bug structure over 200 seeds
+PASS  T3-04: tools structure over 200 seeds
+PASS  T3-05: mc structure over 200 seeds
+PASS  T3-06: commit structure over 200 seeds
+PASS  T3-07: plan structure over 200 seeds
+PASS  T3-08: tools structure over 200 seeds
+PASS  T4-01: tools structure over 200 seeds
+PASS  T4-02: argue structure over 200 seeds
+PASS  T4-03: commit structure over 200 seeds
+PASS  T4-04: tools structure over 200 seeds
+PASS  T4-05: mc structure over 200 seeds
+PASS  T4-06: tools structure over 200 seeds
+PASS  Survey II.1 Find the Core: 200 seeds, shadow edge and core radius consistent with sympy
+PASS  Survey II.2 Wind the Dynamo: 200 seeds, R_m = mu0 sigma U L matches sympy
+PASS  Survey II.3 Read the Lava Stack: 200 seeds, reversal count = polarity changes, ages increase with depth
+PASS  Survey II.4 Mars or Earth?: 200 seeds, cooling factor = R_Earth / R_p
+PASS  DYNAMO: Earth settings give field 1.00 and keep the atmosphere
+PASS  DYNAMO: drive below 0.15 and a frozen core give no field; frozen core loses the same air as the weak start   [0.448]
+PASS  DYNAMO BONUS Break One Rule: frozen core leaves well under 60% of the air
+PASS  DYNAMO: a reversal dips the field and costs some air
+PASS  DYNAMO STORM MODE: BOOST raises the air left; unboosted demo settings still pass 85%   [0.960 -> 0.980]
+PASS  DYNAMO II.4 M3: demo Mars settings keep at least 80% of the air   [0.930]
+PASS  DYNAMO II.2 BONUS: U for R_m = 850 is about 0.50 mm/s   [0.4988]
+PASS  Earth core R_m about 852 (dynamo regime)   [852.0]
+PASS  DYNAMO thresholds 0.60 field, 0.15 drive
+PASS  PLANET MANUAL: 23 Chapter II cards   [23]
+PASS  Badge audit: zero VECTOR badges in Chapter II
+PASS  FIELD NOTES: 6 Chapter II entries   [6]
+PASS  CORE SAMPLES: 3 Chapter II records (7 total)   [[{'id': 'CS2-1', 'unlock': 1, 'panels': 1, 'imgs': ['a1.jpg']}, {'id': 'CS2-2', 'unlock': 2, 'panels': 2, 'imgs': ['a2.jpg', 'a4.jpg']}, {'id': 'CS2-3', 'unlock': 4, 'panels': 2, 'imgs': ['a3.jpg', 'a4.jpg']}]]
+PASS  unused p24.jpg not referenced by Chapter II records
+== 9 chapter III
+PASS  node dump of shipped Chapter III JS   [30 items, 200 seeds]
+PASS  G1 echo sounding: round trip t = 2 d / v inverts to d = v t / 2
+PASS  G2 full spreading rate = 2 x half-rate = 2 d / T (symmetric stripes)
+PASS  G2 half-rate = distance from ridge / age
+PASS  G2 age = distance / half-rate
+PASS  G3 Airy isostasy: h rho_c + b rho_c = b rho_m gives b = h rho_c / (rho_m - rho_c)
+PASS  G3 total crust h + b = h rho_m / (rho_m - rho_c)
+PASS  G3 root / height = 2.7 / (3.3 - 2.7) = 4.5 exactly   [9/2]
+PASS  G4 slab dip: tan theta = depth / distance gives theta = arctan(depth / distance)
+PASS  G5 unit conversion: 1 cm/yr = 10 km/Myr
+PASS  constants.json ch3.R_earth_km == RTP_CH3.C   [6371 vs 6371]
+PASS  constants.json ch3.sound_water_m_s == RTP_CH3.C   [1500 vs 1500]
+PASS  constants.json ch3.cm_per_yr_to_km_per_Myr == RTP_CH3.C   [10 vs 10]
+PASS  constants.json ch3.max_plate_cm_yr == RTP_CH3.C   [20 vs 20]
+PASS  constants.json ch3.spread_atlantic_cm_yr == RTP_CH3.C   [2.5 vs 2.5]
+PASS  constants.json ch3.spread_pacific_cm_yr == RTP_CH3.C   [15 vs 15]
+PASS  constants.json ch3.brunhes_Myr == RTP_CH3.C   [0.78 vs 0.78]
+PASS  constants.json ch3.rho_cont == RTP_CH3.C   [2.7 vs 2.7]
+PASS  constants.json ch3.rho_ocean == RTP_CH3.C   [3 vs 3]
+PASS  constants.json ch3.rho_mantle == RTP_CH3.C   [3.3 vs 3.3]
+PASS  constants.json ch3.rho_water == RTP_CH3.C   [1.03 vs 1.03]
+PASS  constants.json ch3.cont_crust_km == RTP_CH3.C   [35 vs 35]
+PASS  constants.json ch3.ocean_crust_km == RTP_CH3.C   [7 vs 7]
+PASS  constants.json ch3.trench_max_km == RTP_CH3.C   [10.9 vs 10.9]
+PASS  constants.json ch3.ridge_depth_km == RTP_CH3.C   [2.5 vs 2.5]
+PASS  constants.json ch3.abyssal_depth_km == RTP_CH3.C   [4.5 vs 4.5]
+PASS  constants.json ch3.pangaea_Ma == RTP_CH3.C   [300 vs 300]
+PASS  constants.json ch3.pangaea_breakup_Ma == RTP_CH3.C   [200 vs 200]
+PASS  every RTP_CH3.C constant is pinned in constants.json
+PASS  30 items in shipped ch3 ride-data.js   [30]
+PASS  tier pools 8/8/8/6
+PASS  heavy flags match the Chapter III key (7 items)
+PASS  heavyNote present exactly when heavy: 1
+PASS  T1-02: 200 seeds match sympy (sound_water_m_s*t/2), in band, units consistent
+PASS  T1-06: 200 seeds match sympy (d/t/cm_per_yr_to_km_per_Myr), in band, units consistent
+PASS  T1-08: 200 seeds match sympy (2*d/sound_water_m_s), in band, units consistent
+PASS  T2-03: 200 seeds match sympy (2*d/t/cm_per_yr_to_km_per_Myr), in band, units consistent
+PASS  T2-05: 200 seeds match sympy (v*t*cm_per_yr_to_km_per_Myr), in band, units consistent
+PASS  T2-07: 200 seeds match sympy (h*rho_cont/(rho_mantle-rho_cont)), in band, units consistent
+PASS  T3-02: 200 seeds match sympy (atan(depth/dist)*180/pi), in band, units consistent
+PASS  T3-04: 200 seeds match sympy (h + h*rho_cont/(rho_mantle-rho_cont)), in band, units consistent
+PASS  T3-08: 200 seeds match sympy (d/(v*cm_per_yr_to_km_per_Myr)), in band, units consistent
+PASS  T4-01: 200 seeds match sympy (h*rho_cont/(rho_mantle-rho_cont)), in band, units consistent
+PASS  T4-04: 200 seeds match sympy (d/t/cm_per_yr_to_km_per_Myr), in band, units consistent
+PASS  T4-06: 200 seeds match sympy (sound_water_m_s*t/2/1000), in band, units consistent
+PASS  T2-06: fixed key 2.5 cm/yr (= spread_atlantic_cm_yr) and right commit option
+PASS  T4-03: fixed key 10.9 km (= trench_max_km) and right commit option
+PASS  T1-01: mc structure over 200 seeds
+PASS  T1-02: tools structure over 200 seeds
+PASS  T1-03: commit structure over 200 seeds
+PASS  T1-04: bug structure over 200 seeds
+PASS  T1-05: mc structure over 200 seeds
+PASS  T1-06: tools structure over 200 seeds
+PASS  T1-07: commit structure over 200 seeds
+PASS  T1-08: tools structure over 200 seeds
+PASS  T2-01: commit structure over 200 seeds
+PASS  T2-02: bug structure over 200 seeds
+PASS  T2-03: tools structure over 200 seeds
+PASS  T2-04: mc structure over 200 seeds
+PASS  T2-05: tools structure over 200 seeds
+PASS  T2-06: commit structure over 200 seeds
+PASS  T2-07: tools structure over 200 seeds
+PASS  T2-08: mc structure over 200 seeds
+PASS  T3-01: commit structure over 200 seeds
+PASS  T3-02: tools structure over 200 seeds
+PASS  T3-03: bug structure over 200 seeds
+PASS  T3-04: tools structure over 200 seeds
+PASS  T3-05: mc structure over 200 seeds
+PASS  T3-06: commit structure over 200 seeds
+PASS  T3-07: plan structure over 200 seeds
+PASS  T3-08: tools structure over 200 seeds
+PASS  T4-01: tools structure over 200 seeds
+PASS  T4-02: argue structure over 200 seeds
+PASS  T4-03: commit structure over 200 seeds
+PASS  T4-04: tools structure over 200 seeds
+PASS  T4-05: mc structure over 200 seeds
+PASS  T4-06: tools structure over 200 seeds
+PASS  Survey III.1 Rebuild Pangaea: 200 seeds, 5 continents, target rotations 0, tolerances pinned, start unsolved
+PASS  Survey III.2 Read the Echo: 200 seeds, every depth = 1,500 m/s x t / 2, rift valley is a deep notch on the crest
+PASS  Survey III.3 Measure the Stripes: 200 seeds, width = half-rate x duration x 10, full = 2 x half
+PASS  Survey III.4 Trace the Slab: 200 seeds, arctan(depth / distance) = dip, quakes deepen inland
+PASS  PLATE DRIVER: needed speeds = distance to target / 100 Myr = 3.5, 3.5, 1.5 cm/yr   [{"A": 3.5, "B": 3.5, "C": 1.5}]
+PASS  PLATE DRIVER Demo solver: ridge push + slab pull give each needed speed (forces within 0..10)   [{"A": {"push": 0, "pull": 3.5}, "B": {"push": 0.63, "pull": 10}, "C": {"push": 0, "pull": 1.67}}]
+PASS  PLATE DRIVER: Demo solver rebuilds Pangaea within 120 km (3-star zone)   [worst 2.00 km]
+PASS  PLATE DRIVER III.2 M3 Slow and Steady: solver speeds all <= 5 cm/yr and <= 20 cm/yr   [{"A": 3.5, "B": 3.504, "C": 1.503}]
+PASS  PLATE DRIVER: no forces leaves the continents apart; LOCK THE PLATES keeps them at the start
+PASS  PLATE DRIVER: locked plates silence volcano lines; solver keeps every trench active (III.4 M2)
+PASS  PLATE DRIVER BONUS Break One Rule: locked plates reach 1.9 x today CO2 after 100 Myr; unlocked stays near 1   [1.900 / 1.020]
+PASS  PLATE DRIVER STORM MODE: ocean width = line weakness x rift pull x 400 km   [L.weak * st.storm.pull * 400]
+PASS  PLATE DRIVER STORM MODE Demo: LINE 2 OLD SUTURE, rift pull 6.0 opens 2,400 km (3 stars, target >= 1,500 km)   [2400 km]
+PASS  PLATE DRIVER STORM MODE: the old suture is the weakest (right) line and CHECK rejects any other line   [rejects=True]
+PASS  PLANET MANUAL: 23 Chapter III cards   [23]
+PASS  Badge audit: zero VECTOR badges in Chapter III
+PASS  FIELD NOTES: 6 Chapter III entries   [6]
+PASS  CORE SAMPLES: 3 Chapter III records (10 total)   [['CS3-1', 'CS3-2', 'CS3-3']]
+PASS  unused Chapter III art (p12.jpg, p26.jpg) not referenced   [[]]
+PASS  every Chapter III art file referenced exists   [[]]
+== 10 chapter IV
+PASS  node dump of shipped Chapter IV JS   [30 items, 200 seeds]
+PASS  G1 absorbed flux F = S(1-A)/4 inverts to albedo A = 1 - 4F/S
+PASS  G2 Stefan-Boltzmann F = sigma T^4 inverts to T = (F/sigma)^(1/4)
+PASS  G3 one-layer model: n = 1 gives Ts = 2^(1/4) Teff, 2^(1/4) = 1.1892
+PASS  G4 layers from temperatures: Ts = (1+n)^(1/4) Teff gives n = (Ts/Teff)^4 - 1
+PASS  G5 logarithmic CO2 forcing: 5.35 ln 2 = 3.708 W/m2 per doubling
+PASS  constants.json ch4.sigma == RTP_CH4.C   [5.670374419e-08 vs 5.670374419e-08]
+PASS  constants.json ch4.S0 == RTP_CH4.C   [1361 vs 1361]
+PASS  constants.json ch4.zero_C_K == RTP_CH4.C   [273.15 vs 273.15]
+PASS  constants.json ch4.d_venus_AU == RTP_CH4.C   [0.723 vs 0.723]
+PASS  constants.json ch4.d_earth_AU == RTP_CH4.C   [1 vs 1]
+PASS  constants.json ch4.d_mars_AU == RTP_CH4.C   [1.524 vs 1.524]
+PASS  constants.json ch4.d_mercury_AU == RTP_CH4.C   [0.387 vs 0.387]
+PASS  constants.json ch4.albedo_venus == RTP_CH4.C   [0.75 vs 0.75]
+PASS  constants.json ch4.albedo_earth == RTP_CH4.C   [0.3 vs 0.3]
+PASS  constants.json ch4.albedo_mars == RTP_CH4.C   [0.25 vs 0.25]
+PASS  constants.json ch4.T_venus_K == RTP_CH4.C   [737 vs 737]
+PASS  constants.json ch4.T_earth_K == RTP_CH4.C   [288 vs 288]
+PASS  constants.json ch4.T_mars_K == RTP_CH4.C   [210 vs 210]
+PASS  constants.json ch4.runaway_limit_W_m2 == RTP_CH4.C   [300 vs 300]
+PASS  constants.json ch4.forcing_coeff == RTP_CH4.C   [5.35 vs 5.35]
+PASS  constants.json ch4.co2_today_ppm == RTP_CH4.C   [420 vs 420]
+PASS  constants.json ch4.foote_air_F == RTP_CH4.C   [108 vs 108]
+PASS  constants.json ch4.foote_co2_F == RTP_CH4.C   [125 vs 125]
+PASS  constants.json ch4.young_sun_fraction == RTP_CH4.C   [0.72 vs 0.72]
+PASS  every RTP_CH4.C constant is pinned in constants.json
+PASS  30 items in shipped ch4 ride-data.js   [30]
+PASS  tier pools 8/8/8/6
+PASS  heavy flags match the Chapter IV key (7 items)
+PASS  heavyNote present exactly when heavy: 1
+PASS  T1-02: 200 seeds match sympy (S*(1-A)/4), in band, units consistent
+PASS  T1-06: 200 seeds match sympy ((S*(1-A)/4/sigma)**0.25), in band, units consistent
+PASS  T2-03: 200 seeds match sympy ((I0-I)/I0*100), in band, units consistent
+PASS  T2-05: 200 seeds match sympy (sigma*Tk**4), in band, units consistent
+PASS  T2-07: 200 seeds match sympy (2**0.25*Te), in band, units consistent
+PASS  T3-02: 200 seeds match sympy (S0/d**2), in band, units consistent
+PASS  T3-04: 200 seeds match sympy (forcing_coeff*log(ratio)), in band, units consistent
+PASS  T3-08: 200 seeds match sympy ((F/sigma)**0.25), in band, units consistent
+PASS  T4-01: 200 seeds match sympy (1-4*F/S), in band, units consistent
+PASS  T4-04: 200 seeds match sympy (Ts/2**0.25), in band, units consistent
+PASS  T4-06: 200 seeds match sympy ((1+n)**0.25*Te), in band, units consistent
+PASS  T1-07: fixed key 17 °F and right commit option
+PASS  T2-06: fixed key 255 K and right commit option
+PASS  T1-01: mc structure over 200 seeds
+PASS  T1-02: tools structure over 200 seeds
+PASS  T1-03: commit structure over 200 seeds
+PASS  T1-04: bug structure over 200 seeds
+PASS  T1-05: mc structure over 200 seeds
+PASS  T1-06: tools structure over 200 seeds
+PASS  T1-07: commit structure over 200 seeds
+PASS  T1-08: mc structure over 200 seeds
+PASS  T2-01: commit structure over 200 seeds
+PASS  T2-02: bug structure over 200 seeds
+PASS  T2-03: tools structure over 200 seeds
+PASS  T2-04: mc structure over 200 seeds
+PASS  T2-05: tools structure over 200 seeds
+PASS  T2-06: commit structure over 200 seeds
+PASS  T2-07: tools structure over 200 seeds
+PASS  T2-08: mc structure over 200 seeds
+PASS  T3-01: commit structure over 200 seeds
+PASS  T3-02: tools structure over 200 seeds
+PASS  T3-03: bug structure over 200 seeds
+PASS  T3-04: tools structure over 200 seeds
+PASS  T3-05: mc structure over 200 seeds
+PASS  T3-06: commit structure over 200 seeds
+PASS  T3-07: plan structure over 200 seeds
+PASS  T3-08: tools structure over 200 seeds
+PASS  T4-01: tools structure over 200 seeds
+PASS  T4-02: argue structure over 200 seeds
+PASS  T4-03: commit structure over 200 seeds
+PASS  T4-04: tools structure over 200 seeds
+PASS  T4-05: mc structure over 200 seeds
+PASS  T4-06: tools structure over 200 seeds
+PASS  Survey IV.1 Balance the Budget: 200 seeds, absorbed = S(1-A)/4, Teff = (F/sigma)^(1/4)
+PASS  Survey IV.2 Read Foote's Jars: 200 seeds, extra warming = CO2 jar - air jar > 0, both warmer than the start
+PASS  Survey IV.3 Read Tyndall's Tube: 200 seeds, absorbed share = (I0 - I)/I0, pass gases <= 3%, catching gases >= 20%
+PASS  Survey IV.4 Mystery Planet: 200 seeds, S = 1361 x brightness / d^2, albedo = 1 - 4F/S, n = (Ts/Teff)^4 - 1, verdict from 0 to 100 C
+PASS  Survey IV.4 Mystery Planet: seeds include liquid, frozen and steam worlds   [{"frozen": 81, "liquid": 91, "steam": 28}]
+PASS  ENERGY BALANCE Demo solver: V reaches its target +464 C within 3 C   [463.98 C]
+PASS  ENERGY BALANCE V: Teff = (absorbed/sigma)^(1/4) and Ts = (1+n)^(1/4) Teff
+PASS  ENERGY BALANCE Break One Rule: V falls to its bare-rock effective temperature   [231.45 K]
+PASS  ENERGY BALANCE Demo solver: E reaches its target +15 C within 3 C   [15.03 C]
+PASS  ENERGY BALANCE E: Teff = (absorbed/sigma)^(1/4) and Ts = (1+n)^(1/4) Teff
+PASS  ENERGY BALANCE Break One Rule: E falls to its bare-rock effective temperature   [254.58 K]
+PASS  ENERGY BALANCE Demo solver: M reaches its target -63 C within 3 C   [-63.03 C]
+PASS  ENERGY BALANCE M: Teff = (absorbed/sigma)^(1/4) and Ts = (1+n)^(1/4) Teff
+PASS  ENERGY BALANCE Break One Rule: M falls to its bare-rock effective temperature   [209.81 K]
+PASS  ENERGY BALANCE: bare-rock Earth is about 255 K (-18.6 C)   [254.58 K]
+PASS  ENERGY BALANCE: the starting settings (no blanket) solve neither Venus nor Earth; bare Mars is already within 1 C of its -63 C target
+PASS  ENERGY BALANCE: bare-rock Mars sits near -63 C (thin blanket)
+PASS  ENERGY BALANCE IV.3 M2: albedo 0.40 with the solved greenhouse gives Earth 15 C   [G 45.74]
+PASS  ENERGY BALANCE STORM MODE: Venus at albedo 0.45 and strength 60 is runaway; today (0.75) and a thin blanket are not   [358.0 W/m2]
+PASS  PLANET MANUAL: 23 Chapter IV cards   [23]
+PASS  Badge audit: zero VECTOR badges in Chapter IV
+PASS  FIELD NOTES: 6 Chapter IV entries   [6]
+PASS  CORE SAMPLES: 3 Chapter IV records (13 total)   [['CS4-1', 'CS4-2', 'CS4-3']]
+PASS  every Chapter IV art file referenced exists   [[]]
+== 11 chapter V
+PASS  node dump of shipped Chapter V JS   [30 items, 200 seeds]
+PASS  constants.json ch5.sigma == RTP_CH5.C   [5.670374419e-08 vs 5.670374419e-08]
+PASS  constants.json ch5.S0 == RTP_CH5.C   [1361 vs 1361]
+PASS  constants.json ch5.albedo == RTP_CH5.C   [0.3 vs 0.3]
+PASS  constants.json ch5.sun_age_start_Gyr == RTP_CH5.C   [0.57 vs 0.57]
+PASS  constants.json ch5.sun_age_today_Gyr == RTP_CH5.C   [4.57 vs 4.57]
+PASS  constants.json ch5.gough == RTP_CH5.C   [0.4 vs 0.4]
+PASS  constants.json ch5.greenhouse_today_K == RTP_CH5.C   [33 vs 33]
+PASS  constants.json ch5.sensitivity_K == RTP_CH5.C   [8 vs 8]
+PASS  constants.json ch5.co2_today_ppm == RTP_CH5.C   [280 vs 280]
+PASS  constants.json ch5.weather_T_scale_C == RTP_CH5.C   [13.6 vs 13.6]
+PASS  constants.json ch5.weather_co2_exp == RTP_CH5.C   [0.3 vs 0.3]
+PASS  constants.json ch5.response_Gyr == RTP_CH5.C   [0.3 vs 0.3]
+PASS  constants.json ch5.ice_albedo_max == RTP_CH5.C   [0.25 vs 0.25]
+PASS  constants.json ch5.pole_albedo_extra == RTP_CH5.C   [0.06 vs 0.06]
+PASS  constants.json ch5.band_lo_C == RTP_CH5.C   [0 vs 0]
+PASS  constants.json ch5.band_hi_C == RTP_CH5.C   [35 vs 35]
+PASS  constants.json ch5.burp_factor == RTP_CH5.C   [8 vs 8]
+PASS  constants.json ch5.volcanic_flux_Tmol_yr == RTP_CH5.C   [7 vs 7]
+PASS  constants.json ch5.surface_carbon_Tmol == RTP_CH5.C   [3300000.0 vs 3300000]
+PASS  constants.json ch5.ebelmen_year == RTP_CH5.C   [1845 vs 1845]
+PASS  constants.json ch5.urey_year == RTP_CH5.C   [1952 vs 1952]
+PASS  constants.json ch5.sagan_year == RTP_CH5.C   [1972 vs 1972]
+PASS  constants.json ch5.walker_year == RTP_CH5.C   [1981 vs 1981]
+PASS  every RTP_CH5.C constant is pinned in constants.json
+PASS  30 items in shipped ch5 ride-data.js   [30]
+PASS  tier pools 8/8/8/6
+PASS  heavy flags match the Chapter V key (6 items)
+PASS  heavyNote present exactly when heavy: 1
+PASS  T1-02: 200 seeds match sympy (100/(1+0.4*(1-t/4.57))), in band, units consistent
+PASS  T1-06: 200 seeds match sympy ((1361*pct/100*(1-A)/4/sigma)**0.25), in band, units consistent
+PASS  T2-03: 200 seeds match sympy (2*(ca+mg)), in band, units consistent
+PASS  T2-05: 200 seeds match sympy (res*1e6/flux/1000), in band, units consistent
+PASS  T2-07: 200 seeds match sympy (8*log(ratio)/log(2)), in band, units consistent
+PASS  T3-02: 200 seeds match sympy (1361/(1+0.4*(1-t/4.57))), in band, units consistent
+PASS  T3-04: 200 seeds match sympy (tau*log(E0/0.1)), in band, units consistent
+PASS  T3-08: 200 seeds match sympy (res*1e6/(tau*1000)), in band, units consistent
+PASS  T4-01: 200 seeds match sympy (log(ratio)/log(2)), in band, units consistent
+PASS  T4-04: 200 seeds match sympy ((1361/(1+0.4*(1-0.57/4.57))*(1-A)/4/sigma)**0.25), in band, units consistent
+PASS  T4-06: 200 seeds match sympy (tau*log(E0/0.1)), in band, units consistent
+PASS  T1-01: mc structure over 200 seeds
+PASS  T1-02: tools structure over 200 seeds
+PASS  T1-03: commit structure over 200 seeds
+PASS  T1-04: bug structure over 200 seeds
+PASS  T1-05: mc structure over 200 seeds
+PASS  T1-06: tools structure over 200 seeds
+PASS  T1-07: commit structure over 200 seeds
+PASS  T1-08: mc structure over 200 seeds
+PASS  T2-01: commit structure over 200 seeds
+PASS  T2-02: bug structure over 200 seeds
+PASS  T2-03: tools structure over 200 seeds
+PASS  T2-04: mc structure over 200 seeds
+PASS  T2-05: tools structure over 200 seeds
+PASS  T2-06: commit structure over 200 seeds
+PASS  T2-07: tools structure over 200 seeds
+PASS  T2-08: mc structure over 200 seeds
+PASS  T3-01: commit structure over 200 seeds
+PASS  T3-02: tools structure over 200 seeds
+PASS  T3-03: bug structure over 200 seeds
+PASS  T3-04: tools structure over 200 seeds
+PASS  T3-05: mc structure over 200 seeds
+PASS  T3-06: commit structure over 200 seeds
+PASS  T3-07: plan structure over 200 seeds
+PASS  T3-08: tools structure over 200 seeds
+PASS  T4-01: tools structure over 200 seeds
+PASS  T4-02: argue structure over 200 seeds
+PASS  T4-03: commit structure over 200 seeds
+PASS  T4-04: tools structure over 200 seeds
+PASS  T4-05: mc structure over 200 seeds
+PASS  T4-06: tools structure over 200 seeds
+PASS  Survey V.1 The Dim Sun Test: 200 seeds, L = 1/[1 + 0.4(1 - t/4.57)], Teff = [S(1-A)/(4 sigma)]^(1/4)
+PASS  Survey V.2 Weathering Budget: 200 seeds, CO2 removed = 2 (Ca + Mg)
+PASS  Survey V.3 One Lap of the Loop: 200 seeds, residence time = reservoir / flux
+PASS  Survey V.4 Diagnose a Hothouse: 200 seeds, recovery = tau ln((peak - 1)/0.1), peak warming = 8 log2(peak)
+PASS  Survey V.4 Diagnose a Hothouse: seeds include both triggers (volcanic pulse and weathering collapse)   [{"weathering": 92, "volcanic": 108}]
+PASS  G1 young Sun 4.0 Ga ago: L = 1/[1 + 0.4(1 - 0.57/4.57)] = 0.7407 of today
+PASS  G2 Sun today: L = 1
+PASS  THERMOSTAT 1-M1: the starting settings fail (0% in band) and the Demo solution keeps the oceans liquid (100.0%)
+PASS  THERMOSTAT 1-M2: the starting settings fail (3% in band) and the Demo solution keeps the oceans liquid (100.0%)
+PASS  THERMOSTAT 1-M3: the starting settings fail (82% in band) and the Demo solution keeps the oceans liquid (100.0%)
+PASS  THERMOSTAT 1-M4 Break One Rule: stopped plates drain CO2 and freeze the planet (today -38.4 C)
+PASS  THERMOSTAT 2-M1: the starting settings fail (23% in band) and the Demo solution keeps the oceans liquid (100.0%)
+PASS  THERMOSTAT 2-M2: the starting settings fail (86% in band) and the Demo solution keeps the oceans liquid (100.0%)
+PASS  THERMOSTAT 2-M3: the starting settings fail (78% in band) and the Demo solution keeps the oceans liquid (100.0%)
+PASS  THERMOSTAT 2-M4 Break One Rule: stopped plates drain CO2 and freeze the planet (today -38.4 C)
+PASS  THERMOSTAT 3-M1: the starting settings fail (99% in band) and the Demo solution keeps the oceans liquid (100.0%)
+PASS  THERMOSTAT 3-M2 Break One Rule: stopped plates drain CO2 and freeze the planet (today -38.4 C)
+PASS  THERMOSTAT 3-M3: the starting settings fail (67% in band) and the Demo solution keeps the oceans liquid (100.0%)
+PASS  THERMOSTAT 3-M4: the starting settings fail (44% in band) and the Demo solution keeps the oceans liquid (100.0%)
+PASS  THERMOSTAT 4-M1: the starting settings fail (85% in band) and the Demo solution keeps the oceans liquid (100.0%)
+PASS  THERMOSTAT 4-M2: the starting settings fail (0% in band) and the Demo solution keeps the oceans liquid (100.0%)
+PASS  THERMOSTAT 4-M3: the starting settings fail (80% in band) and the Demo solution keeps the oceans liquid (100.0%)
+PASS  THERMOSTAT 4-M4 STORM MODE: all land at the poles leaves the liquid band (warmest 48.7 C)
+PASS  PLANET MANUAL: 23 Chapter V cards   [23]
+PASS  Badge audit: zero VECTOR badges in Chapter V
+PASS  FIELD NOTES: 6 Chapter V entries   [6]
+PASS  CORE SAMPLES: 3 Chapter V records (16 total)   [['CS5-1', 'CS5-2', 'CS5-3']]
+PASS  every Chapter V art file referenced exists   [[]]
 
-SUMMARY: 260 checks, 260 passed, 0 failed; 4000 seeded draws verified (200 seeds x 20 numeric items)
+SUMMARY: 653 checks, 653 passed, 0 failed; 17600 seeded draws verified (200 seeds x 20 numeric items)
 EXIT 0

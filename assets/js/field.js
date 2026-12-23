@@ -104,7 +104,7 @@
     }
     function score() {
       if (st.placed.length < 5) return finish(o, 2, 0, 'Measure and plot all five stations first.');
-      var p = pred.get(); if (!UI.unitOK(p.u, 'mW/m²')) return finish(o, 2, 0, 'Units, Avram.');
+      var p = pred.get(); if (!UI.unitOK(p.u, 'mW/m²')) return finish(o, 2, 0, 'Units, {LEARNER}.');
       var ep = Math.abs(p.v - d.q6) / d.q6, eD = Math.abs(line.slope() - d.D) / d.D, eq = Math.abs(line.icpt() - d.qm) / d.qm, s = 0;
       if (ep <= 0.15) s = 1; if (ep <= 0.08 && eD <= 0.20) s = 2; if (ep <= 0.05 && eD <= 0.10 && eq <= 0.10) s = 3;
       return finish(o, 2, s, s ? 'Station 6 reads ' + d.q6.toFixed(1) + ' mW/m². Heat from below ≈ ' + d.qm.toFixed(1) + ' mW/m²; heat-producing layer ≈ ' + d.D.toFixed(1) + ' km.' : 'Prediction more than 15% off.');
@@ -221,5 +221,7 @@
       solve: function () { d.stones.forEach(function (s, i) { api.bag(i); api.leach(i, 8); api.plateau(i, s.x); }); var f = L.lsq(d.stones.map(function (s) { return { x: s.x, y: s.y }; })); api.fit(f.slope, f.icpt); api.report(P.slopeToAge(f.slope), 0.02e9); return score(); } };
     return api;
   }
-  root.RTPField = { mount: function (box, sub) { var api = [null, I1, I2, I3, I4][sub](box); root['RTP_SURVEY_I' + sub] = api; root.RTP_QZ.register({ id: 'ch1-I' + sub + '-survey', ch: 1, sub: 'I.' + sub, kind: 'survey', flagship: sub === 3, tab: 'field', answers: api.answers, solve: api.solve, api: api }); return api; } };
+  root.RTPField = { mount: function (box, sub) {
+    var chN = (root.RTP_LESSON && root.RTP_LESSON.ch) || 1;
+    if (chN !== 1 && root.RTPField.mountChapter) return root.RTPField.mountChapter(box, chN, sub); var api = [null, I1, I2, I3, I4][sub](box); root['RTP_SURVEY_I' + sub] = api; root.RTP_QZ.register({ id: 'ch1-I' + sub + '-survey', ch: 1, sub: 'I.' + sub, kind: 'survey', flagship: sub === 3, tab: 'field', answers: api.answers, solve: api.solve, api: api }); return api; } };
 })(window);

@@ -591,7 +591,7 @@
     "lines": [
      {
       "s": "n",
-      "t": "Chicago, 1948. Harrison Brown hands graduate student Clair Patterson a job: measure the lead in a meteorite."
+      "t": "Chicago, 1948. Harrison Brown hands young researcher Clair Patterson a job: measure the lead in a meteorite."
      },
      {
       "s": "n",

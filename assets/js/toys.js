@@ -96,10 +96,10 @@
 
   /* ---------------- win wiring ---------------- */
   root.RTPCH = {
-    ch: 1, sub: 0,
+    ch: (root.RTP_LESSON && root.RTP_LESSON.ch) || 1, sub: 0,
     win: function (stars, info) {
       info = info || {}; var S = root.RTPStore, sub = info.sub || root.RTPCH.sub, newly = false;
-      if (info.kind === 'survey') newly = S.setField(1, sub, stars); else newly = S.setToy(1, sub, info.mission || 'M1', stars);
+      if (info.kind === 'survey') newly = S.setField(root.RTPCH.ch, sub, stars); else newly = S.setToy(root.RTPCH.ch, sub, info.mission || 'M1', stars);
       if (root.RTPLesson) root.RTPLesson.refresh(newly);
       return newly;
     }
@@ -252,20 +252,20 @@
       commits++;
       if (isK) {
         var r = kelvinRead(), t = TG.I1, M = mission.id;
-        if (M === 'M1') { var c = commitsEls.age.get(); if (unitBad(c, 'Myr')) return done(0, 'Units, Avram.');
+        if (M === 'M1') { var c = commitsEls.age.get(); if (unitBad(c, 'Myr')) return done(0, 'Units, {LEARNER}.');
           var inputsOK = Math.abs(s.T0C - t.M1.T0C) / t.M1.T0C <= 0.03 && Math.abs(s.G - t.M1.GKkm) / t.M1.GKkm <= 0.03 && Math.abs(r.kappa - t.M1.kappa) / t.M1.kappa <= 0.10;
           var v = UI.toUnit(c.v, c.u, 'Myr'), err = Math.abs(v - t.M1.ageMyr) / t.M1.ageMyr;
           if (!inputsOK) return done(0, 'Those are not Kelvin\'s inputs yet. Check the start temperature, the gradient and κ against his desk card.');
           if (!(Math.abs(v - r.ageYears / 1e6) / (r.ageYears / 1e6) <= 0.03)) return done(0, 'Read the age off the readout: your commit does not match what the model says.');
           return done(UI.score({ err: err, tol3: 0.10, tol2: 0.10, tol1: 0.10, used: changes, par: t.M1.par, hints: hints }), err <= 0.1 ? 'Kelvin\'s own number: about ' + fmt(r.ageYears / 1e6, 3) + ' million years.' : 'Outside 10% of Kelvin\'s number.'); }
         if (M === 'M2') { var a = commitsEls.fT.get(), b = commitsEls.fK.get(), imp = cm.querySelector('[data-imp]').checked;
-          if (unitBad(a, 'none') || unitBad(b, 'none')) return done(0, 'Units, Avram. A factor has no unit.');
+          if (unitBad(a, 'none') || unitBad(b, 'none')) return done(0, 'Units, {LEARNER}. A factor has no unit.');
           if (Math.abs(s.tYr - 4.54e9) / 4.54e9 > 0.02) return done(0, 'Drag the clock to 4.54 billion years first.');
           var fT = t.M2.measuredKkm / r.gradientKperKm, fK = fT * fT, e1 = Math.abs(a.v - fT) / fT, e2 = Math.abs(b.v - fK) / fK;
           if (e1 > 0.1 || e2 > 0.1) return done(0, 'Not yet. Gradient is proportional to ΔT and to 1/√κ. Model: ' + fmt(r.gradientKperKm, 3) + ' K/km vs 36.5 measured.');
           if (!imp) return done(0, 'Check: a start near 26,000 °C is hotter than the Sun\'s surface. Possible?');
           return done(commits <= t.M2.par && !hints ? 3 : commits <= t.M2.par + 2 ? 2 : 1, 'Factors ' + fmt(fT, 3) + ' and ' + fmt(fK, 3) + ': both impossible. Conduction alone cannot reach 4.54 billion years.'); }
-        if (M === 'M3') { var sk = commitsEls.skin.get(); if (unitBad(sk, 'km')) return done(0, 'Units, Avram.');
+        if (M === 'M3') { var sk = commitsEls.skin.get(); if (unitBad(sk, 'km')) return done(0, 'Units, {LEARNER}.');
           var ageM = r.ageYears / 1e6;
           if (Math.abs(s.T0C - 1200) > 25) return done(0, 'Start at 1,200 °C for this mission.');
           if (r.kappa < t.M3.kappaMin || r.kappa > t.M3.kappaMax || s.G < t.M3.GMin || s.G > t.M3.GMax) return done(0, 'κ and G must stay inside the measured ranges.');
@@ -277,12 +277,12 @@
           return done(wrong === 0 && !hints ? 3 : wrong <= 1 ? 2 : wrong <= 2 ? 1 : 0, wrong <= 2 ? 'Interior flow: the lid stays thin and the gradient stays steep for billions of years.' : 'Right switch, but more than 2 wrong tries. Reset and reason it out first.'); }
       } else {
         var f = furnRead(), M2 = mission.id, tg = TG.I2;
-        if (M2 === 'M1') { var cf = commitsEls.f.get(), vd = (cm.querySelector('input[name=vd]:checked') || {}).value; if (unitBad(cf, 'none')) return done(0, 'Units, Avram. A factor has no unit.');
+        if (M2 === 'M1') { var cf = commitsEls.f.get(), vd = (cm.querySelector('input[name=vd]:checked') || {}).value; if (unitBad(cf, 'none')) return done(0, 'Units, {LEARNER}. A factor has no unit.');
           if (s.flow || s.radio !== 'crust') return done(0, 'Conduction only, with radioactivity in the CRUST.');
           var e = Math.abs(cf.v - f.ageFactor) / f.ageFactor; if (e > tg.M1.tol) return done(0, 'Read the factor again: the crust\'s heat steepens the gradient, so less of it is cooling.');
           if (vd !== 'm') return done(0, 'About ' + fmt(f.kelvinAgeMyr, 3) + ' Myr. Millions or billions?');
           return done(UI.score({ err: e, tol3: 0.25, tol2: 0.25, tol1: 0.25, used: changes, par: tg.M1.par, hints: hints }), 'Kelvin × ' + fmt(f.ageFactor, 3) + ' ≈ ' + fmt(f.kelvinAgeMyr, 3) + ' Myr. Still millions: a refill alone isn\'t enough.'); }
-        if (M2 === 'M2') { var sh = commitsEls.share.get(); if (unitBad(sh, '%')) return done(0, 'Units, Avram.');
+        if (M2 === 'M2') { var sh = commitsEls.share.get(); if (unitBad(sh, '%')) return done(0, 'Units, {LEARNER}.');
           var bulk = Math.abs(s.U_ppb - 20) <= 2 && Math.abs(s.Th_ppb - 80) <= 8 && Math.abs(s.K_ppm - 240) <= 24;
           if (!s.flow || s.radio !== 'mantle' || !bulk) return done(0, 'Flow on, radioactivity spread through the MANTLE, and bulk-Earth pucks.');
           if (!f.lampTW) return done(0, 'Today\'s heat flow is ' + fmt(f.TW, 3) + ' TW. Aim for 47 ± 4.7.');
@@ -290,7 +290,7 @@
           return done(UI.score({ err: 0, tol3: 1, tol2: 1, tol1: 1, used: changes, par: tg.M2.par, hints: hints }), fmt(f.TW, 3) + ' TW with ' + fmt(100 * f.radShare, 2) + '% from decay. About half.'); }
         if (M2 === 'M3') { if (f.warming) return done(0, 'Planet warming, not cooling. Check your budget.'); if (!(f.lampTW && f.lamp4000 && f.lamp4400)) return done(0, 'Lamps lit: ' + [f.lampTW ? '47 TW' : '', f.lamp4000 ? '4.0 Ga rocks' : '', f.lamp4400 ? '4.4 Ga water' : ''].filter(Boolean).join(', ') + '. Not all three yet.');
           return done(UI.score({ err: 0, tol3: 1, tol2: 1, tol1: 1, used: changes, par: tg.M3.par, hints: hints, slack: 3 }), 'All three lamps in one run.'); }
-        if (M2 === 'M4') { var dd = commitsEls.d.get(); if (unitBad(dd, 'km')) return done(0, 'Units, Avram.'); var e4 = Math.abs(dd.v - tg.M4.d_km) / tg.M4.d_km; if (e4 > tg.M4.tol) return done(0, 'q = H d. 65 mW/m² from 2.5 µW/m³ means how many km?');
+        if (M2 === 'M4') { var dd = commitsEls.d.get(); if (unitBad(dd, 'km')) return done(0, 'Units, {LEARNER}.'); var e4 = Math.abs(dd.v - tg.M4.d_km) / tg.M4.d_km; if (e4 > tg.M4.tol) return done(0, 'q = H d. 65 mW/m² from 2.5 µW/m³ means how many km?');
           return done(hints ? 2 : 3, 'About ' + fmt(tg.M4.d_km, 3) + ' km. A whole planet of granite would melt itself: the heat makers must sit in a thin crust.'); }
       }
     }
@@ -449,11 +449,11 @@
       if (isZ) {
         var c = CE.age.get();
         if (!s.th8 || (M !== 'M1' && M !== 'M4' && !s.th5)) return done(0, 'A clock with no tick rate is a rock.');
-        if (M === 'M4') { if (!s.lumped) return done(0, 'Switch on LUMPED first.'); if (!UI.unitOK(c.u, 'Myr')) return done(0, 'Units, Avram.'); var gi = Z.grains[firstGood()], la = L.lumpedAge(gi.tTrue), off = (la - gi.tTrue) / 1e6, v = UI.toUnit(c.v, c.u, 'Myr'), bc = (cm.querySelector('input[name=bc]:checked') || {}).value, bd = (cm.querySelector('input[name=bd]:checked') || {}).value;
+        if (M === 'M4') { if (!s.lumped) return done(0, 'Switch on LUMPED first.'); if (!UI.unitOK(c.u, 'Myr')) return done(0, 'Units, {LEARNER}.'); var gi = Z.grains[firstGood()], la = L.lumpedAge(gi.tTrue), off = (la - gi.tTrue) / 1e6, v = UI.toUnit(c.v, c.u, 'Myr'), bc = (cm.querySelector('input[name=bc]:checked') || {}).value, bd = (cm.querySelector('input[name=bd]:checked') || {}).value;
           if (Math.abs(v - off) / off > 0.10) return done(0, 'Not yet. Lumped age = ²³⁸U half-life × log₂(1 + all lead / all uranium). Compare with the true age.');
           if (bc !== '235' || bd !== 'old') return done(0, 'Which clock makes lead faster, and does extra lead make a rock look older or younger?');
           return done(hints ? 2 : 3, 'Off by about ' + fmt(off, 3) + ' Myr, too old: ²³⁵U\'s fast lead gets counted on the slow clock.'); }
-        if (!UI.unitOK(c.u, 'Myr')) return done(0, 'Units, Avram.');
+        if (!UI.unitOK(c.u, 'Myr')) return done(0, 'Units, {LEARNER}.');
         if (Math.abs(s.th8 - C.thalf_U238) / C.thalf_U238 > 0.01 || (M !== 'M1' && Math.abs(s.th5 - C.thalf_U235) / C.thalf_U235 > 0.01)) return done(0, 'Your half-life dial is off the measured value. Wrong tick rate, wrong age.');
         var tAge = target(), vv = UI.toUnit(c.v, c.u, 'Myr') * 1e6, err = Math.abs(vv - tAge) / tAge;
         if (M === 'M2' && !cm.querySelector('[data-conc]').checked) return done(0, 'Do both clocks agree? Say so.');
@@ -462,12 +462,12 @@
         return done(st, st ? 'Age ' + fmt(tAge / 1e9, 4) + ' Gyr; you said ' + fmt(vv / 1e9, 4) + ' (' + (err * 100).toFixed(2) + '% off).' : 'More than 5% off. Match the ratio bars more closely.');
       }
       var t4 = TG.I4, cc = cRead();
-      if (M === 'M1') { var x = CE.age.get(), y = CE.y.get(); if (!UI.unitOK(x.u, 'none') || !UI.unitOK(y.u, 'none')) return done(0, 'Units, Avram. A ratio has no unit.'); if (!s.ran) return done(0, 'Run a blank first. You can\'t subtract what you never measured.');
+      if (M === 'M1') { var x = CE.age.get(), y = CE.y.get(); if (!UI.unitOK(x.u, 'none') || !UI.unitOK(y.u, 'none')) return done(0, 'Units, {LEARNER}. A ratio has no unit.'); if (!s.ran) return done(0, 'Run a blank first. You can\'t subtract what you never measured.');
         var p0 = corr()[0], ex = Math.abs(p0.x - C.CDT_206_204) / C.CDT_206_204, ey = Math.abs(p0.y - C.CDT_207_204) / C.CDT_207_204;
         if (Math.abs(x.v - p0.x) / p0.x > 0.005 || Math.abs(y.v - p0.y) / p0.y > 0.005) return done(0, 'Commit the corrected ratios you read off the dials.');
         if (ex > t4.cdTol || ey > t4.cdTol) return done(0, 'Still contaminated: ' + p0.x.toFixed(3) + ' and ' + p0.y.toFixed(3) + '. Cut the blank or subtract it better.');
         return done(s.cards.length <= t4.parCards && !hints ? 3 : s.cards.length <= t4.parCards + 1 ? 2 : 1, 'Starting lead recovered: ' + p0.x.toFixed(3) + ' and ' + p0.y.toFixed(3) + '.'); }
-      var a = CE.age.get(); if (!UI.unitOK(a.u, 'Gyr')) return done(0, 'Units, Avram.');
+      var a = CE.age.get(); if (!UI.unitOK(a.u, 'Gyr')) return done(0, 'Units, {LEARNER}.');
       if (s.blankSub <= 0 || lastFitBeforeBlank && s.blankSub <= 0) return done(0, '<span class="stamp-big">CONTAMINATED</span> Clean first, measure second.');
       var blank = L.cleanBlank(s.cards, s.dirty, s.doorOpen); if (Math.abs(s.blankSub - blank) > Math.max(0.6 * blank, 1.5)) return done(0, '<span class="stamp-big">CONTAMINATED</span> Your subtraction does not match the blank. Clean first, measure second.');
       var av = UI.toUnit(a.v, a.u, 'Gyr') * 1e9, eDial = Math.abs(av - cc.ageYears) / cc.ageYears; if (eDial > 0.005) return done(0, 'Commit the age the slope dial gives for YOUR line.');
@@ -512,6 +512,7 @@
   }
   root.RTPToys.HalfLife = HalfLife;
   root.RTPToys.mount = function (box, sub) {
+    if (root.RTPCH.ch !== 1 && root.RTPToys.mountChapter) return root.RTPToys.mountChapter(box, root.RTPCH.ch, sub);
     var spec = { 1: ['cool', 'kelvin', 'RTP_TOY_COOLING', 'COOLING_BALL'], 2: ['cool', 'furnace', 'RTP_TOY_COOLING', 'COOLING_BALL'], 3: ['half', 'zircon', 'RTP_TOY_HALFLIFE', 'HALF_LIFE_CLOCK'], 4: ['half', 'clean', 'RTP_TOY_HALFLIFE', 'HALF_LIFE_CLOCK'] }[sub];
     var api = spec[0] === 'cool' ? CoolingBall(box, spec[1], sub) : HalfLife(box, spec[1], sub);
     root[spec[2]] = api;

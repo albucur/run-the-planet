@@ -1,6 +1,6 @@
 # WORKFLOW RULES: Run the Planet (READ BEFORE ANY WORK)
 
-**Owner:** Alex Bucur (GitHub `albucur`) · **Learner:** Avram (14) · **Last updated:** Sun Dec 13, 2026 (ET)
+**Owner:** Alex Bucur (GitHub `albucur`) · **Learner:** Avram (14) · **Last updated:** Wed Dec 23, 2026 (ET)
 
 These are Alex's standing rules. They override anything else in this repo and any habit you bring from another project. They are also mirrored in `OWNER-RULES-LEDGER.md` (root and `docs/`). If a rule here conflicts with what Alex says in chat today, Alex's latest word wins: then update this file and note the date.
 
@@ -63,3 +63,11 @@ These are Alex's standing rules. They override anything else in this repo and an
 ## 11. Approved decisions and the family of apps
 22. **M0 decisions (all 12 approved by Alex, Dec 13, 2026, "let's go with your defaults")** are in `OWNER-RULES-LEDGER.md` section 2: single-planet CONTROL hub; Marie Tharp hologram guide from Chapter III (Wegener is Chapter III's historical star); Hazen's *The Story of Earth* as optional spine; nine chapters plus the Chapter X Finale; checkride tiers Local Weather, Ice Age, Supercontinent, Snowball Earth; Chapter IX is physics, measurement and history only; repo `albucur/run-the-planet`; Field Surveys from Chapter I; the confirmed UI terms; the two canonical Avram refs; the booster shelf named DEEP CORE; M0 approved and M1 green-lit.
 23. **Sister apps** (same universe, same visual family, same owner): **Build the Suit** (physics, `albucur/physics-workshop`), **Matter Kitchen** (chemistry), **Keep It Alive** (biology; the source of the Oil and Water lesson layout). Run the Planet is Earth science, climate and deep time.
+
+## 12. Alex's Dec 22–23, 2026 Overrides (binding over earlier sections)
+- **Direct GitHub Pages publish (Dec 22, 2026):** Publish directly from the box to GitHub Pages (`albucur/run-the-planet`, `main` root) on Alex's explicit go-ahead, without launching Grok Build or cloud coding agents (to minimize token cost). Still build, test, run all gates, inspect screenshots on the box, keep `rtp.v1` unchanged, and never write passcodes or tokens into any file.
+- **Backup branches (Dec 23, 2026):** Keep only the 2 most recent backup branches on GitHub for version reversal unless Alex states otherwise, and trim older ones automatically.
+- **iPad landscape-first + portrait rotate prompt (Dec 23, 2026):** Focus on iPad landscape; do not force cramped portrait layouts—show a clean in-world `ROTATE TO LANDSCAPE` prompt on portrait viewports.
+- **Global learner-name parameter (Dec 23, 2026):** Never hardwire "Avram" in player-facing UI or copy—use the global redefinable learner-name parameter (`RTP_LEARNER` / `RTPStore.setLearner()`) defaulted to `"Avi"` (preparing for a future "who are you" setup).
+- **Zero school words in player-facing copy (Dec 23, 2026):** Never use school words (`lesson`, `teaching`, `teacher`, `course`, `student`, `quiz`, `homework`, `classroom`, `grading`) anywhere player-facing (internal code/docs only). Enforced by `tests/qa_m1.py uichecks`.
+- **UI typography, palette, and audio (Dec 23, 2026):** Minimum **16 px** font size on every visible text element (including KaTeX glyphs), enforced by `tests/qa_m1.py uichecks`. Keep the Deep Time Control navy palette, sleek non-cartoonish orbital Earth, and discrete in-world styling for boards and buttons. Skip audio for now.

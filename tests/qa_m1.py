@@ -3,6 +3,8 @@ import asyncio, json, os, sys, re
 from playwright.async_api import async_playwright
 BASE=os.environ.get('RTP_BASE','http://127.0.0.1:18931/')
 SHOTS=os.environ.get('RTP_SHOTS','/tmp/rtp-qa-shots')
+CACHE_NAME=re.search(r"RTP_BUILD = '([^']+)'", open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'assets/js/store.js')).read()).group(1)
+CACHE_NAME='rtp-'+CACHE_NAME
 RED=[(1024,690),(1180,740),(768,920)]
 os.makedirs(SHOTS,exist_ok=True)
 PAGES=['index.html','toys.html','checkrides.html','chapters/ch1/index.html',
@@ -12,6 +14,43 @@ PAGES=['index.html','toys.html','checkrides.html','chapters/ch1/index.html',
  'chapters/ch1/f1/index.html#code','chapters/ch1/f2/index.html#code','chapters/ch1/f3/index.html#log','chapters/ch1/f4/index.html#log',
  'chapters/ch1/ride.html','deck/index.html','archive/index.html','archive/record.html?id=CS1-1','admin/index.html']
 SHOTSET={'index.html':'hub','toys.html':'toys','checkrides.html':'checkrides','chapters/ch1/index.html':'ch1','chapters/ch1/f1/index.html#story':'f1-story','chapters/ch1/f2/index.html#toy':'f2-toy','chapters/ch1/f3/index.html#toy':'f3-toy','chapters/ch1/f4/index.html#toy':'f4-toy','chapters/ch1/f1/index.html#toy':'f1-toy','chapters/ch1/f3/index.html#field':'f3-field','chapters/ch1/f2/index.html#code':'f2-manualtab','chapters/ch1/ride.html':'ride','deck/index.html':'deck','archive/index.html':'archive','admin/index.html':'admin'}
+# Chapter II (v1.3): same views as Chapter I, plus Chapter II CORE SAMPLES records
+CH2_PAGES=['chapters/ch2/index.html',
+ 'chapters/ch2/f1/index.html#story','chapters/ch2/f2/index.html#story','chapters/ch2/f3/index.html#story','chapters/ch2/f4/index.html#story',
+ 'chapters/ch2/f1/index.html#toy','chapters/ch2/f2/index.html#toy','chapters/ch2/f3/index.html#toy','chapters/ch2/f4/index.html#toy',
+ 'chapters/ch2/f1/index.html#field','chapters/ch2/f2/index.html#field','chapters/ch2/f3/index.html#field','chapters/ch2/f4/index.html#field',
+ 'chapters/ch2/f1/index.html#code','chapters/ch2/f2/index.html#code','chapters/ch2/f3/index.html#log','chapters/ch2/f4/index.html#log',
+ 'chapters/ch2/ride.html','archive/record.html?id=CS2-1','archive/record.html?id=CS2-2']
+PAGES=PAGES+CH2_PAGES
+# Chapter III (v1.4): same views as Chapter II, plus Chapter III CORE SAMPLES records
+CH3_PAGES=['chapters/ch3/index.html',
+ 'chapters/ch3/f1/index.html#story','chapters/ch3/f2/index.html#story','chapters/ch3/f3/index.html#story','chapters/ch3/f4/index.html#story',
+ 'chapters/ch3/f1/index.html#toy','chapters/ch3/f2/index.html#toy','chapters/ch3/f3/index.html#toy','chapters/ch3/f4/index.html#toy',
+ 'chapters/ch3/f1/index.html#field','chapters/ch3/f2/index.html#field','chapters/ch3/f3/index.html#field','chapters/ch3/f4/index.html#field',
+ 'chapters/ch3/f1/index.html#code','chapters/ch3/f2/index.html#code','chapters/ch3/f3/index.html#log','chapters/ch3/f4/index.html#log',
+ 'chapters/ch3/ride.html','archive/record.html?id=CS3-1','archive/record.html?id=CS3-2']
+PAGES=PAGES+CH3_PAGES
+SHOTSET.update({'chapters/ch3/index.html':'ch3','chapters/ch3/f2/index.html#story':'ch3-f2-story','chapters/ch3/f1/index.html#toy':'ch3-f1-toy','chapters/ch3/f1/index.html#field':'ch3-f1-field','chapters/ch3/ride.html':'ch3-ride'})
+SHOTSET.update({'chapters/ch2/index.html':'ch2','chapters/ch2/f1/index.html#story':'ch2-f1-story','chapters/ch2/f1/index.html#toy':'ch2-f1-toy','chapters/ch2/f1/index.html#field':'ch2-f1-field','chapters/ch2/f3/index.html#toy':'ch2-f3-toy','chapters/ch2/ride.html':'ch2-ride'})
+# Chapter IV (v1.5): same views as Chapter III, plus Chapter IV CORE SAMPLES records
+CH4_PAGES=['chapters/ch4/index.html',
+ 'chapters/ch4/f1/index.html#story','chapters/ch4/f2/index.html#story','chapters/ch4/f3/index.html#story','chapters/ch4/f4/index.html#story',
+ 'chapters/ch4/f1/index.html#toy','chapters/ch4/f2/index.html#toy','chapters/ch4/f3/index.html#toy','chapters/ch4/f4/index.html#toy',
+ 'chapters/ch4/f1/index.html#field','chapters/ch4/f2/index.html#field','chapters/ch4/f3/index.html#field','chapters/ch4/f4/index.html#field',
+ 'chapters/ch4/f1/index.html#code','chapters/ch4/f2/index.html#code','chapters/ch4/f3/index.html#log','chapters/ch4/f4/index.html#log',
+ 'chapters/ch4/ride.html','archive/record.html?id=CS4-1','archive/record.html?id=CS4-2','archive/record.html?id=CS4-3']
+PAGES=PAGES+CH4_PAGES
+SHOTSET.update({'chapters/ch4/index.html':'ch4','chapters/ch4/f2/index.html#story':'ch4-f2-story','chapters/ch4/f1/index.html#toy':'ch4-f1-toy','chapters/ch4/f4/index.html#field':'ch4-f4-field','chapters/ch4/ride.html':'ch4-ride'})
+# Chapter V (v1.6): same views as Chapter III, plus Chapter V CORE SAMPLES records
+CH5_PAGES=['chapters/ch5/index.html',
+ 'chapters/ch5/f1/index.html#story','chapters/ch5/f2/index.html#story','chapters/ch5/f3/index.html#story','chapters/ch5/f4/index.html#story',
+ 'chapters/ch5/f1/index.html#toy','chapters/ch5/f2/index.html#toy','chapters/ch5/f3/index.html#toy','chapters/ch5/f4/index.html#toy',
+ 'chapters/ch5/f1/index.html#field','chapters/ch5/f2/index.html#field','chapters/ch5/f3/index.html#field','chapters/ch5/f4/index.html#field',
+ 'chapters/ch5/f1/index.html#code','chapters/ch5/f2/index.html#code','chapters/ch5/f3/index.html#log','chapters/ch5/f4/index.html#log',
+ 'chapters/ch5/ride.html','archive/record.html?id=CS5-1','archive/record.html?id=CS5-2','archive/record.html?id=CS5-3']
+PAGES=PAGES+CH5_PAGES
+SHOTSET.update({'chapters/ch5/index.html':'ch5','chapters/ch5/f2/index.html#story':'ch5-f2-story','chapters/ch5/f1/index.html#toy':'ch5-f1-toy','chapters/ch5/f4/index.html#field':'ch5-f4-field','chapters/ch5/ride.html':'ch5-ride'})
+STORY_LEN="(location.pathname.includes('/ch5/')?RTP_CH5_DATA:(location.pathname.includes('/ch4/')?RTP_CH4_DATA:(location.pathname.includes('/ch3/')?RTP_CH3_DATA:(window.RTP_CH2_DATA&&location.pathname.includes('/ch2/')?RTP_CH2_DATA:RTP_CH1_DATA)))).story[%s].length"
 VPS=[(768,1024),(1024,768),(1180,820),(1440,900)]
 CHECK="""()=>({ov:document.documentElement.scrollWidth-document.documentElement.clientWidth,
  kerr:document.querySelectorAll('.katex-error').length, katex:document.querySelectorAll('.katex').length,
@@ -34,6 +73,7 @@ async def sweep(b, mode, pages, shots):
             n0=len(errs)
             resp=await pg.goto(BASE+u); await pg.wait_for_timeout(450); loads+=1
             r=await pg.evaluate(CHECK)
+            if h>w and not (await pg.evaluate(ROTATE_JS))['ok']: issues.append(f"{w}x{h} {mode or 'student'} {u} rotate-to-landscape prompt missing")
             bad = (resp is None or resp.status!=200) or r['ov']>0 or r['kerr'] or len(errs)>n0 or r['small'] or r['body']<40 or r['clipped']
             if bad: issues.append(f"[{mode or 'student'}] {w}x{h} {u} status={resp.status if resp else None} ov={r['ov']} kerr={r['kerr']} body={r['body']} small={r['small']} clipped={r['clipped']} errs={errs[n0:][:3]}")
             if shots and (w,h) in [(768,1024),(1180,820)] and u in SHOTSET:
@@ -50,6 +90,9 @@ STORYFIT_JS="""()=>{const vh=innerHeight, vw=innerWidth, R=e=>e&&e.getBoundingCl
  lines.forEach((r,i)=>{ if(!inside(r)) bad.push('line'+i)}); if(dlg.scrollHeight>dlg.clientHeight+1) bad.push('dlg-scroll');
  const de=document.scrollingElement; if(de.scrollHeight>vh+1) bad.push('page-scroll '+de.scrollHeight+'>'+vh);
  return {bad, artH:Math.round(art.height), artW:Math.round(art.width), tagIn:!!document.querySelector('.arttag')}}"""
+ROTATE_JS="""()=>{const r=document.querySelector('.rotate'); if(!r) return {ok:false}; const cs=getComputedStyle(r), b=r.getBoundingClientRect();
+ const txt=r.innerText; const small=[...r.querySelectorAll('*')].filter(e=>e.textContent.trim()&&parseFloat(getComputedStyle(e).fontSize)<16).length;
+ return {ok: cs.display!=='none' && b.width>=innerWidth-1 && b.height>=innerHeight-1 && /ROTATE TO LANDSCAPE/.test(txt) && !small, display:cs.display, text:txt.replace(/\\n/g,' | ')}}"""
 async def storyfit(b, vps, mode):
     res=[]; worst={}
     for w,h in vps:
@@ -58,16 +101,24 @@ async def storyfit(b, vps, mode):
         pg=await ctx.new_page(); errs=[]
         pg.on('pageerror', lambda e: errs.append(str(e)[:120])); pg.on('console', lambda m: errs.append(m.text[:120]) if m.type=='error' else None)
         steps=0; fails=[]; minArt=9999
-        for n in (1,2,3,4):
-            await pg.goto(BASE+f'chapters/ch1/f{n}/index.html#story'); await pg.wait_for_timeout(350)
+        if h>w:   # portrait (v1.2): Alex chose a clean rotate-to-landscape prompt instead of portrait layouts
+            await pg.goto(BASE+'chapters/ch1/f1/index.html#story'); await pg.wait_for_timeout(400)
+            rp=await pg.evaluate(ROTATE_JS)
+            res.append(f"  {w}x{h} {mode or 'student'}: portrait rotate-to-landscape prompt {'OK' if rp['ok'] else 'MISSING'} {rp}")
+            if not rp['ok'] or errs: fails.append('rotate')
+            res[-1]+=f", failures {len(fails)}, errors {errs[:2]}"
+            await ctx.close(); continue
+        for chn in (1,2,3,4,5):
+          for n in (1,2,3,4):
+            await pg.goto(BASE+f'chapters/ch{chn}/f{n}/index.html#story'); await pg.wait_for_timeout(350)
             await pg.evaluate("RTPStory&&0; ")
-            cnt=await pg.evaluate("RTP_CH1_DATA.story[%d].length"%n)
+            cnt=await pg.evaluate(STORY_LEN%n)
             # restart at step 0
-            await pg.evaluate("localStorage.removeItem('rtp.ui.v1')"); await pg.goto(BASE+f'chapters/ch1/f{n}/index.html#story'); await pg.wait_for_timeout(350)
+            await pg.evaluate("localStorage.removeItem('rtp.ui.v1')"); await pg.goto(BASE+f'chapters/ch{chn}/f{n}/index.html#story'); await pg.wait_for_timeout(350)
             for k in range(cnt):
                 await pg.wait_for_timeout(60)
                 r=await pg.evaluate(STORYFIT_JS); steps+=1; minArt=min(minArt,r['artH'])
-                if r['bad'] or not r['tagIn']: fails.append(f"I.{n} step {k+1}: {r['bad']}")
+                if r['bad'] or not r['tagIn']: fails.append(f"{['I','II','III','IV','V'][chn-1]}.{n} step {k+1}: {r['bad']}")
                 if k<cnt-1: await pg.click('[data-next]')
         res.append(f"  {w}x{h} {mode or 'student'}: {steps} story steps, failures {len(fails)} {fails[:3]}, min art height {minArt}px, errors {errs[:2]}")
         await ctx.close()
@@ -167,24 +218,316 @@ async def flows(b):
     await p4.goto(BASE+'index.html'); await p4.wait_for_timeout(300); await p4.click('[data-demo-btn]'); await p4.wait_for_timeout(200)
     out.append('DEMO MODE prompt: '+(await p4.evaluate("!!document.querySelector('.modal input[type=password]')")).__str__())
     await ctx4.close()
+    # ---------------- Chapter II (v1.3) ----------------
+    ch2 = []
+    for n in [1, 2, 3, 4]:
+        await pg.goto(BASE + f'chapters/ch2/f{n}/index.html#story'); await pg.wait_for_timeout(300)
+        k = await pg.evaluate("document.querySelectorAll('.story-nav .dots i').length")
+        for i in range(k - 1): await pg.click('[data-next]')
+        await pg.click('[data-done]'); await pg.wait_for_timeout(250)
+        res = []
+        for m in ['M1', 'M2', 'M3', 'M4']:
+            r_ = await pg.evaluate(f"(()=>{{const t=window.RTP_TOY_DYNAMO; t.mission('{m}'); const x=t.solve(); return x && x.stars}})()")
+            res.append(r_)
+        await pg.evaluate("location.hash='field'"); await pg.wait_for_timeout(300)
+        fs_ = await pg.evaluate(f"window.RTP_SURVEY_II{n}.solve().stars")
+        dn = await pg.evaluate(f"RTPStore.realDone(2,{n})")
+        ch2.append(f"II.{n} toy stars {res} survey {fs_} closed {dn}")
+        if not all(x and x > 0 for x in res) or not fs_ or not dn: errs.append(f'II.{n} demo solve did not pass: {res} {fs_} {dn}')
+    out.append('CH2 FILES ' + ' | '.join(ch2))
+    # Demo SHOW ANSWER / PLUG IN on Chapter II console, survey and checkride; heavyNote never visible
+    notes2 = await pg.evaluate("window.RTP_RIDE_CH2 ? RTP_RIDE_CH2.items.filter(i=>i.heavy).map(i=>i.heavyNote) : null")
+    if notes2 is None:
+        await pg.goto(BASE + 'chapters/ch2/ride.html'); await pg.wait_for_timeout(300)
+        notes2 = await pg.evaluate("window.RTP_RIDE_CH2.items.filter(i=>i.heavy).map(i=>i.heavyNote)")
+    leaks2 = []
+    ctxd = await b.new_context(viewport={'width': 1180, 'height': 820}, service_workers='block'); await ctxd.add_init_script("sessionStorage.setItem('rtp.mode','demo')")
+    pd = await ctxd.new_page(); ed = []; pd.on('pageerror', lambda e: ed.append(str(e)[:150]))
+    demo_res = []
+    for u, tab in [('chapters/ch2/f1/index.html', 'toy'), ('chapters/ch2/f3/index.html', 'toy'), ('chapters/ch2/f1/index.html', 'field'), ('chapters/ch2/f4/index.html', 'field')]:
+        await pd.goto(BASE + u); await pd.evaluate(f"location.hash='{tab}'"); await pd.wait_for_timeout(400)
+        btn = pd.locator('[data-demo-solve]')
+        vis = await btn.count() and await btn.first.is_visible()
+        if vis:
+            await btn.first.click(); await pd.wait_for_timeout(400)
+            plug = pd.locator('.modal [data-plug], .modal button:has-text("PLUG IN")')
+            if await plug.count():
+                await plug.first.click(); await pd.wait_for_timeout(400)
+            txt = await pd.evaluate("(document.querySelector('.modal')||{}).innerText||''")
+            fb_ = await pd.evaluate("([...document.querySelectorAll('.feedback')].filter(e=>e.offsetParent!==null).pop()||{}).textContent||''")
+            demo_res.append(f"{u.split('/')[2]} {tab}: button shown, modal {len(txt)} chars, feedback {fb_[:50]!r}")
+            await pd.keyboard.press('Escape')
+        else:
+            demo_res.append(f"{u.split('/')[2]} {tab}: SHOW ANSWER button missing"); errs.append('demo solve button missing ' + u + '#' + tab)
+    out.append('CH2 DEMO SHOW ANSWER / PLUG IN: ' + ' | '.join(demo_res) + f' errs {ed}')
+    errs.extend(ed)
+    await ctxd.close()
+    for u in CH2_PAGES:
+        await pg.goto(BASE + u); await pg.wait_for_timeout(250)
+        t = await pg.evaluate("document.body.innerText")
+        if re.search(r'heavy', t, re.I) or any(nn and nn[:40] in t for nn in notes2): leaks2.append(u)
+    await pg.goto(BASE + 'chapters/ch2/ride.html'); await pg.wait_for_timeout(200)
+    await pg.evaluate("[1,2,3].forEach(t=>RTPStore.setRide(2,t,{score:99,pass:true,perfect:true}))")
+    rides2 = 0; demo_ride = None
+    for tier in [1, 2, 3, 4]:
+        for seed in range(1, 9):
+            await pg.goto(BASE + 'chapters/ch2/ride.html'); await pg.wait_for_timeout(150)
+            ok = await pg.evaluate(f"(()=>{{RTP_RIDE.start({tier},{seed},{{noSplash:true}}); const st=RTP_RIDE.state(); if(!st) return 'locked'; let txt=''; for(let i=0;i<st.n;i++){{txt+=document.body.innerText; RTP_RIDE.solveCurrent(); txt+=document.body.innerText; RTP_RIDE.next();}} return txt}})()")
+            if ok == 'locked': leaks2.append(f'ch2 ride t{tier} s{seed} LOCKED (not checked)'); continue
+            rides2 += 1
+            if re.search(r'heavy', ok, re.I) or any(nn and nn[:40] in ok for nn in notes2): leaks2.append(f'ch2 ride t{tier} s{seed}')
+    ctxd = await b.new_context(viewport={'width': 1180, 'height': 820}, service_workers='block'); await ctxd.add_init_script("sessionStorage.setItem('rtp.mode','demo')")
+    pd = await ctxd.new_page()
+    await pd.goto(BASE + 'chapters/ch2/ride.html'); await pd.wait_for_timeout(300)
+    await pd.evaluate("RTP_RIDE.start(1,3,{noSplash:true})"); await pd.wait_for_timeout(300)
+    btn = pd.locator('[data-demo-solve]')
+    demo_ride = {'button': bool(await btn.count() and await btn.first.is_visible())}
+    if demo_ride['button']:
+        await btn.first.click(); await pd.wait_for_timeout(400)
+        demo_ride['modal'] = (await pd.evaluate("(document.querySelector('.modal')||{}).innerText||''"))[:80].replace('\n', ' ')
+    t = await pd.evaluate("document.body.innerText")
+    if re.search(r'heavy', t, re.I) or any(nn and nn[:40] in t for nn in notes2): leaks2.append('ch2 ride demo')
+    await ctxd.close()
+    out.append(f"CH2 DEMO checkride SHOW ANSWER: {demo_ride}")
+    out.append(f"CH2 HEAVY notes in data: {len(notes2)}; ride runs checked: {rides2}; student/Demo-visible leaks: {leaks2 or 0}")
+    if leaks2: errs.append('ch2 heavy leaks ' + str(leaks2))
+    # ---------------- Chapter III (v1.4) ----------------
+    ch3 = []
+    for n in [1, 2, 3, 4]:
+        await pg.goto(BASE + f'chapters/ch3/f{n}/index.html#story'); await pg.wait_for_timeout(300)
+        k = await pg.evaluate("document.querySelectorAll('.story-nav .dots i').length")
+        for i in range(k - 1): await pg.click('[data-next]')
+        await pg.click('[data-done]'); await pg.wait_for_timeout(250)
+        res = []
+        for m in ['M1', 'M2', 'M3', 'M4']:
+            r_ = await pg.evaluate(f"(()=>{{const t=window.RTP_TOY_PLATEDRIVER; t.mission('{m}'); const x=t.solve(); return x && x.stars}})()")
+            res.append(r_)
+        await pg.evaluate("location.hash='field'"); await pg.wait_for_timeout(300)
+        fs_ = await pg.evaluate(f"window.RTP_SURVEY_III{n}.solve().stars")
+        dn = await pg.evaluate(f"RTPStore.realDone(3,{n})")
+        ch3.append(f"III.{n} toy stars {res} survey {fs_} closed {dn}")
+        if not all(x and x > 0 for x in res) or not fs_ or not dn: errs.append(f'III.{n} demo solve did not pass: {res} {fs_} {dn}')
+    out.append('CH3 FILES ' + ' | '.join(ch3))
+    # Demo SHOW ANSWER / PLUG IN on Chapter III console, survey and checkride; heavyNote never visible
+    notes2 = await pg.evaluate("window.RTP_RIDE_CH3 ? RTP_RIDE_CH3.items.filter(i=>i.heavy).map(i=>i.heavyNote) : null")
+    if notes2 is None:
+        await pg.goto(BASE + 'chapters/ch3/ride.html'); await pg.wait_for_timeout(300)
+        notes2 = await pg.evaluate("window.RTP_RIDE_CH3.items.filter(i=>i.heavy).map(i=>i.heavyNote)")
+    leaks2 = []
+    ctxd = await b.new_context(viewport={'width': 1180, 'height': 820}, service_workers='block'); await ctxd.add_init_script("sessionStorage.setItem('rtp.mode','demo')")
+    pd = await ctxd.new_page(); ed = []; pd.on('pageerror', lambda e: ed.append(str(e)[:150]))
+    demo_res = []
+    for u, tab in [('chapters/ch3/f1/index.html', 'toy'), ('chapters/ch3/f3/index.html', 'toy'), ('chapters/ch3/f1/index.html', 'field'), ('chapters/ch3/f4/index.html', 'field')]:
+        await pd.goto(BASE + u); await pd.evaluate(f"location.hash='{tab}'"); await pd.wait_for_timeout(400)
+        btn = pd.locator('[data-demo-solve]')
+        vis = await btn.count() and await btn.first.is_visible()
+        if vis:
+            await btn.first.click(); await pd.wait_for_timeout(400)
+            plug = pd.locator('.modal [data-plug], .modal button:has-text("PLUG IN")')
+            if await plug.count():
+                await plug.first.click(); await pd.wait_for_timeout(400)
+            txt = await pd.evaluate("(document.querySelector('.modal')||{}).innerText||''")
+            fb_ = await pd.evaluate("([...document.querySelectorAll('.feedback')].filter(e=>e.offsetParent!==null).pop()||{}).textContent||''")
+            demo_res.append(f"{u.split('/')[2]} {tab}: button shown, modal {len(txt)} chars, feedback {fb_[:50]!r}")
+            await pd.keyboard.press('Escape')
+        else:
+            demo_res.append(f"{u.split('/')[2]} {tab}: SHOW ANSWER button missing"); errs.append('demo solve button missing ' + u + '#' + tab)
+    out.append('CH3 DEMO SHOW ANSWER / PLUG IN: ' + ' | '.join(demo_res) + f' errs {ed}')
+    errs.extend(ed)
+    await ctxd.close()
+    for u in CH3_PAGES:
+        await pg.goto(BASE + u); await pg.wait_for_timeout(250)
+        t = await pg.evaluate("document.body.innerText")
+        if re.search(r'heavy', t, re.I) or any(nn and nn[:40] in t for nn in notes2): leaks2.append(u)
+    await pg.goto(BASE + 'chapters/ch3/ride.html'); await pg.wait_for_timeout(200)
+    await pg.evaluate("[1,2,3].forEach(t=>RTPStore.setRide(3,t,{score:99,pass:true,perfect:true}))")
+    rides2 = 0; demo_ride = None
+    for tier in [1, 2, 3, 4]:
+        for seed in range(1, 9):
+            await pg.goto(BASE + 'chapters/ch3/ride.html'); await pg.wait_for_timeout(150)
+            ok = await pg.evaluate(f"(()=>{{RTP_RIDE.start({tier},{seed},{{noSplash:true}}); const st=RTP_RIDE.state(); if(!st) return 'locked'; let txt=''; for(let i=0;i<st.n;i++){{txt+=document.body.innerText; RTP_RIDE.solveCurrent(); txt+=document.body.innerText; RTP_RIDE.next();}} return txt}})()")
+            if ok == 'locked': leaks2.append(f'ch3 ride t{tier} s{seed} LOCKED (not checked)'); continue
+            rides2 += 1
+            if re.search(r'heavy', ok, re.I) or any(nn and nn[:40] in ok for nn in notes2): leaks2.append(f'ch3 ride t{tier} s{seed}')
+    ctxd = await b.new_context(viewport={'width': 1180, 'height': 820}, service_workers='block'); await ctxd.add_init_script("sessionStorage.setItem('rtp.mode','demo')")
+    pd = await ctxd.new_page()
+    await pd.goto(BASE + 'chapters/ch3/ride.html'); await pd.wait_for_timeout(300)
+    await pd.evaluate("RTP_RIDE.start(1,3,{noSplash:true})"); await pd.wait_for_timeout(300)
+    btn = pd.locator('[data-demo-solve]')
+    demo_ride = {'button': bool(await btn.count() and await btn.first.is_visible())}
+    if demo_ride['button']:
+        await btn.first.click(); await pd.wait_for_timeout(400)
+        demo_ride['modal'] = (await pd.evaluate("(document.querySelector('.modal')||{}).innerText||''"))[:80].replace('\n', ' ')
+    t = await pd.evaluate("document.body.innerText")
+    if re.search(r'heavy', t, re.I) or any(nn and nn[:40] in t for nn in notes2): leaks2.append('ch3 ride demo')
+    await ctxd.close()
+    out.append(f"CH3 DEMO checkride SHOW ANSWER: {demo_ride}")
+    out.append(f"CH3 HEAVY notes in data: {len(notes2)}; ride runs checked: {rides2}; student/Demo-visible leaks: {leaks2 or 0}")
+    if leaks2: errs.append('ch3 heavy leaks ' + str(leaks2))
+    # ---------------- Chapter IV (v1.5) ----------------
+    ch4 = []
+    for n in [1, 2, 3, 4]:
+        await pg.goto(BASE + f'chapters/ch4/f{n}/index.html#story'); await pg.wait_for_timeout(300)
+        k = await pg.evaluate("document.querySelectorAll('.story-nav .dots i').length")
+        for i in range(k - 1): await pg.click('[data-next]')
+        await pg.click('[data-done]'); await pg.wait_for_timeout(250)
+        res = []
+        for m in ['M1', 'M2', 'M3', 'M4']:
+            r_ = await pg.evaluate(f"(()=>{{const t=window.RTP_TOY_ENERGY; t.mission('{m}'); const x=t.solve(); return x && x.stars}})()")
+            res.append(r_)
+        await pg.evaluate("location.hash='field'"); await pg.wait_for_timeout(300)
+        fs_ = await pg.evaluate(f"window.RTP_SURVEY_IV{n}.solve().stars")
+        dn = await pg.evaluate(f"RTPStore.realDone(4,{n})")
+        ch4.append(f"IV.{n} toy stars {res} survey {fs_} closed {dn}")
+        if not all(x and x > 0 for x in res) or not fs_ or not dn: errs.append(f'IV.{n} demo solve did not pass: {res} {fs_} {dn}')
+    out.append('CH4 FILES ' + ' | '.join(ch4))
+    # Demo SHOW ANSWER / PLUG IN on Chapter IV console, survey and checkride; heavyNote never visible
+    notes2 = await pg.evaluate("window.RTP_RIDE_CH4 ? RTP_RIDE_CH4.items.filter(i=>i.heavy).map(i=>i.heavyNote) : null")
+    if notes2 is None:
+        await pg.goto(BASE + 'chapters/ch4/ride.html'); await pg.wait_for_timeout(300)
+        notes2 = await pg.evaluate("window.RTP_RIDE_CH4.items.filter(i=>i.heavy).map(i=>i.heavyNote)")
+    leaks2 = []
+    ctxd = await b.new_context(viewport={'width': 1180, 'height': 820}, service_workers='block'); await ctxd.add_init_script("sessionStorage.setItem('rtp.mode','demo')")
+    pd = await ctxd.new_page(); ed = []; pd.on('pageerror', lambda e: ed.append(str(e)[:150]))
+    demo_res = []
+    for u, tab in [('chapters/ch4/f1/index.html', 'toy'), ('chapters/ch4/f3/index.html', 'toy'), ('chapters/ch4/f1/index.html', 'field'), ('chapters/ch4/f4/index.html', 'field')]:
+        await pd.goto(BASE + u); await pd.evaluate(f"location.hash='{tab}'"); await pd.wait_for_timeout(400)
+        btn = pd.locator('[data-demo-solve]')
+        vis = await btn.count() and await btn.first.is_visible()
+        if vis:
+            await btn.first.click(); await pd.wait_for_timeout(400)
+            plug = pd.locator('.modal [data-plug], .modal button:has-text("PLUG IN")')
+            if await plug.count():
+                await plug.first.click(); await pd.wait_for_timeout(400)
+            txt = await pd.evaluate("(document.querySelector('.modal')||{}).innerText||''")
+            fb_ = await pd.evaluate("([...document.querySelectorAll('.feedback')].filter(e=>e.offsetParent!==null).pop()||{}).textContent||''")
+            demo_res.append(f"{u.split('/')[2]} {tab}: button shown, modal {len(txt)} chars, feedback {fb_[:50]!r}")
+            await pd.keyboard.press('Escape')
+        else:
+            demo_res.append(f"{u.split('/')[2]} {tab}: SHOW ANSWER button missing"); errs.append('demo solve button missing ' + u + '#' + tab)
+    out.append('CH4 DEMO SHOW ANSWER / PLUG IN: ' + ' | '.join(demo_res) + f' errs {ed}')
+    errs.extend(ed)
+    await ctxd.close()
+    for u in CH4_PAGES:
+        await pg.goto(BASE + u); await pg.wait_for_timeout(250)
+        t = await pg.evaluate("document.body.innerText")
+        if re.search(r'heavy', t, re.I) or any(nn and nn[:40] in t for nn in notes2): leaks2.append(u)
+    await pg.goto(BASE + 'chapters/ch4/ride.html'); await pg.wait_for_timeout(200)
+    await pg.evaluate("[1,2,3].forEach(t=>RTPStore.setRide(4,t,{score:99,pass:true,perfect:true}))")
+    rides2 = 0; demo_ride = None
+    for tier in [1, 2, 3, 4]:
+        for seed in range(1, 9):
+            await pg.goto(BASE + 'chapters/ch4/ride.html'); await pg.wait_for_timeout(150)
+            ok = await pg.evaluate(f"(()=>{{RTP_RIDE.start({tier},{seed},{{noSplash:true}}); const st=RTP_RIDE.state(); if(!st) return 'locked'; let txt=''; for(let i=0;i<st.n;i++){{txt+=document.body.innerText; RTP_RIDE.solveCurrent(); txt+=document.body.innerText; RTP_RIDE.next();}} return txt}})()")
+            if ok == 'locked': leaks2.append(f'ch4 ride t{tier} s{seed} LOCKED (not checked)'); continue
+            rides2 += 1
+            if re.search(r'heavy', ok, re.I) or any(nn and nn[:40] in ok for nn in notes2): leaks2.append(f'ch4 ride t{tier} s{seed}')
+    ctxd = await b.new_context(viewport={'width': 1180, 'height': 820}, service_workers='block'); await ctxd.add_init_script("sessionStorage.setItem('rtp.mode','demo')")
+    pd = await ctxd.new_page()
+    await pd.goto(BASE + 'chapters/ch4/ride.html'); await pd.wait_for_timeout(300)
+    await pd.evaluate("RTP_RIDE.start(1,3,{noSplash:true})"); await pd.wait_for_timeout(300)
+    btn = pd.locator('[data-demo-solve]')
+    demo_ride = {'button': bool(await btn.count() and await btn.first.is_visible())}
+    if demo_ride['button']:
+        await btn.first.click(); await pd.wait_for_timeout(400)
+        demo_ride['modal'] = (await pd.evaluate("(document.querySelector('.modal')||{}).innerText||''"))[:80].replace('\n', ' ')
+    t = await pd.evaluate("document.body.innerText")
+    if re.search(r'heavy', t, re.I) or any(nn and nn[:40] in t for nn in notes2): leaks2.append('ch4 ride demo')
+    await ctxd.close()
+    out.append(f"CH4 DEMO checkride SHOW ANSWER: {demo_ride}")
+    out.append(f"CH4 HEAVY notes in data: {len(notes2)}; ride runs checked: {rides2}; student/Demo-visible leaks: {leaks2 or 0}")
+    if leaks2: errs.append('ch4 heavy leaks ' + str(leaks2))
+    # ---------------- Chapter V (v1.6) ----------------
+    ch5 = []
+    for n in [1, 2, 3, 4]:
+        await pg.goto(BASE + f'chapters/ch5/f{n}/index.html#story'); await pg.wait_for_timeout(300)
+        k = await pg.evaluate("document.querySelectorAll('.story-nav .dots i').length")
+        for i in range(k - 1): await pg.click('[data-next]')
+        await pg.click('[data-done]'); await pg.wait_for_timeout(250)
+        res = []
+        for m in ['M1', 'M2', 'M3', 'M4']:
+            r_ = await pg.evaluate(f"(()=>{{const t=window.RTP_TOY_THERMOSTAT; t.mission('{m}'); const x=t.solve(); return x && x.stars}})()")
+            res.append(r_)
+        await pg.evaluate("location.hash='field'"); await pg.wait_for_timeout(300)
+        fs_ = await pg.evaluate(f"window.RTP_SURVEY_V{n}.solve().stars")
+        dn = await pg.evaluate(f"RTPStore.realDone(5,{n})")
+        ch5.append(f"V.{n} toy stars {res} survey {fs_} closed {dn}")
+        if not all(x and x > 0 for x in res) or not fs_ or not dn: errs.append(f'V.{n} demo solve did not pass: {res} {fs_} {dn}')
+    out.append('CH5 FILES ' + ' | '.join(ch5))
+    # Demo SHOW ANSWER / PLUG IN on Chapter IV console, survey and checkride; heavyNote never visible
+    notes2 = await pg.evaluate("window.RTP_RIDE_CH5 ? RTP_RIDE_CH5.items.filter(i=>i.heavy).map(i=>i.heavyNote) : null")
+    if notes2 is None:
+        await pg.goto(BASE + 'chapters/ch5/ride.html'); await pg.wait_for_timeout(300)
+        notes2 = await pg.evaluate("window.RTP_RIDE_CH5.items.filter(i=>i.heavy).map(i=>i.heavyNote)")
+    leaks2 = []
+    ctxd = await b.new_context(viewport={'width': 1180, 'height': 820}, service_workers='block'); await ctxd.add_init_script("sessionStorage.setItem('rtp.mode','demo')")
+    pd = await ctxd.new_page(); ed = []; pd.on('pageerror', lambda e: ed.append(str(e)[:150]))
+    demo_res = []
+    for u, tab in [('chapters/ch5/f1/index.html', 'toy'), ('chapters/ch5/f3/index.html', 'toy'), ('chapters/ch5/f1/index.html', 'field'), ('chapters/ch5/f4/index.html', 'field')]:
+        await pd.goto(BASE + u); await pd.evaluate(f"location.hash='{tab}'"); await pd.wait_for_timeout(400)
+        btn = pd.locator('[data-demo-solve]')
+        vis = await btn.count() and await btn.first.is_visible()
+        if vis:
+            await btn.first.click(); await pd.wait_for_timeout(400)
+            plug = pd.locator('.modal [data-plug], .modal button:has-text("PLUG IN")')
+            if await plug.count():
+                await plug.first.click(); await pd.wait_for_timeout(400)
+            txt = await pd.evaluate("(document.querySelector('.modal')||{}).innerText||''")
+            fb_ = await pd.evaluate("([...document.querySelectorAll('.feedback')].filter(e=>e.offsetParent!==null).pop()||{}).textContent||''")
+            demo_res.append(f"{u.split('/')[2]} {tab}: button shown, modal {len(txt)} chars, feedback {fb_[:50]!r}")
+            await pd.keyboard.press('Escape')
+        else:
+            demo_res.append(f"{u.split('/')[2]} {tab}: SHOW ANSWER button missing"); errs.append('demo solve button missing ' + u + '#' + tab)
+    out.append('CH5 DEMO SHOW ANSWER / PLUG IN: ' + ' | '.join(demo_res) + f' errs {ed}')
+    errs.extend(ed)
+    await ctxd.close()
+    for u in CH5_PAGES:
+        await pg.goto(BASE + u); await pg.wait_for_timeout(250)
+        t = await pg.evaluate("document.body.innerText")
+        if re.search(r'heavy', t, re.I) or any(nn and nn[:40] in t for nn in notes2): leaks2.append(u)
+    await pg.goto(BASE + 'chapters/ch5/ride.html'); await pg.wait_for_timeout(200)
+    await pg.evaluate("[1,2,3].forEach(t=>RTPStore.setRide(5,t,{score:99,pass:true,perfect:true}))")
+    rides2 = 0; demo_ride = None
+    for tier in [1, 2, 3, 4]:
+        for seed in range(1, 9):
+            await pg.goto(BASE + 'chapters/ch5/ride.html'); await pg.wait_for_timeout(150)
+            ok = await pg.evaluate(f"(()=>{{RTP_RIDE.start({tier},{seed},{{noSplash:true}}); const st=RTP_RIDE.state(); if(!st) return 'locked'; let txt=''; for(let i=0;i<st.n;i++){{txt+=document.body.innerText; RTP_RIDE.solveCurrent(); txt+=document.body.innerText; RTP_RIDE.next();}} return txt}})()")
+            if ok == 'locked': leaks2.append(f'ch5 ride t{tier} s{seed} LOCKED (not checked)'); continue
+            rides2 += 1
+            if re.search(r'heavy', ok, re.I) or any(nn and nn[:40] in ok for nn in notes2): leaks2.append(f'ch5 ride t{tier} s{seed}')
+    ctxd = await b.new_context(viewport={'width': 1180, 'height': 820}, service_workers='block'); await ctxd.add_init_script("sessionStorage.setItem('rtp.mode','demo')")
+    pd = await ctxd.new_page()
+    await pd.goto(BASE + 'chapters/ch5/ride.html'); await pd.wait_for_timeout(300)
+    await pd.evaluate("RTP_RIDE.start(1,3,{noSplash:true})"); await pd.wait_for_timeout(300)
+    btn = pd.locator('[data-demo-solve]')
+    demo_ride = {'button': bool(await btn.count() and await btn.first.is_visible())}
+    if demo_ride['button']:
+        await btn.first.click(); await pd.wait_for_timeout(400)
+        demo_ride['modal'] = (await pd.evaluate("(document.querySelector('.modal')||{}).innerText||''"))[:80].replace('\n', ' ')
+    t = await pd.evaluate("document.body.innerText")
+    if re.search(r'heavy', t, re.I) or any(nn and nn[:40] in t for nn in notes2): leaks2.append('ch5 ride demo')
+    await ctxd.close()
+    out.append(f"CH5 DEMO checkride SHOW ANSWER: {demo_ride}")
+    out.append(f"CH5 HEAVY notes in data: {len(notes2)}; ride runs checked: {rides2}; student/Demo-visible leaks: {leaks2 or 0}")
+    if leaks2: errs.append('ch5 heavy leaks ' + str(leaks2))
     out.append(f"FLOW page errors: {errs}")
     await ctx.close(); return out
 async def offline(b):
     out=[]; ctx=await b.new_context(viewport={'width':1180,'height':820}); pg=await ctx.new_page(); errs=[]
     extreq=set(); pg.on('request', lambda r: extreq.add(r.url) if ext(r.url) else None)
     pg.on('pageerror', lambda e: errs.append(str(e)[:150]))
-    await pg.goto(BASE+'sw.js'); await pg.evaluate("Promise.all([caches.open('rtp-v1').then(c=>c.put('/old.txt', new Response('old'))),caches.open('rtp-v1.1').then(c=>c.put('/old2.txt', new Response('old')))])")
+    await pg.goto(BASE+'sw.js'); await pg.evaluate("Promise.all([caches.open('rtp-v1').then(c=>c.put('/old.txt', new Response('old'))),caches.open('rtp-v1.1').then(c=>c.put('/old2.txt', new Response('old'))),caches.open('rtp-v1.1.1').then(c=>c.put('/old3.txt', new Response('old')))])")
     await pg.goto(BASE+'index.html'); 
     await pg.evaluate("navigator.serviceWorker.ready.then(()=>true)")
     await pg.wait_for_timeout(2500)
-    info=await pg.evaluate("""async()=>{const ks=await caches.keys(); const c=await caches.open('rtp-v1.1.1'); const n=(await c.keys()).length; return {keys:ks,n, ctrl:!!navigator.serviceWorker.controller}}""")
+    info=await pg.evaluate("async()=>{const ks=await caches.keys(); const c=await caches.open('%s'); const n=(await c.keys()).length; return {keys:ks,n, ctrl:!!navigator.serviceWorker.controller}}" % CACHE_NAME)
     if not info['ctrl']:
         await pg.reload(); await pg.wait_for_timeout(800)
         info['ctrl_after_reload']=await pg.evaluate("!!navigator.serviceWorker.controller")
     pre=await pg.evaluate("fetch('sw.js').then(r=>r.text())")
     PRE=re.findall(r'"([^"]+)"', pre.split('const PRE = [')[1].split('];')[0])
-    missing=await pg.evaluate("""async(P)=>{const c=await caches.open('rtp-v1.1.1'); const m=[]; for(const u of P){ if(!(await c.match(new URL(u,location.href).href,{ignoreSearch:true}))) m.push(u);} return m}""", PRE)
-    out.append(f"OLD CACHES rtp-v1 and rtp-v1.1 deleted on activate: {'rtp-v1' not in info['keys'] and 'rtp-v1.1' not in info['keys']} (keys {info['keys']})")
+    missing=await pg.evaluate("""async(P)=>{const c=await caches.open('%s'); const m=[]; for(const u of P){ if(!(await c.match(new URL(u,location.href).href,{ignoreSearch:true}))) m.push(u);} return m}""".replace('%s', CACHE_NAME), PRE)
+    out.append(f"OLD CACHES rtp-v1, rtp-v1.1 and rtp-v1.1.1 deleted on activate: {'rtp-v1' not in info['keys'] and 'rtp-v1.1' not in info['keys'] and 'rtp-v1.1.1' not in info['keys']} (keys {info['keys']})")
     out.append(f"SW caches {info}; precache list {len(PRE)} entries; missing from cache: {missing}")
     await ctx.set_offline(True)
     fails=[]; nsw=0; ntot=0
@@ -247,21 +590,89 @@ async def demopass(b):
     for n,ok,info in res: out.append(f"  {'PASS' if ok else 'FAIL'} {n} ({info})")
     out.insert(0, f"DEMO PASSCODE CHECK: {sum(1 for r in res if r[1])}/{len(res)} passed")
     return out
+
+FONT_JS=r"""()=>{const out=[];const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){
+ const t=n.textContent.replace(/[\u200b\s]/g,''); if(!t) continue; const e=n.parentElement; if(!e||['SCRIPT','STYLE','NOSCRIPT'].includes(e.tagName)) continue;
+ if(e.closest('.katex-mathml')) continue; const cs=getComputedStyle(e); if(cs.display==='none'||cs.visibility==='hidden') continue;
+ if(e.closest('[hidden]')) continue; const rg=document.createRange(); rg.selectNodeContents(n); const r=rg.getBoundingClientRect(); if(r.width<1||r.height<1) continue;
+ let hid=false; for(let x=e;x;x=x.parentElement){const c=getComputedStyle(x); if(c.display==='none'||c.visibility==='hidden'||parseFloat(c.opacity)===0){hid=true;break;}} if(hid) continue;
+ const fs=parseFloat(cs.fontSize); if(fs<15.99) out.push([Math.round(fs*10)/10, e.tagName+'.'+String(e.className&&e.className.baseVal!==undefined?e.className.baseVal:e.className||''), n.textContent.trim().slice(0,24)]);}
+ return out;}"""
+WORDS_JS="""()=>{const t=document.body.innerText+' '+[...document.querySelectorAll('[aria-label],[title],[alt],[placeholder]')].map(e=>['aria-label','title','alt','placeholder'].map(a=>e.getAttribute(a)||'').join(' ')).join(' ');
+ const bad=[]; const re=/avram|lesson|teaching|teacher|course|student|quiz|homework|classroom|grading/ig; let m; while((m=re.exec(t))) bad.push(t.slice(Math.max(0,m.index-30), m.index+30).split(String.fromCharCode(10)).join(' ')); return bad;}"""
+EXTRA_PAGES=['chapters/ch1/f1/index.html#story','chapters/ch1/f2/index.html#story','chapters/ch1/f3/index.html#story','chapters/ch1/f4/index.html#story']
+async def ui_checks(b):
+    out=[]; fails=0; loads=0; minfs=99; small_total=0; word_total=0; land_hidden=True
+    for mode in ['', 'demo', 'prof']:
+        for w,h in [(1180,820),(1024,768),(1440,900),(1024,690),(1180,740),(768,1024)]:
+            ctx=await b.new_context(viewport={'width':w,'height':h}, service_workers='block', has_touch=(w==768))
+            if mode: await ctx.add_init_script("try{sessionStorage.setItem('rtp.mode','%s')}catch(e){}"%mode)
+            pg=await ctx.new_page(); errs=[]
+            pg.on('pageerror', lambda e: errs.append(str(e)[:150]))
+            views=list(PAGES)
+            for u in views:
+                await pg.goto(BASE+u); await pg.wait_for_timeout(350); loads+=1
+                if h>w:
+                    # portrait viewports show the ROTATE TO LANDSCAPE overlay intentionally on top
+                    rp=await pg.evaluate(ROTATE_JS)
+                    if not rp['ok']: fails+=1; out.append(f"  ROTATE PROMPT missing {w}x{h} {u}")
+                    fs=await pg.evaluate(FONT_JS); wd=await pg.evaluate(WORDS_JS)
+                    for x in fs:
+                        small_total+=1; fails+=1; out.append(f"  SMALL FONT {w}x{h} {mode or 'student'} {u}: {x}")
+                    for x in wd:
+                        word_total+=1; fails+=1; out.append(f"  BANNED WORD {w}x{h} {mode or 'student'} {u}: {x!r}")
+                    continue
+                # landscape: story panels walk every step
+                steps=1
+                if '#story' in u: steps=await pg.evaluate(STORY_LEN%u.split('/f')[1][0])
+                for k in range(steps):
+                    fs=await pg.evaluate(FONT_JS); wd=await pg.evaluate(WORDS_JS)
+                    for x in fs:
+                        small_total+=1; fails+=1; out.append(f"  SMALL FONT {w}x{h} {mode or 'student'} {u} step {k+1}: {x}")
+                    for x in wd:
+                        word_total+=1; fails+=1; out.append(f"  BANNED WORD {w}x{h} {mode or 'student'} {u} step {k+1}: {x!r}")
+                    vis=await pg.evaluate("(()=>{const r=document.querySelector('.rotate');return r?getComputedStyle(r).display!=='none':false})()")
+                    if vis: land_hidden=False; fails+=1; out.append(f"  ROTATE PROMPT visible in landscape {w}x{h} {u}")
+                    if k<steps-1:
+                        await pg.click('[data-next]'); await pg.wait_for_timeout(60)
+                # overlays: notes, save/restore, demo prompt
+                if u=='index.html':
+                    for sel in ['[data-notes]', '[data-save]', '[data-demo-btn]']:
+                        if mode and sel=='[data-demo-btn]': continue
+                        try:
+                            await pg.click(sel); await pg.wait_for_timeout(300); loads+=1
+                            fs=await pg.evaluate(FONT_JS); wd=await pg.evaluate(WORDS_JS)
+                            for x in fs: small_total+=1; fails+=1; out.append(f"  SMALL FONT {w}x{h} {mode or 'student'} {u} {sel}: {x}")
+                            for x in wd: word_total+=1; fails+=1; out.append(f"  BANNED WORD {w}x{h} {mode or 'student'} {u} {sel}: {x!r}")
+                            await pg.keyboard.press('Escape'); await pg.wait_for_timeout(150)
+                            if await pg.query_selector('.modal-back'): await pg.evaluate("document.querySelectorAll('.modal-back').forEach(m=>m.remove())")
+                        except Exception as ex:
+                            fails+=1; out.append(f"  overlay {sel} error {str(ex)[:100]}")
+            if errs: fails+=1; out.append(f"  page errors {w}x{h} {mode or 'student'}: {errs[:3]}")
+            await ctx.close()
+    out.insert(0, f"UI CHECKS (min 16px font on every visible text incl. KaTeX glyphs, no Avram/school words, portrait rotate prompt): {loads} loads, failures {fails}; small-font hits {small_total}; banned-word hits {word_total}; rotate prompt hidden in landscape: {land_hidden}")
+    return out, fails
 async def main():
+    global rc
+    rc=0
     which=sys.argv[1:] or ['sweep','flows','offline']
     async with async_playwright() as p:
         b=await p.chromium.launch()
         if 'sweep' in which:
             i1,e1,l1=await sweep(b,'',PAGES,True)
-            i2,e2,l2=await sweep(b,'prof',['index.html','admin/index.html','chapters/ch1/f3/index.html#toy','chapters/ch1/ride.html','deck/index.html'],True)
-            i3,e3,l3=await sweep(b,'demo',['index.html','chapters/ch1/index.html','chapters/ch1/ride.html'],False)
-            print(f"SWEEP page loads: {l1+l2+l3} ({len(PAGES)} student pages + 5 prof + 3 demo, x4 viewports)")
+            i2,e2,l2=await sweep(b,'prof',['index.html','admin/index.html','chapters/ch1/f3/index.html#toy','chapters/ch1/ride.html','deck/index.html','chapters/ch2/f2/index.html#toy','chapters/ch2/f1/index.html#field','chapters/ch2/ride.html','chapters/ch3/f2/index.html#toy','chapters/ch3/f1/index.html#field','chapters/ch3/ride.html','chapters/ch4/f2/index.html#toy','chapters/ch4/f4/index.html#field','chapters/ch4/ride.html','chapters/ch5/f2/index.html#toy','chapters/ch5/f4/index.html#field','chapters/ch5/ride.html'],True)
+            i3,e3,l3=await sweep(b,'demo',['index.html','chapters/ch1/index.html','chapters/ch1/ride.html','chapters/ch2/index.html','chapters/ch2/f3/index.html#toy','chapters/ch2/ride.html','chapters/ch3/index.html','chapters/ch3/f1/index.html#field','chapters/ch3/ride.html','chapters/ch4/index.html','chapters/ch4/f1/index.html#toy','chapters/ch4/f4/index.html#field','chapters/ch4/ride.html','chapters/ch5/index.html','chapters/ch5/f1/index.html#toy','chapters/ch5/f4/index.html#field','chapters/ch5/ride.html'],False)
+            print(f"SWEEP page loads: {l1+l2+l3} ({len(PAGES)} student pages incl. Chapters II, III, IV and V + 14 prof + 13 demo, x4 viewports)")
             print("SWEEP issues:", len(i1+i2+i3)); [print('  '+x) for x in (i1+i2+i3)]
             print("SWEEP external requests:", sorted(e1|e2|e3) or 0)
         if 'storyfit' in which:
             print('STORYFIT (header, tab row, art bottom edge, every dialogue line, prev/next, counter all inside the viewport; no page scroll):')
             for mode in ['','prof']:
                 for x in await storyfit(b, VPS+RED, mode): print(x)
+        if 'uichecks' in which:
+            o,f=await ui_checks(b)
+            for x in o: print(x)
+            if f: rc=1
         if 'demopass' in which:
             for x in await demopass(b): print(x)
         if 'flows' in which:
@@ -269,4 +680,5 @@ async def main():
         if 'offline' in which:
             for x in await offline(b): print(x)
         await b.close()
+    sys.exit(rc)
 asyncio.run(main())

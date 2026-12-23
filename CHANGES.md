@@ -1,5 +1,52 @@
 # CHANGES
 
+## v1.6: Chapter V · The Thermostat (published live), Wed Dec 23, 2026 (America/New_York)
+- Added Chapter V *The Thermostat* (carbon-silicate cycle, Hub gauge 5): files V.1 *The Faint Young Sun*, V.2 *Rocks That Breathe In*, V.3 *The Slow Loop*, V.4 *Closing the Faint Sun Case* (`chapters/ch5/`), each with briefing story, console, manual, survey and firmware tabs.
+- Added the THERMOSTAT console toy (`chapters/ch5/thermostat.js`, model `assets/js/ch5lib.js`) with four modes (Faint Sun, Weathering, Slow Loop, Feedback), volcanism, land-area and continent-position controls, a 4-billion-year temperature chart with the liquid band, M1 to M3 + M4 BONUS, BREAK ONE RULE: STOP PLATE TECTONICS, and STORM MODE (land at the poles).
+- Added four Chapter V Field Surveys (`chapters/ch5/surveys.js`: *The Dim Sun Test*, *Weathering Budget*, *One Lap of the Loop*, *Diagnose a Hothouse*), the Chapter V ROX ASKS checkride (30 items, 4 tiers), 23 Chapter V PLANET MANUAL cards (`assets/js/deck-data-ch5.js`), 6 FIELD NOTES and 3 CORE SAMPLES records (`assets/js/ch5-extras.js`), and Chapter V art (`assets/art/ch5/`).
+- Fixed the chapter list bottom board to name the current chapter; moved the THERMOSTAT liquid-band label clear of the temperature trace.
+- Extended the answer gate (`tests/answer-keys/ch5.json`, `tests/dump_ch5.cjs`) and the Playwright/flow gates to cover Chapter V.
+- Bumped build label to `build v1.6`; regenerated `sw.js` as `rtp-v1.6` (306 precached entries).
+- As-built records for Alex's review: `docs/plans/ch5-script.md`, `docs/plans/ch5-checkride-plan.md`.
+
+## v1.5: Chapter IV · The Blanket (published live), Wed Dec 23, 2026 (America/New_York)
+- Added Chapter IV *The Blanket* (atmosphere & radiation balance, Hub gauge 4): files IV.1 *Why Isn't Earth Minus 18?*, IV.2 *Foote's Jars*, IV.3 *Tyndall's Tube*, IV.4 *Hell and the Deep Freeze* (`chapters/ch4/`), each with briefing story, console, manual, survey and firmware tabs.
+- Added the ENERGY BALANCE console toy (`chapters/ch4/energybalance.js`, model `assets/js/ch4lib.js`) with four modes (Balance, Jars, Tube, Three Worlds), Venus / Earth / Mars, albedo and greenhouse-strength sliders, M1 to M3 + M4 BONUS (STORM MODE runaway on IV.3 and IV.4), and BREAK ONE RULE: TRANSPARENT TO INFRARED.
+- Added four Chapter IV Field Surveys (`chapters/ch4/surveys.js`: *Balance the Budget*, *Read Foote's Jars*, *Read Tyndall's Tube*, *Mystery Planet*), the Chapter IV ROX ASKS checkride (30 items, 4 tiers), 23 Chapter IV PLANET MANUAL cards (`assets/js/deck-data-ch4.js`), 6 FIELD NOTES and 3 CORE SAMPLES records (`assets/js/ch4-extras.js`), and Chapter IV art (`assets/art/ch4/`).
+- Extended the answer gate (`tests/answer-keys/ch4.json`, `tests/dump_ch4.cjs`) and the Playwright/flow gates to cover Chapter IV.
+- Bumped build label to `build v1.5`; regenerated `sw.js` as `rtp-v1.5` (269 precached entries).
+- All gates passed (answers 555/555; sweep 452 loads, 0 issues; storyfit 111 steps, 0 failures; uichecks 1583 loads, 0 failures; demopass 5/5; flows, offline 86/86, smoke, flow, greps all exit 0).
+- As-built records for Alex's review: `docs/plans/ch4-script.md`, `docs/plans/ch4-checkride-plan.md`.
+
+## v1.4: Chapter III · Moving Plates (published live), Wed Dec 23, 2026 (America/New_York)
+- Added Chapter III *Moving Plates* (plate tectonics, Hub gauge 3): files III.1 *The Puzzle That Fit Too Well*, III.2 *Mapping the Dark Floor*, III.3 *Stripes on the Seafloor*, III.4 *Where Plates Go to Die* (`chapters/ch3/`), each with briefing story, console, manual, survey and firmware tabs.
+- Added the PLATE DRIVER console toy (`chapters/ch3/platedriver.js`, model `assets/js/ch3lib.js`) with four modes (Drift, Rift, Stripes, Subduction), M1 to M3 + M4 STORM MODE BONUS, and BREAK ONE RULE: LOCK THE PLATES.
+- Added four Chapter III Field Surveys (`chapters/ch3/surveys.js`: *Rebuild Pangaea*, *Read the Echo*, *Measure the Stripes*, *Trace the Slab*), the Chapter III ROX ASKS checkride (30 items, 4 tiers), Chapter III PLANET MANUAL cards (`assets/js/deck-data-ch3.js`), FIELD NOTES and CORE SAMPLES records (`assets/js/ch3-extras.js`), and Chapter III art (`assets/art/ch3/`).
+- Extended the answer gate (`tests/answer-keys/ch3.json`, `tests/dump_ch3.cjs`) and the Playwright/flow gates to cover Chapter III.
+- Visual polish after the first green run: PLATE DRIVER map, *Rebuild Pangaea* map and `rtp.css` clipping fixes.
+- Bumped build label to `build v1.4`; regenerated `sw.js` as `rtp-v1.4` (232 precached entries).
+- All gates re-run after the polish pass and passed (answers 458/458; sweep 340 loads, 0 issues; storyfit 87 steps, 0 failures; uichecks 1205 loads, 0 failures; demopass 5/5; flows, offline 65/65, smoke, flow, greps all exit 0).
+- As-built records for Alex's review: `docs/plans/ch3-script.md`, `docs/plans/ch3-checkride-plan.md`.
+
+## v1.3: Chapter II · The Engine Room (published live), Wed Dec 23, 2026 (America/New_York)
+- Added Chapter II *The Engine Room* (core & dynamo, Hub gauge 2): files II.1 *Listening Through the Planet*, II.2 *The Self-Winding Dynamo*, II.3 *Flipped Compass*, II.4 *What Happened to Mars?* (`chapters/ch2/`), each with briefing story, console, manual, survey and firmware tabs.
+- Added the DYNAMO console toy (`chapters/ch2/dynamo.js`, model `assets/js/ch2lib.js`) with four modes, M1 to M3 + M4 BONUS, FREEZE THE CORE, the EARTH / MARS planet toggle (II.4) and BOOST (II.3).
+- Added four Chapter II Field Surveys (`chapters/ch2/surveys.js`), the Chapter II ROX ASKS checkride (30 items, 4 tiers), Chapter II PLANET MANUAL cards (`assets/js/deck-data-ch2.js`), FIELD NOTES and CORE SAMPLES records (`assets/js/ch2-extras.js`), and Chapter II art (`assets/art/ch2/`).
+- Generalized Chapter I seams for multi-chapter play; extended the answer gate (`tests/answer-keys/ch2.json`, `tests/dump_ch2.cjs`) and the Playwright/flow gates to cover Chapter II.
+- Raised Chapter II Field Survey subscripts to the 16 px floor (126 small-font hits cleared).
+- Bumped build label to `build v1.3`; regenerated `sw.js` as `rtp-v1.3` (187 precached entries).
+- All gates passed (answers 361/361; sweep 236 loads, 0 issues; storyfit, uichecks, demopass 5/5, flows, offline 45/45, smoke, flow, greps all exit 0).
+- As-built records for Alex's review: `docs/plans/ch2-script.md`, `docs/plans/ch2-checkride-plan.md`.
+
+## v1.2: Deep Time Control UI rebuild (published live with v1.6), Wed Dec 23, 2026 (America/New_York)
+- Rebuilt the UI in the Deep Time Control navy palette: shared 64 px top bar (`BACK` session trail + `CONTROL`) and bottom instructions board, vendored OFL fonts (`assets/fonts/`), orbital Earth telemetry canvas (`assets/js/globe.js`), `AVI'S FIELD NOTES` logbook (`assets/js/notes.js`), and `BRIEFING / CONSOLE / MANUAL / SURVEY / FIRMWARE` tabs.
+- Added global learner-name substitution (`RTP_LEARNER` / `RTPStore.setLearner()`, default `"Avi"`); `localStorage` save key `rtp.v1` unchanged.
+- Added landscape-first layout with in-world `ROTATE TO LANDSCAPE` prompt on portrait viewports, enforced 16 px minimum font across all visible text (including KaTeX glyphs), removed school words and hardcoded "Avram" from player-facing copy, and skipped audio for now.
+- Added tappable inline units (`<abbr class="unit-tap">`) opening an in-world Unit Glossary modal with exact SI casing.
+- Extended Demo/Professor `SHOW ANSWER / PLUG IN` helper to Checkride (`ride.js`, `ride.html`, `prof-answers.js`), matching Console and Field Survey, with zero `heavyNote` leaks.
+- Added `uichecks` to `tests/qa_m1.py` (16 px font floor, zero school words / "Avram", portrait rotate prompt) and regenerated `sw.js` as `rtp-v1.2` (142 precached entries; `refs/` excluded).
+- Updated `handover/WORKFLOW-RULES.md` with Alex's Dec 22–23, 2026 overrides.
+
 ## Handover (docs and tools only), Sun Dec 13, 2026 (America/New_York)
 No site file changed: the live build stays `v1.1.1` (cache `rtp-v1.1.1`). Added a zero-start handover so a bot on another account can continue from the repo alone:
 - `README-FIRST.md` (first file to read, with the boxed WORKFLOW RULES), `handover/WORKFLOW-RULES.md` (23 numbered standing rules, mirrored in `OWNER-RULES-LEDGER.md` at the root and in `docs/`), `handover/ONBOARDING-PROMPT.md`, `handover/CHARACTER-BIBLE.md`, `handover/ART-PIPELINE.md`, `handover/skills/` (kids-character-kit, alex-mentor-voice, sanitized).

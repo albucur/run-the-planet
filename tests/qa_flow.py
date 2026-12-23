@@ -52,6 +52,126 @@ async def main():
         print('hub after', await pg.evaluate("document.querySelector('[data-gauge=\"1\"]').textContent"))
         await pg.goto(BASE+'archive/index.html'); await pg.wait_for_timeout(200)
         print('archive open', await pg.evaluate("document.querySelectorAll('a.acard').length"), 'sealed', await pg.evaluate("document.querySelectorAll('.acard.sealed').length"))
+        # Chapter II (v1.3): briefing -> console missions -> Field Survey for every file, then ROX ASKS
+        for n in [1,2,3,4]:
+            await pg.goto(BASE+f'chapters/ch2/f{n}/index.html#story'); await pg.wait_for_timeout(300)
+            cnt=await pg.evaluate("document.querySelectorAll('.story-nav .dots i').length")
+            for i in range(cnt-1): await pg.click('[data-next]')
+            await pg.click('[data-done]'); await pg.wait_for_timeout(200)
+            tab=await pg.evaluate("RTPLesson.current()")
+            res=[]
+            for m in ['M1','M2','M3','M4']:
+                r=await pg.evaluate(f"(()=>{{const t=window.RTP_TOY_DYNAMO; t.mission('{m}'); const x=t.solve(); return JSON.stringify(x)}})()")
+                res.append(r[:60])
+            await pg.evaluate("location.hash='field'"); await pg.wait_for_timeout(300)
+            fr=await pg.evaluate(f"JSON.stringify(window.RTP_SURVEY_II{n}.solve())")
+            st=await pg.evaluate(f"JSON.stringify({{done:RTPStore.realDone(2,{n}), need:RTPStore.need(2,{n})}})")
+            print(f'II.{n}', 'after story tab=',tab, 'toy', res, 'field', fr, st)
+        await pg.goto(BASE+'chapters/ch2/ride.html'); await pg.wait_for_timeout(300)
+        bad=await pg.evaluate("(()=>{let bad=0;for(let s=1;s<=300;s++){for(let t=1;t<=4;t++){const d=RTP_RIDE.draw(t,s);const N=d.filter(x=>x.nc==='N').length,C=d.length-N,A=d.filter(x=>x.fmt==='argue').length; if(t<4?(N<1||C<1):A<1) bad++;}}return bad})()")
+        print('II guard violations over 300 seeds x4 tiers:', bad)
+        for t in [1,2,3,4]:
+            for seed in [11,12,13]:
+                await pg.evaluate(f"RTP_RIDE.start({t},{seed},{{noSplash:true}})")
+                st=await pg.evaluate("RTP_RIDE.state()")
+                if st is None: print('II tier',t,'locked'); break
+                for i in range(st['n']):
+                    await pg.evaluate("RTP_RIDE.solveCurrent()"); await pg.evaluate("RTP_RIDE.next()")
+                st=await pg.evaluate("RTP_RIDE.state()")
+                print('II tier',t,'seed',seed,st['ids'],[round(c,2) for c in st['credits']],st['result'])
+        print('II certified', await pg.evaluate("RTPStore.certified(2)"))
+        await pg.goto(BASE+'archive/index.html'); await pg.wait_for_timeout(200)
+        print('archive after ch2 open', await pg.evaluate("document.querySelectorAll('a.acard').length"), 'sealed', await pg.evaluate("document.querySelectorAll('.acard.sealed').length"))
+        # Chapter III (v1.4): briefing -> console missions -> Field Survey for every file, then ROX ASKS
+        for n in [1,2,3,4]:
+            await pg.goto(BASE+f'chapters/ch3/f{n}/index.html#story'); await pg.wait_for_timeout(300)
+            cnt=await pg.evaluate("document.querySelectorAll('.story-nav .dots i').length")
+            for i in range(cnt-1): await pg.click('[data-next]')
+            await pg.click('[data-done]'); await pg.wait_for_timeout(200)
+            tab=await pg.evaluate("RTPLesson.current()")
+            res=[]
+            for m in ['M1','M2','M3','M4']:
+                r=await pg.evaluate(f"(()=>{{const t=window.RTP_TOY_PLATEDRIVER; t.mission('{m}'); const x=t.solve(); return JSON.stringify(x)}})()")
+                res.append(r[:60])
+            await pg.evaluate("location.hash='field'"); await pg.wait_for_timeout(300)
+            fr=await pg.evaluate(f"JSON.stringify(window.RTP_SURVEY_III{n}.solve())")
+            st=await pg.evaluate(f"JSON.stringify({{done:RTPStore.realDone(3,{n}), need:RTPStore.need(3,{n})}})")
+            print(f'III.{n}', 'after story tab=',tab, 'toy', res, 'field', fr, st)
+        await pg.goto(BASE+'chapters/ch3/ride.html'); await pg.wait_for_timeout(300)
+        bad=await pg.evaluate("(()=>{let bad=0;for(let s=1;s<=300;s++){for(let t=1;t<=4;t++){const d=RTP_RIDE.draw(t,s);const N=d.filter(x=>x.nc==='N').length,C=d.length-N,A=d.filter(x=>x.fmt==='argue').length; if(t<4?(N<1||C<1):A<1) bad++;}}return bad})()")
+        print('III guard violations over 300 seeds x4 tiers:', bad)
+        for t in [1,2,3,4]:
+            for seed in [11,12,13]:
+                await pg.evaluate(f"RTP_RIDE.start({t},{seed},{{noSplash:true}})")
+                st=await pg.evaluate("RTP_RIDE.state()")
+                if st is None: print('III tier',t,'locked'); break
+                for i in range(st['n']):
+                    await pg.evaluate("RTP_RIDE.solveCurrent()"); await pg.evaluate("RTP_RIDE.next()")
+                st=await pg.evaluate("RTP_RIDE.state()")
+                print('III tier',t,'seed',seed,st['ids'],[round(c,2) for c in st['credits']],st['result'])
+        print('III certified', await pg.evaluate("RTPStore.certified(3)"))
+        await pg.goto(BASE+'archive/index.html'); await pg.wait_for_timeout(200)
+        print('archive after ch3 open', await pg.evaluate("document.querySelectorAll('a.acard').length"), 'sealed', await pg.evaluate("document.querySelectorAll('.acard.sealed').length"))
+        # Chapter IV (v1.5): briefing -> console missions -> Field Survey for every file, then ROX ASKS
+        for n in [1,2,3,4]:
+            await pg.goto(BASE+f'chapters/ch4/f{n}/index.html#story'); await pg.wait_for_timeout(300)
+            cnt=await pg.evaluate("document.querySelectorAll('.story-nav .dots i').length")
+            for i in range(cnt-1): await pg.click('[data-next]')
+            await pg.click('[data-done]'); await pg.wait_for_timeout(200)
+            tab=await pg.evaluate("RTPLesson.current()")
+            res=[]
+            for m in ['M1','M2','M3','M4']:
+                r=await pg.evaluate(f"(()=>{{const t=window.RTP_TOY_ENERGY; t.mission('{m}'); const x=t.solve(); return JSON.stringify(x)}})()")
+                res.append(r[:60])
+            await pg.evaluate("location.hash='field'"); await pg.wait_for_timeout(300)
+            fr=await pg.evaluate(f"JSON.stringify(window.RTP_SURVEY_IV{n}.solve())")
+            st=await pg.evaluate(f"JSON.stringify({{done:RTPStore.realDone(4,{n}), need:RTPStore.need(3,{n})}})")
+            print(f'IV.{n}', 'after story tab=',tab, 'toy', res, 'field', fr, st)
+        await pg.goto(BASE+'chapters/ch4/ride.html'); await pg.wait_for_timeout(300)
+        bad=await pg.evaluate("(()=>{let bad=0;for(let s=1;s<=300;s++){for(let t=1;t<=4;t++){const d=RTP_RIDE.draw(t,s);const N=d.filter(x=>x.nc==='N').length,C=d.length-N,A=d.filter(x=>x.fmt==='argue').length; if(t<4?(N<1||C<1):A<1) bad++;}}return bad})()")
+        print('IV guard violations over 300 seeds x4 tiers:', bad)
+        for t in [1,2,3,4]:
+            for seed in [11,12,13]:
+                await pg.evaluate(f"RTP_RIDE.start({t},{seed},{{noSplash:true}})")
+                st=await pg.evaluate("RTP_RIDE.state()")
+                if st is None: print('IV tier',t,'locked'); break
+                for i in range(st['n']):
+                    await pg.evaluate("RTP_RIDE.solveCurrent()"); await pg.evaluate("RTP_RIDE.next()")
+                st=await pg.evaluate("RTP_RIDE.state()")
+                print('IV tier',t,'seed',seed,st['ids'],[round(c,2) for c in st['credits']],st['result'])
+        print('IV certified', await pg.evaluate("RTPStore.certified(4)"))
+        await pg.goto(BASE+'archive/index.html'); await pg.wait_for_timeout(200)
+        print('archive after ch4 open', await pg.evaluate("document.querySelectorAll('a.acard').length"), 'sealed', await pg.evaluate("document.querySelectorAll('.acard.sealed').length"))
+        # Chapter V (v1.6): briefing -> console missions -> Field Survey for every file, then ROX ASKS
+        for n in [1,2,3,4]:
+            await pg.goto(BASE+f'chapters/ch5/f{n}/index.html#story'); await pg.wait_for_timeout(300)
+            cnt=await pg.evaluate("document.querySelectorAll('.story-nav .dots i').length")
+            for i in range(cnt-1): await pg.click('[data-next]')
+            await pg.click('[data-done]'); await pg.wait_for_timeout(200)
+            tab=await pg.evaluate("RTPLesson.current()")
+            res=[]
+            for m in ['M1','M2','M3','M4']:
+                r=await pg.evaluate(f"(()=>{{const t=window.RTP_TOY_THERMOSTAT; t.mission('{m}'); const x=t.solve(); return JSON.stringify(x)}})()")
+                res.append(r[:60])
+            await pg.evaluate("location.hash='field'"); await pg.wait_for_timeout(300)
+            fr=await pg.evaluate(f"JSON.stringify(window.RTP_SURVEY_V{n}.solve())")
+            st=await pg.evaluate(f"JSON.stringify({{done:RTPStore.realDone(5,{n}), need:RTPStore.need(5,{n})}})")
+            print(f'V.{n}', 'after story tab=',tab, 'toy', res, 'field', fr, st)
+        await pg.goto(BASE+'chapters/ch5/ride.html'); await pg.wait_for_timeout(300)
+        bad=await pg.evaluate("(()=>{let bad=0;for(let s=1;s<=300;s++){for(let t=1;t<=4;t++){const d=RTP_RIDE.draw(t,s);const N=d.filter(x=>x.nc==='N').length,C=d.length-N,A=d.filter(x=>x.fmt==='argue').length; if(t<4?(N<1||C<1):A<1) bad++;}}return bad})()")
+        print('V guard violations over 300 seeds x4 tiers:', bad)
+        for t in [1,2,3,4]:
+            for seed in [11,12,13]:
+                await pg.evaluate(f"RTP_RIDE.start({t},{seed},{{noSplash:true}})")
+                st=await pg.evaluate("RTP_RIDE.state()")
+                if st is None: print('V tier',t,'locked'); break
+                for i in range(st['n']):
+                    await pg.evaluate("RTP_RIDE.solveCurrent()"); await pg.evaluate("RTP_RIDE.next()")
+                st=await pg.evaluate("RTP_RIDE.state()")
+                print('V tier',t,'seed',seed,st['ids'],[round(c,2) for c in st['credits']],st['result'])
+        print('V certified', await pg.evaluate("RTPStore.certified(5)"))
+        await pg.goto(BASE+'archive/index.html'); await pg.wait_for_timeout(200)
+        print('archive after ch5 open', await pg.evaluate("document.querySelectorAll('a.acard').length"), 'sealed', await pg.evaluate("document.querySelectorAll('.acard.sealed').length"))
         print('errors', errs[:5])
         await b.close()
 asyncio.run(main())

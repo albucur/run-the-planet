@@ -1,58 +1,88 @@
-/* CONTROL hub: globe, deep-time dial, 9 gauges, chapter tiles, buttons. */
+/* CONTROL hub (v1.2, Deep Time Control Main Deck): chapter list, orbital Earth telemetry globe, deep-time dial,
+   9 system gauges, Chapter I launch panel, 5 bottom drawers. */
 (function (root) {
   'use strict';
-  var S = root.RTPStore, BASE = root.RTP_BASE || '';
-  var GAUGES = ['Clock & interior heat', 'Core & dynamo', 'Plate tectonics', 'Atmosphere & radiation balance', 'Carbon-silicate thermostat', 'Oxygen & ozone', 'Ocean & air circulation', 'Ice & orbital cycles', 'Human-era feedbacks'];
-  var CH = [['I', 'How Old, How Hot?'], ['II', 'The Engine Room'], ['III', 'Plate tectonics'], ['IV', 'Atmosphere & radiation balance'], ['V', 'Carbon-silicate thermostat'], ['VI', 'Oxygen & ozone'], ['VII', 'Ocean & air circulation'], ['VIII', 'Ice & orbital cycles'], ['IX', 'Human-era feedbacks'], ['X', 'Finale']];
+  var S = root.RTPStore, BASE = root.RTP_BASE || '', CHM = root.RTPChapters;
+  var PLAYABLE = [1, 2, 3, 4, 5];
+  var GAUGES = ['Clock & interior heat', 'Core & dynamo', 'Plate tectonics', 'Atmosphere & radiation', 'Carbon-silicate cycle', 'Oxygen & ozone', 'Ocean & air circulation', 'Ice & orbital cycles', 'Human-era feedbacks'];
+  var CH = [['I', 'How Old, How Hot?', ''], ['II', 'The Engine Room', 'Core & dynamo'], ['III', 'Moving Plates', 'Plate tectonics'], ['IV', 'The Blanket', 'Atmosphere & radiation'], ['V', 'The Thermostat', 'Carbon-silicate cycle'], ['VI', 'The Oxygen Revolution', 'Oxygen & ozone'], ['VII', 'Spinning Fluids', 'Ocean & air circulation'], ['VIII', 'Wobbles and Ice', 'Ice & orbital cycles'], ['IX', 'The Human Era', 'Human-era feedbacks'], ['X', 'Finale', 'All nine systems']];
   var EPOCHS = [[1, 'today'], [100, 'a human lifetime'], [1e4, 'the end of the last ice age'], [1e5, 'an ice-age cycle'], [6.6e7, 'the dinosaur-ending impact'], [3e8, 'supercontinent Pangaea forming'], [7e8, 'Snowball Earth'], [2.4e9, 'oxygen floods the air'], [4.0e9, 'oldest rocks'], [4.4e9, 'oldest zircon crystals'], [4.54e9, 'Earth forms']];
+  var dialY = 1;
   function ic(n) { return root.RTPIcons ? root.RTPIcons.i(n) : ''; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function sub(s) { return S.sub ? S.sub(s) : s; }
+  function closed(ch) { ch = ch || 1; return [1, 2, 3, 4].filter(function (s) { return S.realDone(ch, s); }).length; }
+  function nextFile(ch) { ch = ch || 1; for (var s = 1; s <= 4; s++) if (!S.realDone(ch, s)) return s; return 0; }
+  function current() { for (var i = 0; i < PLAYABLE.length; i++) if (!S.chapterRealDone(PLAYABLE[i])) return PLAYABLE[i]; return PLAYABLE[PLAYABLE.length - 1]; }
+  function rn(n) { return CHM ? CHM.roman(n) : String(n); }
   function gaugeHTML(i) {
     var name = GAUGES[i], st = 'OFFLINE', cls = 'offline', pct = 0, stamp = '';
-    if (i === 0) {
-      var done = [1, 2, 3, 4].filter(function (s) { return S.realDone(1, s); }).length;
-      if (S.chapterDone(1)) { st = 'SYSTEM STABLE'; cls = 'stable'; pct = 100; } else { st = done ? 'CALIBRATING · ' + done + ' / 4 FILES' : 'FLICKERING · AGE UNKNOWN'; cls = 'flicker'; pct = done * 25; }
-      if (S.certified(1)) stamp = '<span class="stamp">HABITABILITY CERTIFIED</span>';
+    if (PLAYABLE.indexOf(i + 1) >= 0) {
+      var gch = i + 1, done = closed(gch);
+      if (S.chapterDone(gch)) { st = 'SYSTEM STABLE'; cls = 'stable'; pct = 100; } else { st = done ? 'CALIBRATING · ' + done + ' / 4' : 'FLICKERING'; cls = 'flicker'; pct = done * 25; }
+      if (S.certified(gch)) stamp = '<span class="stamp">CERTIFIED</span>';
     }
     return '<div class="gauge ' + cls + '" data-gauge="' + (i + 1) + '"><div class="gname">' + (i + 1) + ' · ' + esc(name) + '</div><div class="needle"><i style="width:' + pct + '%"></i></div><div class="gstate">' + st + '</div>' + stamp + '</div>';
   }
+  function chapterHTML(c, i) {
+    var nch = i + 1, open = PLAYABLE.indexOf(nch) >= 0;
+    if (open) {
+      var n = closed(nch), done = S.chapterRealDone(nch), nx = !done && nch === current();
+      return '<a class="ctile ch open' + (nx ? ' next' : '') + '" href="' + BASE + 'chapters/ch' + nch + '/index.html"><span class="rn">' + c[0] + '</span><span class="cb"><span class="ct">' + esc(c[1]) + '</span><span class="cs">' + n + ' of 4 files closed</span></span>' + (done ? '<span class="chip done">CLOSED</span>' : nx ? '<span class="chip next">NEXT</span>' : '<span class="chip">OPEN</span>') + '</a>';
+    }
+    return '<div class="ctile ch locked" aria-disabled="true"><span class="rn">' + c[0] + '</span><span class="cb"><span class="ct">' + esc(c[1]) + '</span><span class="cs">' + esc(c[2]) + '</span></span><span class="chip lock">LOCKED</span></div>';
+  }
+  function countCards() { var D = root.RTP_DECK; return D && D.cards ? D.cards.length : 30; }
+  function filedCards() { var t = 0; PLAYABLE.forEach(function (c) { t += (S.ch(c).deck.filed || []).length; }); return t; }
+  function samplesOpen() { var A = root.RTP_ARCHIVE; if (A && A.records) return A.records.filter(function (r) { return S.isDone(r.ch || 1, r.unlock); }).length; return closed(1); }
+  function samplesTotal() { var A = root.RTP_ARCHIVE; return A && A.records ? A.records.length : 4; }
+  function toysPassed() { var t = 0; PLAYABLE.forEach(function (c) { for (var s = 1; s <= 4; s++) ['M1', 'M2', 'M3'].forEach(function (m) { if (S.toyStars(c, s, m)) t++; }); }); return t; }
   function render() {
-    var box = document.querySelector('[data-hub]'), tri = S.trilobites();
-    if (root.RTPChrome) root.RTPChrome.set({ back: null, kicker: 'DEEP TIME CONTROL', title: 'RUN THE PLANET', home: false });
-    var h = '<div class="row" style="justify-content:space-between;margin:0 0 4px"><p class="muted" style="margin:0">Nine systems keep this planet habitable. Bring them online, one file at a time.</p>' + (tri ? '<span class="pill">Trilobites ' + tri + ' of 10</span>' : '') + '</div>' +
-      '<div class="hub-main"><div class="card globe-box"><canvas data-globe width="560" height="560" style="width:100%;max-width:440px;display:block;margin:0 auto;aspect-ratio:1" aria-label="the planet"></canvas>' +
-      '<div class="dial-box"><div class="kicker" style="margin-top:8px">DEEP-TIME DIAL · drag (log scale)</div><input type="range" data-dial min="0" max="1000" value="0" aria-label="deep-time dial, years ago" style="touch-action:none"><div class="small" data-dialread></div></div></div>' +
-      '<div><div class="kicker">SYSTEMS</div><div class="gauges">' + GAUGES.map(function (_, i) { return gaugeHTML(i); }).join('') + '</div></div></div>' +
-      '<div class="kicker" style="margin-top:16px">CHAPTERS</div><div class="chapters" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:8px 0 14px">' +
-      CH.map(function (c, i) { var open = i === 0; return open ? '<a class="ctile open" href="' + BASE + 'chapters/ch1/index.html"><span class="cn">' + ic('chapter') + 'CHAPTER ' + c[0] + '</span><span class="ct">' + esc(c[1]) + '</span><span class="small muted">' + [1, 2, 3, 4].filter(function (s) { return S.realDone(1, s); }).length + ' of 4 files closed</span></a>' : '<div class="ctile locked" aria-disabled="true"><span class="cn">' + ic('lock') + (c[0] === 'X' ? 'CHAPTER X · FINALE' : 'CHAPTER ' + c[0]) + '</span><span class="ct">' + esc(c[1]) + '</span><span class="small muted">LOCKED</span></div>'; }).join('') + '</div>' +
-      '<div class="hub-buttons"><a class="btn" href="' + BASE + 'toys.html">' + ic('toy') + 'ALL TOYS &amp; FIELD SURVEYS</a><a class="btn" href="' + BASE + 'checkrides.html">' + ic('ride') + 'ALL CHECKRIDES</a><a class="btn" href="' + BASE + 'deck/index.html?from=hub">' + ic('manual') + 'PLANET MANUAL</a><a class="btn" href="' + BASE + 'archive/index.html?from=hub">' + ic('samples') + 'CORE SAMPLES</a><button class="btn" type="button" data-save>' + ic('save') + 'SAVE / RESTORE</button><button class="btn" type="button" data-demo-btn>' + ic('demo') + 'DEMO MODE</button></div>';
+    var box = document.querySelector('[data-hub]'), tri = S.trilobites(), cur = current(), nf = nextFile(cur), R = rn(cur), CM = CHM ? CHM.get(cur) : { title: '', system: '' };
+    if (root.RTPChrome) root.RTPChrome.set({ back: null, kicker: 'DEEP TIME CONTROL · ORBITAL DECK', title: 'RUN THE PLANET', home: false });
+    var stableN = PLAYABLE.filter(function (c) { return S.chapterDone(c); }).length;
+    var dialKeep = box.querySelector('[data-dial]') ? box.querySelector('[data-dial]').value : '0';
+    var h = '<nav class="chapters" aria-label="Chapters"><div class="sect"><span>CHAPTERS</span><span>' + PLAYABLE.length + ' OF 10 OPEN</span></div>' + CH.map(chapterHTML).join('') + '</nav>' +
+      '<section class="deck-right">' +
+      '<div class="tele card"><div class="hd"><span>ORBITAL TELEMETRY · EARTH</span>' + (tri ? '<span class="pill">TRILOBITES ' + tri + ' OF 10</span>' : '') + '</div>' +
+      '<div class="globe-wrap"><canvas data-globe aria-label="Earth from orbit"></canvas></div>' +
+      '<div class="ft"><span data-geo>41°E · 16°N</span><span class="age" data-age>' + (S.chapterDone(1) ? 'PLANET AGE: 4.54 BILLION YEARS' : 'PLANET AGE: UNKNOWN') + '</span></div></div>' +
+      '<div class="deck-side">' +
+      '<div class="panel dial-box"><div class="ph"><span>DEEP-TIME DIAL · LOG</span><span>DRAG</span></div><input type="range" data-dial min="0" max="1000" value="' + dialKeep + '" aria-label="deep-time dial, years ago" style="touch-action:none"><div class="ticks"><span>1 y</span><span>1 My</span><span>100 My</span><span>4.5 Gy</span></div><div class="read" data-dialread></div></div>' +
+      '<div class="panel syspanel"><div class="ph"><span>PLANETARY SYSTEMS</span><span>' + stableN + ' / 9 STABLE</span></div><div class="gauges">' + GAUGES.map(function (_, i) { return gaugeHTML(i); }).join('') + '</div></div>' +
+      '<div class="panel launch"><span class="lk">CHAPTER ' + R + ' · ' + esc(CM.title.toUpperCase()) + '</span><h2>' + (nf ? (cur === 1 ? 'Bring the clock online' : cur === 2 ? 'Start the engine room' : cur === 3 ? 'Get the plates moving' : cur === 4 ? 'Find the missing blanket' : 'Find the thermostat') : esc(CM.system) + ': stable') + '</h2><p>' + (nf ? (cur === 1 ? 'Four files stand between you and the planet\u2019s age. ' : cur === 2 ? 'Four files stand between you and the planet\u2019s magnetic shield. ' : cur === 3 ? 'Four files stand between you and the engine that moves the plates. ' : cur === 4 ? 'Four files stand between you and why Earth is not frozen. ' : 'Four files stand between you and how Earth stayed warm under a faint young Sun. ') + closed(cur) + ' of 4 closed.' : 'All four files closed. Rox asks: the Chapter ' + R + ' checkride.') + '</p>' +
+      '<a class="btn primary" href="' + BASE + (nf ? 'chapters/ch' + cur + '/f' + nf + '/index.html?from=hub' : 'chapters/ch' + cur + '/ride.html?from=hub') + '">' + (nf ? 'OPEN FILE ' + R + '.' + nf + ' ▸' : 'ROX ASKS ▸') + '</a></div>' +
+      '</div></section>' +
+      '<div class="drawers">' +
+      '<a class="drawer" href="' + BASE + 'deck/index.html?from=hub"><span class="dt">' + ic('manual') + 'PLANET MANUAL</span><span class="ds">Cards · ' + filedCards() + ' of ' + countCards() + ' filed</span></a>' +
+      '<a class="drawer" href="' + BASE + 'archive/index.html?from=hub"><span class="dt">' + ic('samples') + 'CORE SAMPLES</span><span class="ds">Case files · ' + samplesOpen() + ' of ' + samplesTotal() + ' open</span></a>' +
+      '<button class="drawer" type="button" data-notes><span class="dt">' + ic('story') + esc(sub('{LEARNER_POSS_UPPER} FIELD NOTES')) + '</span><span class="ds">Logbook · ' + (root.RTPNotes ? root.RTPNotes.filed() + ' / ' + root.RTPNotes.total : '0') + ' filed</span></button>' +
+      '<a class="drawer" href="' + BASE + 'toys.html"><span class="dt">' + ic('toy') + 'CONSOLES</span><span class="ds">Toys · ' + toysPassed() + ' / ' + (PLAYABLE.length * 12) + ' passed</span></a>' +
+      '<a class="drawer" href="' + BASE + 'checkrides.html"><span class="dt">' + ic('ride') + 'CHECKRIDES</span><span class="ds">ROX ASKS · ' + (S.rideUnlocked(cur, 2) ? 'Tier 2 open' : 'Tier 1 open') + '</span></a>' +
+      '</div>';
+    box.className = 'wrap hub';
     box.innerHTML = h;
-    box.querySelector('[data-save]').onclick = function () { root.RTPSavePanel.open(); };
-    box.querySelector('[data-demo-btn]').onclick = function () { root.RTPAdmin.askPass('demo'); };
+    var nb = box.querySelector('[data-notes]'); if (nb) nb.onclick = function () { if (root.RTPNotes) root.RTPNotes.open(); };
+    var save = document.querySelector('.appbar [data-save]'); if (save && !save.dataset.bound) { save.dataset.bound = '1'; save.onclick = function () { root.RTPSavePanel.open(); }; }
     var dial = box.querySelector('[data-dial]'), rd = box.querySelector('[data-dialread]');
     function yrs() { return Math.pow(10, +dial.value / 1000 * Math.log10(4.54e9)); }
-    function dialRead() { var y = yrs(), ep = EPOCHS[0]; EPOCHS.forEach(function (e) { if (y >= e[0] * 0.7) ep = e; }); rd.innerHTML = '<b>' + fmtY(y) + '</b> ago · near: ' + esc(ep[1]); globe(y); }
+    function dialRead() { dialY = yrs(); var ep = EPOCHS[0]; EPOCHS.forEach(function (e) { if (dialY >= e[0] * 0.7) ep = e; }); rd.innerHTML = '<b>' + fmtY(dialY) + '</b> ago · near: ' + esc(ep[1]); globe(); }
     dial.addEventListener('input', dialRead); dialRead();
+    hubBoard(cur, nf);
+  }
+  function hubBoard(cur, nf) {
+    var C = root.RTPChrome; if (!C) return; var R = rn(cur);
+    if (nf) C.board({ msg: 'OPEN FILE ' + R + '.' + nf + (nf === 1 && !closed(cur) ? '' : ' · CHAPTER ' + R), active: true, label: 'NEXT STEP', left: '', right: '' });
+    else if (!S.ride(cur, 3).pass) C.board({ msg: 'CHAPTER ' + R + ' FILES CLOSED · ROX ASKS: TAKE THE CHECKRIDE', active: true, label: 'NEXT STEP', left: '', right: '' });
+    else C.board({ msg: 'CHAPTER ' + R + ' CERTIFIED · CHAPTER ' + rn(cur + 1) + ' IS NEXT', active: false, label: 'STATUS', left: '', right: '' });
   }
   function fmtY(y) { if (y < 1e3) return Math.round(y) + (Math.round(y) === 1 ? ' year' : ' years'); if (y < 1e6) return (y / 1e3).toFixed(y < 1e4 ? 1 : 0) + ' thousand years'; if (y < 1e9) return (y / 1e6).toFixed(y < 1e7 ? 1 : 0) + ' million years'; return (y / 1e9).toFixed(2) + ' billion years'; }
-  function globe(y) {
-    var cv = document.querySelector('[data-globe]'); if (!cv) return; var g = cv.getContext('2d'), W = cv.width, c = W / 2, r = W * 0.4;
-    var age = y / 4.54e9, hot = Math.max(0, (age - 0.9) / 0.1), snow = y > 6.3e8 && y < 7.5e8 ? 1 : 0, stable = S.chapterDone(1);
-    g.clearRect(0, 0, W, W);
-    var halo = g.createRadialGradient(c, c, r * 0.9, c, c, r * 1.25); halo.addColorStop(0, 'rgba(95,209,200,.35)'); halo.addColorStop(1, 'rgba(95,209,200,0)'); g.fillStyle = halo; g.beginPath(); g.arc(c, c, r * 1.25, 0, 7); g.fill();
-    var sea = g.createRadialGradient(c - r * 0.35, c - r * 0.35, r * 0.1, c, c, r);
-    if (hot > 0) { sea.addColorStop(0, 'rgb(' + Math.round(40 + 215 * hot) + ',' + Math.round(90 + 30 * hot) + ',' + Math.round(170 - 130 * hot) + ')'); sea.addColorStop(1, '#1a0d08'); }
-    else if (snow) { sea.addColorStop(0, '#f4f8ff'); sea.addColorStop(1, '#7fa6cc'); }
-    else { sea.addColorStop(0, '#3d8fd1'); sea.addColorStop(1, '#0a2350'); }
-    g.fillStyle = sea; g.beginPath(); g.arc(c, c, r, 0, 7); g.fill();
-    g.save(); g.beginPath(); g.arc(c, c, r, 0, 7); g.clip();
-    if (hot < 1 && !snow) { var drift = Math.min(1, Math.log10(Math.max(1, y)) / 9.6); g.fillStyle = 'rgba(110,170,90,' + (0.85 * (1 - hot)) + ')'; [[-0.35, -0.2, 0.32, 0.22], [0.3, 0.1, 0.25, 0.35], [-0.1, 0.45, 0.3, 0.14], [0.05, -0.5, 0.2, 0.1]].forEach(function (q, i) { var k = (1 - drift) * (i % 2 ? 1 : -1) * 0.15; g.beginPath(); g.ellipse(c + (q[0] + k) * r, c + q[1] * r, q[2] * r, q[3] * r, q[0], 0, 7); g.fill(); }); }
-    if (hot > 0) { g.strokeStyle = 'rgba(255,190,90,' + (0.4 + 0.5 * hot) + ')'; g.lineWidth = 3; for (var i = 0; i < 9; i++) { g.beginPath(); var a = i * 0.7; g.moveTo(c + Math.cos(a) * r * 0.2, c + Math.sin(a) * r * 0.2); g.quadraticCurveTo(c + Math.cos(a + 0.4) * r * 0.6, c + Math.sin(a + 0.4) * r * 0.6, c + Math.cos(a + 0.2) * r, c + Math.sin(a + 0.2) * r); g.stroke(); } }
-    var sh = g.createLinearGradient(c - r, 0, c + r, 0); sh.addColorStop(0.55, 'rgba(0,0,10,0)'); sh.addColorStop(1, 'rgba(0,0,10,.55)'); g.fillStyle = sh; g.fillRect(0, 0, W, W);
-    g.restore();
-    g.fillStyle = stable ? '#7bd88f' : '#f2a93b'; g.font = 'bold 22px system-ui'; g.textAlign = 'center'; g.fillText(stable ? 'PLANET AGE: 4.54 BILLION YEARS' : 'PLANET AGE: UNKNOWN', c, W - 14);
+  function globe() {
+    var cv = document.querySelector('canvas[data-globe]'); if (!cv || !root.RTPGlobe) return;
+    var age = dialY / 4.54e9, st = age > 0.9 ? 'hot' : (dialY > 6.3e8 && dialY < 7.5e8 ? 'snow' : 'present');
+    root.RTPGlobe.draw(cv, { state: st });
   }
-  function init() { render(); S.on(render); }
+  function init() { render(); S.on(render); root.addEventListener('resize', globe); if (document.fonts && document.fonts.ready) document.fonts.ready.then(globe); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   root.RTPHub = { render: render, GAUGES: GAUGES };
 })(window);

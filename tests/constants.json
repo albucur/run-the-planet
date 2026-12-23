@@ -49,11 +49,11 @@
   "note": "radiogenic (range 15e12 to 25e12)"
  },
  "kappa_rock": {
-  "v": 0.000001,
+  "v": 1e-06,
   "u": "m2/s"
  },
  "kappa_kelvin": {
-  "v": 0.00000118,
+  "v": 1.18e-06,
   "u": "m2/s",
   "note": "Kelvin 1862"
  },
@@ -112,24 +112,24 @@
   "note": "present-day"
  },
  "h_U": {
-  "v": 0.000098,
+  "v": 9.8e-05,
   "u": "W/kg"
  },
  "h_Th": {
-  "v": 0.000026,
+  "v": 2.6e-05,
   "u": "W/kg"
  },
  "h_K": {
-  "v": 3.5e-9,
+  "v": 3.5e-09,
   "u": "W/kg",
   "note": "natural element mixes"
  },
  "BSE_U": {
-  "v": 2e-8,
+  "v": 2e-08,
   "u": "1"
  },
  "BSE_Th": {
-  "v": 8e-8,
+  "v": 8e-08,
   "u": "1"
  },
  "BSE_K": {
@@ -137,7 +137,7 @@
   "u": "1"
  },
  "H_granite": {
-  "v": 0.0000025,
+  "v": 2.5e-06,
   "u": "W/m3",
   "note": "range 1e-6 to 5e-6"
  },
@@ -222,5 +222,349 @@
  "flow_lid_km": {
   "v": 50,
   "u": "km"
+ },
+ "ch2": {
+  "_note": "Chapter II (The Engine Room) constants. Must match RTP_CH2.C in assets/js/ch2lib.js.",
+  "R_earth_km": {
+   "v": 6371,
+   "u": "km"
+  },
+  "R_core_km": {
+   "v": 3480,
+   "u": "km"
+  },
+  "R_inner_km": {
+   "v": 1220,
+   "u": "km"
+  },
+  "cmb_depth_km": {
+   "v": 2891,
+   "u": "km"
+  },
+  "vp_mantle": {
+   "v": 10,
+   "u": "km/s"
+  },
+  "vs_mantle": {
+   "v": 5.8,
+   "u": "km/s"
+  },
+  "vp_outer": {
+   "v": 9,
+   "u": "km/s"
+  },
+  "vp_inner": {
+   "v": 11,
+   "u": "km/s"
+  },
+  "shadow_S_deg": {
+   "v": 103,
+   "u": "deg"
+  },
+  "shadow_P_from_deg": {
+   "v": 103,
+   "u": "deg"
+  },
+  "shadow_P_to_deg": {
+   "v": 143,
+   "u": "deg"
+  },
+  "mu0": {
+   "v": 1.25663706212e-06,
+   "u": "N/A^2"
+  },
+  "sigma_core": {
+   "v": 600000.0,
+   "u": "S/m"
+  },
+  "U_core": {
+   "v": 0.0005,
+   "u": "m/s"
+  },
+  "L_core": {
+   "v": 2260000.0,
+   "u": "m"
+  },
+  "B_earth_uT": {
+   "v": 50,
+   "u": "uT"
+  },
+  "day_s": {
+   "v": 86164,
+   "u": "s"
+  },
+  "mars_day_s": {
+   "v": 88642,
+   "u": "s"
+  },
+  "year_s": {
+   "v": 31557600.0,
+   "u": "s"
+  },
+  "mars_R_km": {
+   "v": 3390,
+   "u": "km"
+  },
+  "mars_pressure_frac": {
+   "v": 0.006,
+   "u": "none"
+  },
+  "reversal_kyr": {
+   "v": 780,
+   "u": "kyr"
+  },
+  "reversal_duration_kyr": {
+   "v": 5,
+   "u": "kyr"
+  }
+ },
+ "ch3": {
+  "_note": "Chapter III (Moving Plates) constants. Must match RTP_CH3.C in assets/js/ch3lib.js.",
+  "R_earth_km": {
+   "v": 6371,
+   "u": "km"
+  },
+  "sound_water_m_s": {
+   "v": 1500,
+   "u": "m/s"
+  },
+  "cm_per_yr_to_km_per_Myr": {
+   "v": 10,
+   "u": "none"
+  },
+  "max_plate_cm_yr": {
+   "v": 20,
+   "u": "cm/yr"
+  },
+  "spread_atlantic_cm_yr": {
+   "v": 2.5,
+   "u": "cm/yr"
+  },
+  "spread_pacific_cm_yr": {
+   "v": 15,
+   "u": "cm/yr"
+  },
+  "brunhes_Myr": {
+   "v": 0.78,
+   "u": "Myr"
+  },
+  "rho_cont": {
+   "v": 2.7,
+   "u": "g/cm3"
+  },
+  "rho_ocean": {
+   "v": 3,
+   "u": "g/cm3"
+  },
+  "rho_mantle": {
+   "v": 3.3,
+   "u": "g/cm3"
+  },
+  "rho_water": {
+   "v": 1.03,
+   "u": "g/cm3"
+  },
+  "cont_crust_km": {
+   "v": 35,
+   "u": "km"
+  },
+  "ocean_crust_km": {
+   "v": 7,
+   "u": "km"
+  },
+  "trench_max_km": {
+   "v": 10.9,
+   "u": "km"
+  },
+  "ridge_depth_km": {
+   "v": 2.5,
+   "u": "km"
+  },
+  "abyssal_depth_km": {
+   "v": 4.5,
+   "u": "km"
+  },
+  "pangaea_Ma": {
+   "v": 300,
+   "u": "Ma"
+  },
+  "pangaea_breakup_Ma": {
+   "v": 200,
+   "u": "Ma"
+  }
+ },
+ "ch4": {
+  "_note": "Chapter IV (The Blanket) constants. Must match RTP_CH4.C in assets/js/ch4lib.js.",
+  "sigma": {
+   "v": 5.670374419e-08,
+   "u": "W/m2/K4"
+  },
+  "S0": {
+   "v": 1361,
+   "u": "W/m2"
+  },
+  "zero_C_K": {
+   "v": 273.15,
+   "u": "K"
+  },
+  "d_venus_AU": {
+   "v": 0.723,
+   "u": "AU"
+  },
+  "d_earth_AU": {
+   "v": 1,
+   "u": "AU"
+  },
+  "d_mars_AU": {
+   "v": 1.524,
+   "u": "AU"
+  },
+  "d_mercury_AU": {
+   "v": 0.387,
+   "u": "AU"
+  },
+  "albedo_venus": {
+   "v": 0.75,
+   "u": "none"
+  },
+  "albedo_earth": {
+   "v": 0.3,
+   "u": "none"
+  },
+  "albedo_mars": {
+   "v": 0.25,
+   "u": "none"
+  },
+  "T_venus_K": {
+   "v": 737,
+   "u": "K"
+  },
+  "T_earth_K": {
+   "v": 288,
+   "u": "K"
+  },
+  "T_mars_K": {
+   "v": 210,
+   "u": "K"
+  },
+  "runaway_limit_W_m2": {
+   "v": 300,
+   "u": "W/m2"
+  },
+  "forcing_coeff": {
+   "v": 5.35,
+   "u": "W/m2"
+  },
+  "co2_today_ppm": {
+   "v": 420,
+   "u": "ppm"
+  },
+  "foote_air_F": {
+   "v": 108,
+   "u": "degF"
+  },
+  "foote_co2_F": {
+   "v": 125,
+   "u": "degF"
+  },
+  "young_sun_fraction": {
+   "v": 0.72,
+   "u": "none"
+  }
+ },
+ "ch5": {
+  "_note": "Chapter V (The Thermostat) constants. Must match RTP_CH5.C in assets/js/ch5lib.js.",
+  "sigma": {
+   "v": 5.670374419e-08,
+   "u": "W/m2/K4"
+  },
+  "S0": {
+   "v": 1361,
+   "u": "W/m2"
+  },
+  "albedo": {
+   "v": 0.3,
+   "u": "none"
+  },
+  "sun_age_start_Gyr": {
+   "v": 0.57,
+   "u": "Gyr"
+  },
+  "sun_age_today_Gyr": {
+   "v": 4.57,
+   "u": "Gyr"
+  },
+  "gough": {
+   "v": 0.4,
+   "u": "none"
+  },
+  "greenhouse_today_K": {
+   "v": 33,
+   "u": "K"
+  },
+  "sensitivity_K": {
+   "v": 8,
+   "u": "K"
+  },
+  "co2_today_ppm": {
+   "v": 280,
+   "u": "ppm"
+  },
+  "weather_T_scale_C": {
+   "v": 13.6,
+   "u": "degC"
+  },
+  "weather_co2_exp": {
+   "v": 0.3,
+   "u": "none"
+  },
+  "response_Gyr": {
+   "v": 0.3,
+   "u": "Gyr"
+  },
+  "ice_albedo_max": {
+   "v": 0.25,
+   "u": "none"
+  },
+  "pole_albedo_extra": {
+   "v": 0.06,
+   "u": "none"
+  },
+  "band_lo_C": {
+   "v": 0,
+   "u": "degC"
+  },
+  "band_hi_C": {
+   "v": 35,
+   "u": "degC"
+  },
+  "burp_factor": {
+   "v": 8,
+   "u": "none"
+  },
+  "volcanic_flux_Tmol_yr": {
+   "v": 7,
+   "u": "1e12 mol/yr"
+  },
+  "surface_carbon_Tmol": {
+   "v": 3300000.0,
+   "u": "1e12 mol"
+  },
+  "ebelmen_year": {
+   "v": 1845,
+   "u": "yr"
+  },
+  "urey_year": {
+   "v": 1952,
+   "u": "yr"
+  },
+  "sagan_year": {
+   "v": 1972,
+   "u": "yr"
+  },
+  "walker_year": {
+   "v": 1981,
+   "u": "yr"
+  }
  }
 }

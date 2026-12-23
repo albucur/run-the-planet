@@ -1,7 +1,8 @@
 /* STORY tab (v1.1): one comic panel per step. Art is sized from the visible viewport height (svh/vh) so the header, tabs, art, text and prev/next controls all fit without scrolling. */
 (function (root) {
   'use strict';
-  var SPK = { n: 'CONTROL', a: 'AVRAM', v: 'ROX', f: 'DUSTY' };
+  var SPK = { n: 'CONTROL', a: '{LEARNER_UPPER}', v: 'ROX', f: 'DUSTY', m: 'MARIE' };
+  function nm(x) { return root.RTPSub ? root.RTPSub(x) : String(x); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function ic(n) { return root.RTPIcons ? root.RTPIcons.i(n) : ''; }
   var cur = null;
@@ -14,17 +15,17 @@
     st.style.setProperty('--dlg-h', Math.max(80, Math.min(nat, maxD)) + 'px'); dlg.style.maxHeight = '';
   }
   function mount(box, ch, sub) {
-    var D = root.RTP_CH1_DATA, panels = D.story[sub], S = root.RTPStore, BASE = root.RTP_BASE || '';
+    var D = (root.RTPChapters && root.RTPChapters.data(ch)) || root.RTP_CH1_DATA, RN = root.RTPChapters ? root.RTPChapters.roman(ch) : 'I', panels = D.story[sub], S = root.RTPStore, BASE = root.RTP_BASE || '';
     var saved = +(S.ui('story.' + ch + '.' + sub) || 0), i = Math.min(saved, panels.length - 1);
     cur = box;
     function draw() {
       var p = panels[i], last = i === panels.length - 1, tag = p.id.replace('-', ' · ') + ' · ' + p.type;
-      var html = '<div class="story"><div class="acol"><div class="panel-art"><img class="art" alt="' + esc(p.alt) + '" src="' + BASE + 'assets/art/ch1/' + p.img + '"><span class="arttag">' + esc(tag) + '</span>';
+      var html = '<div class="story"><div class="acol"><div class="panel-art"><img class="art" alt="' + esc(nm(p.alt)) + '" src="' + BASE + 'assets/art/ch' + ch + '/' + p.img + '"><span class="arttag">' + esc(tag) + '</span>';
       if (p.trilobite) { var t = p.trilobite; html += '<button class="trilobite-hit" type="button" aria-label="something small on the desk" style="left:' + t.x * 100 + '%;top:' + t.y * 100 + '%;width:' + t.w * 100 + '%;height:' + t.h * 100 + '%"></button>'; }
-      html += '</div><div class="story-nav"><button class="btn prev" type="button" data-prev aria-label="Back" ' + (i ? '' : 'disabled') + '>' + ic('back') + '</button><div class="dots" aria-hidden="true">' + panels.map(function (_, k) { return '<i class="' + (k <= i ? 'on' : '') + (k === i ? ' cur' : '') + '"></i>'; }).join('') + '</div>' +
-        (last ? '<button class="btn primary" type="button" data-done>' + (S.ch(ch).story[sub] ? 'STORY LOGGED ✓ · TO THE TOY' : 'LOG STORY · TO THE TOY') + ic('next') + '</button>' : '<button class="btn next" type="button" data-next aria-label="Next">' + ic('next') + '</button>') +
+      html += '</div><div class="story-nav"><button class="btn prev" type="button" data-prev aria-label="Previous panel" ' + (i ? '' : 'disabled') + '>◂</button><div class="dots" aria-hidden="true">' + panels.map(function (_, k) { return '<i class="' + (k <= i ? 'on' : '') + (k === i ? ' cur' : '') + '"></i>'; }).join('') + '</div>' +
+        (last ? '<button class="btn primary" type="button" data-done>LOG BRIEFING · CONSOLE ▸</button>' : '<button class="btn next" type="button" data-next aria-label="Next panel">▸</button>') +
         '<div class="cnt">' + (i + 1) + ' / ' + panels.length + '</div></div></div><div class="dlg"><div class="lines">';
-      p.lines.forEach(function (l) { html += '<div class="line ' + l.s + '"><span class="spk ' + l.s + '">' + SPK[l.s] + '</span><span class="txt">' + esc(l.t) + '</span></div>'; });
+      p.lines.forEach(function (l) { html += '<div class="line ' + l.s + '"><span class="spk ' + l.s + '">' + esc(nm(SPK[l.s])) + '</span><span class="txt">' + esc(nm(l.t)) + '</span></div>'; });
       html += '</div>';
       if (p.halfsmile) html += '<div class="hs"><img src="' + BASE + 'assets/art/cast/rox-halfsmile.jpg" alt="Rox, the faintest half-smile" onerror="this.remove()"><span class="small muted">Rox signs the file.</span></div>';
       html += '</div></div>';
@@ -36,6 +37,30 @@
       if (dn) dn.onclick = function () { S.markStory(ch, sub); if (root.RTPLesson) { root.RTPLesson.refresh(false); root.RTPLesson.show('toy'); } };
       if (last && !S.readOnly()) S.markStory(ch, sub);
       fit();
+      board(i, panels.length, last);
+    }
+    function board(i, n, last) {
+      var C = root.RTPChrome; if (!C) return;
+      C.steps(i, n);
+      var msg;
+      if (last) msg = S.realDone(ch, sub) ? 'FILE ' + RN + '.' + sub + ' CLOSED · TAP CONSOLE OR CONTROL' : 'TAP LOG BRIEFING TO OPEN THE CONSOLE';
+      else if (i === 0) msg = 'TAP NEXT TO CONTINUE THE BRIEFING';
+      else msg = 'TAP NEXT · PANEL ' + (i + 2) + ' OF ' + n;
+      var L = C.ensureBoard().querySelector('[data-board-l]'), R = C.ensureBoard().querySelector('[data-board-r]');
+      C.board({ msg: msg, active: true, label: 'NEXT STEP' });
+      L.innerHTML = ''; R.innerHTML = '';
+      var pv = cur.querySelector('[data-prev]'), nx = cur.querySelector('[data-next]'), dn = cur.querySelector('[data-done]');
+      var back = document.createElement('button'); back.type = 'button'; back.className = 'btn bback'; back.innerHTML = '<span class="tri" aria-hidden="true">◂</span> BACK'; back.disabled = !i;
+      back.onclick = function () { if (pv) pv.click(); };
+      L.appendChild(back);
+      var nxb = document.createElement('button'); nxb.type = 'button';
+      if (last) { nxb.className = 'btn primary bnext'; nxb.textContent = 'CONSOLE ▸'; nxb.onclick = function () { if (dn) dn.click(); }; }
+      else { nxb.className = 'btn primary bnext'; nxb.innerHTML = 'NEXT <span class="tri" aria-hidden="true">▸</span>'; nxb.onclick = function () { if (nx) nx.click(); }; }
+      R.appendChild(nxb);
+      C.board({});
+      var notes = document.createElement('button'); notes.type = 'button'; notes.className = 'btn bnotes'; notes.setAttribute('data-notes', ''); notes.textContent = nm('{LEARNER_POSS_UPPER} NOTES');
+      notes.onclick = function () { if (root.RTPNotes) root.RTPNotes.open(); };
+      L.appendChild(notes);
     }
     function go(k) { i = Math.max(0, Math.min(panels.length - 1, k)); S.ui('story.' + ch + '.' + sub, i); draw(); }
     draw();

@@ -1,0 +1,186 @@
+{
+ "_about": "Chapter II (The Engine Room) answer key. tests/verify_answers.py re-derives every formula with sympy and checks the shipped Chapter II JS over 200+ seeds.",
+ "seeded": {
+  "T1-02": {
+   "formula": "R_earth_km*cos(delta*pi/180/2)",
+   "givens": {
+    "delta": "none"
+   },
+   "unit": "km",
+   "band": [
+    3000,
+    3900
+   ]
+  },
+  "T1-03": {
+   "formula": "2*R_earth_km*sin(delta*pi/180/2)/v",
+   "givens": {
+    "delta": "none",
+    "v": "none"
+   },
+   "unit": "s",
+   "band": [
+    250,
+    1300
+   ]
+  },
+  "T1-08": {
+   "formula": "v*t",
+   "givens": {
+    "v": "none",
+    "t": "none"
+   },
+   "unit": "km",
+   "band": [
+    900,
+    7300
+   ]
+  },
+  "T2-03": {
+   "formula": "mu0*sigma*U*L_core",
+   "givens": {
+    "sigma": "none",
+    "U": "none"
+   },
+   "unit": "none",
+   "band": [
+    100,
+    6000
+   ]
+  },
+  "T2-05": {
+   "formula": "k**3",
+   "givens": {
+    "k": "none"
+   },
+   "unit": "none",
+   "band": [
+    3,
+    65
+   ]
+  },
+  "T2-07": {
+   "formula": "Rm/(mu0*sigma*L_core)*1000",
+   "givens": {
+    "Rm": "none",
+    "sigma": "none"
+   },
+   "unit": "mm/s",
+   "band": [
+    0.1,
+    10
+   ]
+  },
+  "T3-02": {
+   "formula": "f+1",
+   "givens": {
+    "f": "none"
+   },
+   "unit": "none",
+   "band": [
+    3,
+    14
+   ]
+  },
+  "T3-04": {
+   "formula": "rate*span",
+   "givens": {
+    "rate": "none",
+    "span": "none"
+   },
+   "unit": "none",
+   "band": [
+    10,
+    160
+   ]
+  },
+  "T3-08": {
+   "formula": "asin(sin(i1*pi/180)*v2/v1)*180/pi",
+   "givens": {
+    "i1": "none",
+    "v1": "none",
+    "v2": "none"
+   },
+   "unit": "°",
+   "band": [
+    20,
+    90
+   ]
+  },
+  "T4-01": {
+   "formula": "R_earth_km/Rp",
+   "givens": {
+    "Rp": "none"
+   },
+   "unit": "none",
+   "band": [
+    1.2,
+    2.7
+   ]
+  },
+  "T4-04": {
+   "formula": "asin(v1/v2)*180/pi",
+   "givens": {
+    "v1": "none",
+    "v2": "none"
+   },
+   "unit": "°",
+   "band": [
+    25,
+    80
+   ]
+  },
+  "T4-06": {
+   "formula": "Rm*k",
+   "givens": {
+    "Rm": "none",
+    "k": "none"
+   },
+   "unit": "none",
+   "band": [
+    100,
+    10000
+   ]
+  }
+ },
+ "fixed": {
+  "T1-07": {
+   "value": 1220,
+   "unit": "km",
+   "right": "1,220 km"
+  },
+  "T4-03": {
+   "value": 0.6,
+   "unit": "%",
+   "right": "0.6% of Earth's"
+  }
+ },
+ "counts": {
+  "items": 30,
+  "tiers": {
+   "1": 8,
+   "2": 8,
+   "3": 8,
+   "4": 6
+  },
+  "deck": 23,
+  "notes": 6,
+  "records": 3
+ },
+ "heavy": [
+  "T1-02",
+  "T1-03",
+  "T2-03",
+  "T2-05",
+  "T2-07",
+  "T3-04",
+  "T3-08",
+  "T4-04",
+  "T4-06"
+ ],
+ "toy": {
+  "threshold": 0.6,
+  "criticalDrive": 0.15,
+  "U850_mm_s": 0.4988
+ }
+}

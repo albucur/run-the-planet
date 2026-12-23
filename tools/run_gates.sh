@@ -18,7 +18,7 @@ FAIL=0
 run() { name="$1"; shift; "$@" >"$LOGS/$name.log" 2>&1; rc=$?; echo "[$name] exit $rc"; [ $rc -ne 0 ] && FAIL=1; return 0; }
 run answers python3 tests/verify_answers.py
 grep SUMMARY "$LOGS/answers.log"
-MODES="storyfit sweep flows offline"
+MODES="storyfit sweep flows offline uichecks"
 [ -n "${RTP_DEMO_PASS:-}" ] && MODES="$MODES demopass"
 run qa_m1 python3 tests/qa_m1.py $MODES
 run smoke python3 tests/qa_smoke.py
