@@ -566,5 +566,96 @@
    "v": 1981,
    "u": "yr"
   }
+ },
+ "ch6": {
+  "_note": "Chapter VI (The Oxygen Revolution) constants. Must match RTP_CH6.C in assets/js/ch6lib.js.",
+  "source_PAL_per_Gyr": {
+   "v": 0.12,
+   "u": "none"
+  },
+  "iron_capacity_PAL": {
+   "v": 0.03,
+   "u": "none"
+  },
+  "volc_capacity_PAL": {
+   "v": 0.02,
+   "u": "none"
+  },
+  "volc_share": {
+   "v": 0.6,
+   "u": "none"
+  },
+  "start_O_PAL": {
+   "v": 1e-07,
+   "u": "none"
+  },
+  "warm_with_methane_C": {
+   "v": 14,
+   "u": "none"
+  },
+  "cold_without_methane_C": {
+   "v": -6,
+   "u": "none"
+  },
+  "half_methane_PAL": {
+   "v": 1e-05,
+   "u": "none"
+  },
+  "methane_power": {
+   "v": 1.5,
+   "u": "none"
+  },
+  "thermostat_Gyr": {
+   "v": 0.1,
+   "u": "none"
+  },
+  "ice_below_C": {
+   "v": 0,
+   "u": "none"
+  },
+  "goal_lo_PAL": {
+   "v": 0.002,
+   "u": "none"
+  },
+  "goal_hi_PAL": {
+   "v": 0.05,
+   "u": "none"
+  },
+  "fast_rise_PAL_per_10Myr": {
+   "v": 0.03,
+   "u": "none"
+  },
+  "ozone_on_PAL": {
+   "v": 0.01,
+   "u": "none"
+  },
+  "storm_goal_PAL": {
+   "v": 0.5,
+   "u": "none"
+  },
+  "o2_half_destroy_PAL": {
+   "v": 0.001,
+   "u": "none"
+  },
+  "air_O2_mol": {
+   "v": 3.7e+19,
+   "u": "none"
+  },
+  "net_prod_Tmol_yr": {
+   "v": 10,
+   "u": "none"
+  },
+  "cloud_year": {
+   "v": 1968,
+   "u": "none"
+  },
+  "margulis_year": {
+   "v": 1967,
+   "u": "none"
+  },
+  "farquhar_year": {
+   "v": 2000,
+   "u": "none"
+  }
  }
 }

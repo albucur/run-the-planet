@@ -1,0 +1,159 @@
+{
+ "_about": "Chapter VI (The Oxygen Revolution) answer key. tests/verify_answers.py re-derives every formula with sympy and checks the shipped Chapter VI JS over 200+ seeds.",
+ "seeded": {
+  "T1-02": {
+   "formula": "tot*10/n",
+   "givens": {
+    "tot": "cm",
+    "n": "bands"
+   },
+   "unit": "mm",
+   "band": [
+    0.3,
+    4
+   ]
+  },
+  "T1-06": {
+   "formula": "p-u-s",
+   "givens": {
+    "p": "1e12 mol/yr",
+    "u": "1e12 mol/yr",
+    "s": "1e12 mol/yr"
+   },
+   "unit": "10¹² mol/yr",
+   "band": [
+    1,
+    25
+   ]
+  },
+  "T2-03": {
+   "formula": "3.7e19/1e12/net/1e6",
+   "givens": {
+    "net": "1e12 mol/yr"
+   },
+   "unit": "million years",
+   "band": [
+    2,
+    8
+   ]
+  },
+  "T2-05": {
+   "formula": "100/(1+(O/1e-5)**1.5)",
+   "givens": {
+    "O": "PAL"
+   },
+   "unit": "%",
+   "band": [
+    0,
+    100
+   ]
+  },
+  "T2-07": {
+   "formula": "20*(1-f)",
+   "givens": {
+    "f": "share"
+   },
+   "unit": "°C",
+   "band": [
+    1,
+    20
+   ]
+  },
+  "T3-02": {
+   "formula": "tot*10/d",
+   "givens": {
+    "tot": "cm",
+    "d": "mm"
+   },
+   "unit": "bands",
+   "band": [
+    15,
+    85
+   ]
+  },
+  "T3-04": {
+   "formula": "3.7e19/(t*1e6)/1e12",
+   "givens": {
+    "t": "Myr"
+   },
+   "unit": "10¹² mol/yr",
+   "band": [
+    4,
+    20
+   ]
+  },
+  "T3-08": {
+   "formula": "20*(1-1/(1+(O/1e-5)**1.5))",
+   "givens": {
+    "O": "PAL"
+   },
+   "unit": "°C",
+   "band": [
+    0,
+    20.1
+   ]
+  },
+  "T4-01": {
+   "formula": "p-u-s",
+   "givens": {
+    "p": "1e12 mol/yr",
+    "u": "1e12 mol/yr",
+    "s": "1e12 mol/yr"
+   },
+   "unit": "10¹² mol/yr",
+   "band": [
+    1,
+    25
+   ]
+  },
+  "T4-04": {
+   "formula": "100/(1+(O/1e-5)**1.5)",
+   "givens": {
+    "O": "PAL"
+   },
+   "unit": "%",
+   "band": [
+    0,
+    100
+   ]
+  },
+  "T4-06": {
+   "formula": "3.7e19/1e12/net/1e6",
+   "givens": {
+    "net": "1e12 mol/yr"
+   },
+   "unit": "million years",
+   "band": [
+    2,
+    8
+   ]
+  }
+ },
+ "fixed": {},
+ "counts": {
+  "items": 30,
+  "tiers": {
+   "1": 8,
+   "2": 8,
+   "3": 8,
+   "4": 6
+  },
+  "deck": 23,
+  "notes": 6,
+  "records": 3,
+  "recordsAll": 19
+ },
+ "heavy": [
+  "T2-05",
+  "T3-04",
+  "T3-08",
+  "T4-01",
+  "T4-04"
+ ],
+ "toy": {
+  "goal": [
+   0.002,
+   0.05
+  ]
+ }
+}

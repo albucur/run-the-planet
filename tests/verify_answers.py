@@ -132,7 +132,7 @@ def jpath(obj, path):
 if JS:
     sec = '3 constants'
     for key, rec in CONST.items():
-        if key.startswith('_') or key in ('ch2', 'ch3', 'ch4', 'ch5'): continue
+        if key.startswith('_') or key in ('ch2', 'ch3', 'ch4', 'ch5', 'ch6'): continue
         jv = JS['C'].get(key)
         check(jv is not None and rel(jv, rec['v']) < 1e-12, sec, 'constants.json == RTP_CH1.C.' + key, '%r vs %r' % (rec['v'], jv))
     check(abs(sum(CONST[k]['v'] for k in ['share_U238', 'share_U235', 'share_Th232', 'share_K40']) - 1) < 1e-9, sec, 'heat shares sum to 1')
@@ -887,6 +887,114 @@ if J5:
     art_dir = os.path.join(ROOT, 'assets', 'art', 'ch5')
     check(all(os.path.exists(os.path.join(art_dir, i_)) for i_ in used), sec, 'every Chapter V art file referenced exists', str(sorted(i_ for i_ in used if not os.path.exists(os.path.join(art_dir, i_)))))
     seed_count += ch5_draws
+
+
+# ---------------------------------------------------------------- 12. Chapter VI (The Oxygen Revolution, v1.8)
+sec = '12 chapter VI'
+K6 = json.load(open(os.path.join(HERE, 'answer-keys', 'ch6.json')))
+proc6 = subprocess.run(['node', os.path.join(HERE, 'dump_ch6.cjs'), str(SEEDS)], cwd=ROOT, capture_output=True, text=True)
+if proc6.returncode != 0:
+    check(False, sec, 'node dump of shipped Chapter VI JS', proc6.stderr[-800:]); J6 = None
+else:
+    J6 = json.loads(proc6.stdout); check(True, sec, 'node dump of shipped Chapter VI JS', '%d items, %d seeds' % (len(J6['items']), SEEDS))
+C6 = CONST.get('ch6', {})
+if J6:
+    for key, rec in C6.items():
+        if key.startswith('_'): continue
+        jv = J6['C'].get(key)
+        check(jv is not None and rel(jv, rec['v']) < 1e-12, sec, 'constants.json ch6.%s == RTP_CH6.C' % key, '%r vs %r' % (rec['v'], jv))
+    check(set(J6['C']) == set(k_ for k_ in C6 if not k_.startswith('_')), sec, 'every RTP_CH6.C constant is pinned in constants.json')
+    items6 = {it['id']: it for it in J6['items']}
+    check(len(items6) == K6['counts']['items'], sec, '30 items in shipped ch6 ride-data.js', str(len(items6)))
+    tiers6 = {}
+    for it in J6['items']: tiers6.setdefault(str(it['tier']), []).append(it)
+    check({k_: len(v_) for k_, v_ in tiers6.items()} == K6['counts']['tiers'], sec, 'tier pools 8/8/8/6')
+    check(sorted(it['id'] for it in J6['items'] if it['heavy'] == 1) == sorted(K6['heavy']), sec, 'heavy flags match the Chapter VI key (5 items)')
+    check(all((it['heavy'] == 1) == bool(it['heavyNote']) for it in J6['items']), sec, 'heavyNote present exactly when heavy: 1')
+    cvals6 = {k_: C6[k_]['v'] for k_ in C6 if not k_.startswith('_')}
+    ch6_draws = 0
+    for iid, spec in K6['seeded'].items():
+        it = items6[iid]; bad = []
+        syms = {g: sp.Symbol(g, positive=True) for g in spec['givens']}
+        loc = {'log': sp.log}; loc.update(syms); loc.update({c_: sp.Float(v_) for c_, v_ in cvals6.items()})
+        fn = sp.lambdify([syms[g] for g in spec['givens']], sp.sympify(spec['formula'], locals=loc), 'math')
+        names = list(spec['givens'].keys())
+        for d in it['draws']:
+            g = d['givens']
+            if len(d['parts']) != 1: bad.append('seed %d part count' % d['seed']); continue
+            jp = d['parts'][0]
+            pv = fn(*[g[n] for n in names])
+            if jp['unit'] != spec['unit']: bad.append('seed %d unit %s' % (d['seed'], jp['unit']))
+            if jp['unit'] not in jp['units'] or len(set(jp['units'])) < 3: bad.append('seed %d unit not offered' % d['seed'])
+            if not math.isfinite(jp['value']) or jp['value'] <= 0: bad.append('seed %d bad value' % d['seed'])
+            elif rel(jp['value'], pv) > 1e-6: bad.append('seed %d drift JS %.8g vs sympy %.8g' % (d['seed'], jp['value'], pv))
+            lo, hi = spec['band']
+            if not (lo <= jp['value'] <= hi): bad.append('seed %d out of band %.4g' % (d['seed'], jp['value']))
+            if d['tray'] is not None and (not any(x['ok'] for x in d['tray']) or all(x['ok'] for x in d['tray'])): bad.append('seed %d tray' % d['seed'])
+            ch6_draws += 1
+        check(not bad, sec, iid + ': %d seeds match sympy (%s), in band, units consistent' % (len(it['draws']), spec['formula']), '; '.join(bad[:4]))
+    for iid, it in items6.items():
+        bad = []
+        for d in it['draws']:
+            if it['fmt'] == 'mc' and (len(d['mc']) != 5 or sum(x['ok'] for x in d['mc']) != 1): bad.append('mc must be 5 options, one answer')
+            if it['fmt'] == 'commit' and (not d['commit'] or sum(x['ok'] for x in d['commit']) != 1): bad.append('commit needs one right option')
+            if it['fmt'] == 'plan' and (sum(x['decoy'] for x in d['steps']) != 1 or sum(x['ok'] for x in d['steps']) < 4): bad.append('plan structure')
+            if it['fmt'] == 'bug' and not (0 <= d['bug']['bad'] < d['bug']['n']): bad.append('bug index')
+            if it['fmt'] == 'argue' and (d['argue']['ok'] < d['argue']['need'] or d['argue']['rebutOk'] != 1): bad.append('argue structure')
+            if it['fmt'] == 'tools' and not d['tray']: bad.append('tools without tray')
+            if not d['hint']: bad.append('no hint')
+            if 'heavy' in (d['prompt'] or '').lower(): bad.append('heavy leaked into prompt')
+        check(not bad, sec, iid + ': %s structure over %d seeds' % (it['fmt'], len(it['draws'])), '; '.join(sorted(set(bad))[:3]))
+    S6 = J6['surveys']
+    bad = []
+    for sv in S6['VI1']:
+        if rel(sv['avgMm'], sv['totalCm'] * 10 / sv['bands']) > 1e-9: bad.append('average drift')
+        if sv['after'] not in (True, False): bad.append('after flag')
+    check(not bad, sec, 'Survey VI.1 Bands in the Core: %d seeds, average band = total thickness / bands' % len(S6['VI1']), '; '.join(sorted(set(bad))[:3]))
+    bad = []
+    for sv in S6['VI2']:
+        if rel(sv['net'], sv['prod'] - sv['resp'] - sv['sinks']) > 1e-9: bad.append('net drift')
+        if rel(sv['fillMyr'], 3.7e19 / 1e12 / sv['net'] / 1e6) > 1e-9: bad.append('fill time drift')
+    check(not bad, sec, 'Survey VI.2 Oxygen Budget: %d seeds, net = made - used back - sinks, fill time = 3.7e19 mol / net' % len(S6['VI2']), '; '.join(sorted(set(bad))[:3]))
+    bad = []
+    for sv in S6['VI3']:
+        f_ = 1 / (1 + (sv['O'] / 1e-5) ** 1.5)
+        if rel(sv['methaneShare'], f_) > 1e-9: bad.append('methane drift')
+        if rel(sv['cooling'], 20 * (1 - f_)) > 1e-9: bad.append('cooling drift')
+    check(not bad, sec, 'Survey VI.3 Methane Thermometer: %d seeds, f = 1/[1 + (O/1e-5)^1.5], cooling = 20 (1 - f)' % len(S6['VI3']), '; '.join(sorted(set(bad))[:3]))
+    bad = []
+    for sv in S6['VI4']:
+        if sorted(sv['shuffled']) != sorted(sv['correct']) or sv['shuffled'] == sv['correct']: bad.append('shuffle')
+        if sv['correct'] != ['pyrite', 'sif_on', 'bif', 'sif_off', 'glacial', 'redbeds']: bad.append('correct order')
+        dep = {x['id']: x for x in sv['depths']}
+        if not all(dep[a]['bottom'] == dep[b]['top'] for a, b in zip(sv['correct'], sv['correct'][1:])): bad.append('depths not contiguous')
+        if sv['goeTop'] != dep['sif_off']['top'] or sv['goeBottom'] != dep['sif_off']['bottom']: bad.append('GOE pin')
+    check(not bad, sec, 'Survey VI.4 Read the Rock Core: %d seeds, six layers jumbled, depths contiguous, Great Oxidation pinned where the sulfur signal switches off' % len(S6['VI4']), '; '.join(sorted(set(bad))[:3]))
+    ch6_draws += sum(len(v_) for v_ in S6.values())
+    for O_, want in (('1e-6', None), ('1e-5', 0.5), ('0.0001', None)):
+        pass
+    check(abs(J6['meth']['0.00001'] - 0.5) < 1e-12, sec, 'G1 methane at O = 10^-5 PAL: half left (%.3f)' % J6['meth']['0.00001'])
+    check(J6['meth']['0.000001'] > 0.95 and J6['meth']['0.0001'] < 0.05, sec, 'G2 methane falls as oxygen rises (%.3f at 10^-6 PAL, %.3f at 10^-4 PAL)' % (J6['meth']['0.000001'], J6['meth']['0.0001']))
+    MS = J6['toy']['missions']
+    for key_, v_ in sorted(MS.items()):
+        so = v_['solved']
+        if v_['kind'] == 'storm':
+            check(so['endO'] >= C6['storm_goal_PAL']['v'] and v_['start']['endO'] < C6['storm_goal_PAL']['v'], sec, 'OXYGEN LEDGER %s STORM MODE: start below 50%% of today, Demo solution reaches %.0f%% with the ozone shield in place' % (key_, 100 * so['endO']))
+        elif v_['kind'] == 'rule':
+            check((not v_['solvedIron']) and so['minT'] < 0 and so['maxRise'] > C6['fast_rise_PAL_per_10Myr']['v'], sec, 'OXYGEN LEDGER %s Break One Rule: no iron, oxygen jumps and the surface drops to %.1f C' % (key_, so['minT']))
+        else:
+            check(v_['solvedVerdict'] == 'ok' and v_['startVerdict'] != 'ok', sec, 'OXYGEN LEDGER %s: the starting settings fail (%s) and the Demo solution ends in the goal band (%.3f PAL)' % (key_, v_['startVerdict'], so['endO']))
+    dk6 = J6['deck']
+    check(len(dk6) == K6['counts']['deck'], sec, 'PLANET MANUAL: 23 Chapter VI cards', str(len(dk6)))
+    check(sum(1 for c_ in dk6 if c_['badge'] == 'VECTOR') == 0, sec, 'Badge audit: zero VECTOR badges in Chapter VI')
+    check(len(J6['notes']) == K6['counts']['notes'], sec, 'FIELD NOTES: 6 Chapter VI entries', str(len(J6['notes'])))
+    check(len(J6['records']) == K6['counts']['records'] and J6['recordsAll'] == K6['counts']['recordsAll'], sec, 'CORE SAMPLES: 3 Chapter VI records (19 total)', str([r_['id'] for r_ in J6['records']]))
+    used = set(J6['storyImgs']) | set(i_ for r_ in J6['records'] for i_ in r_['imgs'])
+    art_dir = os.path.join(ROOT, 'assets', 'art', 'ch6')
+    check(all(os.path.exists(os.path.join(art_dir, i_)) for i_ in used), sec, 'every Chapter VI art file referenced exists', str(sorted(i_ for i_ in used if not os.path.exists(os.path.join(art_dir, i_)))))
+    for extra_ in ('open.jpg', 'close.jpg'):
+        check(os.path.exists(os.path.join(art_dir, extra_)), sec, 'Chapter VI %s eye-candy art exists' % extra_)
+    seed_count += ch6_draws
 
 
 # ---------------------------------------------------------------- report

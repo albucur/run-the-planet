@@ -48,7 +48,7 @@
     h += '<div class="tier-tiles">';
     data.tiers.forEach(function (T) {
       var open = S.rideUnlocked(RCH, T.n), r = S.ride(RCH, T.n), cloak = T.cloaked && !open;
-      h += '<button class="btn ttile' + (cloak ? ' cloaked' : '') + '" type="button" data-tier="' + T.n + '" ' + (open ? '' : 'disabled') + '><b>TIER ' + T.n + ' · ' + (cloak ? '▒▒▒▒▒▒' : esc(T.name)) + '</b><span class="small">' + (cloak ? 'CLOAKED · perfect Tier 3 reveals it' : esc(T.scale) + ' · ' + T.draw + ' items · pass ' + T.pass) + '</span><span class="small">' + (r.tries ? 'best ' + r.best.toFixed(2) + (r.perfect ? ' · PERFECT' : r.pass ? ' · PASSED' : '') : open ? 'not flown yet' : 'locked') + '</span></button>';
+      h += '<button class="btn ttile' + (cloak ? ' cloaked' : '') + '" type="button" data-tier="' + T.n + '" ' + (open ? '' : 'disabled') + '><b>TIER ' + T.n + ' · ' + (cloak ? '• • • • • •' : esc(T.name)) + '</b><span class="small">' + (cloak ? 'CLOAKED · perfect Tier 3 reveals it' : esc(T.scale) + ' · ' + T.draw + ' items · pass ' + T.pass) + '</span><span class="small">' + (r.tries ? 'best ' + r.best.toFixed(2) + (r.perfect ? ' · PERFECT' : r.pass ? ' · PASSED' : '') : open ? 'not flown yet' : 'locked') + '</span></button>';
     });
     h += '</div><p class="small muted" style="margin-top:12px">Tier 1 unlocks Tier 2; Tier 2 unlocks Tier 3. A Tier 3 pass stamps HABITABILITY CERTIFIED on ' + (root.RTPChapters ? root.RTPChapters.get(RCH).system.replace('&', '&amp;') : 'Clock &amp; interior heat') + '.</p>';
     view.innerHTML = h;

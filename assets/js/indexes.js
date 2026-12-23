@@ -8,12 +8,14 @@
               2: { 1: 'DYNAMO · Listening mode', 2: 'DYNAMO · Self-winding mode', 3: 'DYNAMO · Reversal mode', 4: 'DYNAMO · Mars mode' },
               3: { 1: 'PLATE DRIVER · Drift mode', 2: 'PLATE DRIVER · Rift mode', 3: 'PLATE DRIVER · Stripes mode', 4: 'PLATE DRIVER · Subduction mode' },
               4: { 1: 'ENERGY BALANCE · Balance mode', 2: 'ENERGY BALANCE · Jars mode', 3: 'ENERGY BALANCE · Tube mode', 4: 'ENERGY BALANCE · Three Worlds mode' },
-              5: { 1: 'THERMOSTAT · Faint Sun mode', 2: 'THERMOSTAT · Weathering mode', 3: 'THERMOSTAT · Slow Loop mode', 4: 'THERMOSTAT · Feedback mode' } };
+              5: { 1: 'THERMOSTAT · Faint Sun mode', 2: 'THERMOSTAT · Weathering mode', 3: 'THERMOSTAT · Slow Loop mode', 4: 'THERMOSTAT · Feedback mode' },
+              6: { 1: 'OXYGEN LEDGER · Iron Bands mode', 2: 'OXYGEN LEDGER · Sources & Sinks mode', 3: 'OXYGEN LEDGER · Methane mode', 4: 'OXYGEN LEDGER · Ozone mode' } };
   var FS = { 1: { 1: 'Lava Lake Drill', 2: 'Granite Heat Hunt', 3: 'Date the Zircon', 4: 'Blue-Ice Meteorites' },
              2: { 1: 'Find the Core', 2: 'Wind the Dynamo', 3: 'Read the Lava Stack', 4: 'Mars or Earth?' },
              3: { 1: 'Rebuild Pangaea', 2: 'Read the Echo', 3: 'Measure the Stripes', 4: 'Trace the Slab' },
              4: { 1: 'Balance the Budget', 2: "Read Foote's Jars", 3: "Read Tyndall's Tube", 4: 'Mystery Planet' },
-             5: { 1: 'The Dim Sun Test', 2: 'Weathering Budget', 3: 'One Lap of the Loop', 4: 'Diagnose a Hothouse' } };
+             5: { 1: 'The Dim Sun Test', 2: 'Weathering Budget', 3: 'One Lap of the Loop', 4: 'Diagnose a Hothouse' },
+             6: { 1: 'Bands in the Core', 2: 'Oxygen Budget', 3: 'Methane Thermometer', 4: 'Read the Rock Core' } };
   function chapters() { return (CHM ? CHM.built() : [1]).filter(function (c) { return CHM ? !!CHM.data(c) || c === 1 : true; }); }
   function toys(box) {
     var chs = chapters(), last = chs[chs.length - 1], CM = CHM ? CHM.get(last) : { roman: 'I', title: '' };

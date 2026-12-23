@@ -1,5 +1,16 @@
 # CHANGES
 
+## v1.8 — Wed Dec 23, 2026 (ET) · Chapter VI · The Oxygen Revolution (complete on box; held for publishing with Chapter VII v1.9)
+- Added Chapter VI *The Oxygen Revolution* (oxygen & ozone, Hub gauge 6): files VI.1 *Rust in the Rocks*, VI.2 *The First Polluters*, VI.3 *The Methane Crash*, VI.4 *Learning to Breathe Poison* (`chapters/ch6/`), each with briefing story, console, manual, survey and firmware tabs.
+- Added the OXYGEN LEDGER console toy (`chapters/ch6/oxygenledger.js`, model `assets/js/ch6lib.js`) with four modes (Iron Bands, Sources & Sinks, Methane, Ozone), oxygen-source, iron-sink and volcanic-gas-sink dials, a 1-billion-year oxygen and temperature chart with the goal band, M1 to M3 + M4 BONUS, BREAK ONE RULE: REMOVE ALL IRON FROM THE OCEAN, and STORM MODE (ozone shield, VI.4).
+- Added four Chapter VI Field Surveys (`chapters/ch6/surveys.js`: *Bands in the Core*, *Oxygen Budget*, *Methane Thermometer*, *Read the Rock Core*), the Chapter VI ROX ASKS checkride (30 items, 4 tiers), 23 Chapter VI PLANET MANUAL cards (`assets/js/deck-data-ch6.js`), 6 FIELD NOTES and 3 CORE SAMPLES records (`assets/js/ch6-extras.js`), and Chapter VI art (`assets/art/ch6/`: 28 panels, bespoke `open.jpg` / `close.jpg`).
+- Polished `assets/art/ch6/p3.jpg` (removed a second blue-haired boy) and `p7.jpg` (removed a second Rox).
+- Fixed the Hub showing Chapter VI CLOSED / STABLE before play (`assets/js/store.js`); fixed the hidden Tier 4 Checkride name showing as empty boxes; made long *Read the Rock Core* layer notes wrap.
+- Extended the answer gate (`tests/answer-keys/ch6.json`, `tests/dump_ch6.cjs`) and the Playwright/flow gates to cover Chapter VI.
+- Bumped build label to `build v1.8`; regenerated `sw.js` as `rtp-v1.8` (359 precached entries).
+- All gates passed (answers 751/751; sweep 676 loads, 0 issues; storyfit 135 steps, 0 failures; uichecks 2339 loads, 0 failures; demopass 5/5; offline 128/128; smoke, flow, greps all exit 0). Not published: held until Chapter VII (`v1.9`) is complete, per Alex.
+- As-built records for Alex's review: `docs/plans/ch6-script.md`, `docs/plans/ch6-checkride-plan.md`.
+
 ## v1.7 — Wed Dec 23, 2026 (ET) · Character Art Audit & Redraws, Chapter Eye-Candy, Story Thumbnails
 - Audited all 159 shipped art panels across `cast/` and Chapters I–V; redrew 23 off-model or defective panels (`ch1/p8,p9,p11,p14`; `ch2/p6,p12,p24,p29`; `ch3/p10,p12,p14,p26`; `ch4/a2,a4,p1,p5,p8`; `ch5/p2,p6,p9,p10,p11,p12`) with strict character-bible consistency (Avi = blue hair + red sweater; Rox = girl with short dark bob + olive shirt + headset; Dusty = messy brown hair + white lab coat, no headset).
 - Added 10 distinct 16:9 opening & closing eye-candy artworks (`assets/art/ch1..ch5/{open,close}.jpg`) wired into chapter landing heroes, Checkride cards & Tier 3/4 certification results, and File 4 `SYSTEM STABLE` cards.

@@ -2,11 +2,11 @@
 (function (root) {
   'use strict';
   var KEY = 'rtp.v1', UI = 'rtp.ui.v1', SC = 'rtp.scmode';
-  var REQ = { 1: [1, 2, 3, 4], 2: [1, 2, 3, 4], 3: [1, 2, 3, 4], 4: [1, 2, 3, 4], 5: [1, 2, 3, 4] };
+  var REQ = { 1: [1, 2, 3, 4], 2: [1, 2, 3, 4], 3: [1, 2, 3, 4], 4: [1, 2, 3, 4], 5: [1, 2, 3, 4], 6: [1, 2, 3, 4] };
   var ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
   function fkey(n, sub) { return (ROMAN[n] || String(n)) + '.' + sub; }
   var EXPERT = 'STORM MODE';
-  var RTP_BUILD = 'v1.7';
+  var RTP_BUILD = 'v1.8';
   root.RTP_BUILD = RTP_BUILD;
   function ls() { try { return root.localStorage; } catch (e) { return null; } }
   function blank() { return { v: 1, ch: {} }; }
@@ -83,7 +83,9 @@
     4: { n: 4, roman: 'IV', title: 'The Blanket', system: 'Atmosphere & radiation', gauge: 4, files: 4,
          stableName: 'ATMOSPHERE &amp; RADIATION', next: 'Chapter V, The Thermostat.' },
     5: { n: 5, roman: 'V', title: 'The Thermostat', system: 'Carbon-silicate cycle', gauge: 5, files: 4,
-         stableName: 'CARBON-SILICATE CYCLE', next: 'Chapter VI, The Oxygen Revolution.' }
+         stableName: 'CARBON-SILICATE CYCLE', next: 'Chapter VI, The Oxygen Revolution.' },
+    6: { n: 6, roman: 'VI', title: 'The Oxygen Revolution', system: 'Oxygen & ozone', gauge: 6, files: 4,
+         stableName: 'OXYGEN &amp; OZONE', next: 'Chapter VII, Spinning Fluids.' }
   };
   function get(n) { return LIST[n] || LIST[1]; }
   function data(n) { return root['RTP_CH' + n + '_DATA'] || null; }

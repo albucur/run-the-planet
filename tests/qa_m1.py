@@ -50,7 +50,16 @@ CH5_PAGES=['chapters/ch5/index.html',
  'chapters/ch5/ride.html','archive/record.html?id=CS5-1','archive/record.html?id=CS5-2','archive/record.html?id=CS5-3']
 PAGES=PAGES+CH5_PAGES
 SHOTSET.update({'chapters/ch5/index.html':'ch5','chapters/ch5/f2/index.html#story':'ch5-f2-story','chapters/ch5/f1/index.html#toy':'ch5-f1-toy','chapters/ch5/f4/index.html#field':'ch5-f4-field','chapters/ch5/ride.html':'ch5-ride'})
-STORY_LEN="(location.pathname.includes('/ch5/')?RTP_CH5_DATA:(location.pathname.includes('/ch4/')?RTP_CH4_DATA:(location.pathname.includes('/ch3/')?RTP_CH3_DATA:(window.RTP_CH2_DATA&&location.pathname.includes('/ch2/')?RTP_CH2_DATA:RTP_CH1_DATA)))).story[%s].length"
+# Chapter VI (v1.8): same views as Chapter V, plus Chapter VI CORE SAMPLES records
+CH6_PAGES=['chapters/ch6/index.html',
+ 'chapters/ch6/f1/index.html#story','chapters/ch6/f2/index.html#story','chapters/ch6/f3/index.html#story','chapters/ch6/f4/index.html#story',
+ 'chapters/ch6/f1/index.html#toy','chapters/ch6/f2/index.html#toy','chapters/ch6/f3/index.html#toy','chapters/ch6/f4/index.html#toy',
+ 'chapters/ch6/f1/index.html#field','chapters/ch6/f2/index.html#field','chapters/ch6/f3/index.html#field','chapters/ch6/f4/index.html#field',
+ 'chapters/ch6/f1/index.html#code','chapters/ch6/f2/index.html#code','chapters/ch6/f3/index.html#log','chapters/ch6/f4/index.html#log',
+ 'chapters/ch6/ride.html','archive/record.html?id=CS6-1','archive/record.html?id=CS6-2','archive/record.html?id=CS6-3']
+PAGES=PAGES+CH6_PAGES
+SHOTSET.update({'chapters/ch6/index.html':'ch6','chapters/ch6/f2/index.html#story':'ch6-f2-story','chapters/ch6/f1/index.html#toy':'ch6-f1-toy','chapters/ch6/f4/index.html#field':'ch6-f4-field','chapters/ch6/ride.html':'ch6-ride'})
+STORY_LEN="(location.pathname.includes('/ch6/')?RTP_CH6_DATA:(location.pathname.includes('/ch5/')?RTP_CH5_DATA:(location.pathname.includes('/ch4/')?RTP_CH4_DATA:(location.pathname.includes('/ch3/')?RTP_CH3_DATA:(window.RTP_CH2_DATA&&location.pathname.includes('/ch2/')?RTP_CH2_DATA:RTP_CH1_DATA))))).story[%s].length"
 VPS=[(768,1024),(1024,768),(1180,820),(1440,900)]
 CHECK="""()=>({ov:document.documentElement.scrollWidth-document.documentElement.clientWidth,
  kerr:document.querySelectorAll('.katex-error').length, katex:document.querySelectorAll('.katex').length,
@@ -510,6 +519,79 @@ async def flows(b):
     out.append(f"CH5 DEMO checkride SHOW ANSWER: {demo_ride}")
     out.append(f"CH5 HEAVY notes in data: {len(notes2)}; ride runs checked: {rides2}; student/Demo-visible leaks: {leaks2 or 0}")
     if leaks2: errs.append('ch5 heavy leaks ' + str(leaks2))
+    # ---------------- Chapter VI (v1.8) ----------------
+    ch6 = []
+    for n in [1, 2, 3, 4]:
+        await pg.goto(BASE + f'chapters/ch6/f{n}/index.html#story'); await pg.wait_for_timeout(300)
+        k = await pg.evaluate("document.querySelectorAll('.story-nav .dots i').length")
+        for i in range(k - 1): await pg.click('[data-next]')
+        await pg.click('[data-done]'); await pg.wait_for_timeout(250)
+        res = []
+        for m in ['M1', 'M2', 'M3', 'M4']:
+            r_ = await pg.evaluate(f"(()=>{{const t=window.RTP_TOY_LEDGER; t.mission('{m}'); const x=t.solve(); return x && x.stars}})()")
+            res.append(r_)
+        await pg.evaluate("location.hash='field'"); await pg.wait_for_timeout(300)
+        fs_ = await pg.evaluate(f"window.RTP_SURVEY_VI{n}.solve().stars")
+        dn = await pg.evaluate(f"RTPStore.realDone(6,{n})")
+        ch6.append(f"VI.{n} toy stars {res} survey {fs_} closed {dn}")
+        if not all(x and x > 0 for x in res) or not fs_ or not dn: errs.append(f'VI.{n} demo solve did not pass: {res} {fs_} {dn}')
+    out.append('CH6 FILES ' + ' | '.join(ch6))
+    # Demo SHOW ANSWER / PLUG IN on Chapter IV console, survey and checkride; heavyNote never visible
+    notes2 = await pg.evaluate("window.RTP_RIDE_CH6 ? RTP_RIDE_CH6.items.filter(i=>i.heavy).map(i=>i.heavyNote) : null")
+    if notes2 is None:
+        await pg.goto(BASE + 'chapters/ch6/ride.html'); await pg.wait_for_timeout(300)
+        notes2 = await pg.evaluate("window.RTP_RIDE_CH6.items.filter(i=>i.heavy).map(i=>i.heavyNote)")
+    leaks2 = []
+    ctxd = await b.new_context(viewport={'width': 1180, 'height': 820}, service_workers='block'); await ctxd.add_init_script("sessionStorage.setItem('rtp.mode','demo')")
+    pd = await ctxd.new_page(); ed = []; pd.on('pageerror', lambda e: ed.append(str(e)[:150]))
+    demo_res = []
+    for u, tab in [('chapters/ch6/f1/index.html', 'toy'), ('chapters/ch6/f3/index.html', 'toy'), ('chapters/ch6/f1/index.html', 'field'), ('chapters/ch6/f4/index.html', 'field')]:
+        await pd.goto(BASE + u); await pd.evaluate(f"location.hash='{tab}'"); await pd.wait_for_timeout(400)
+        btn = pd.locator('[data-demo-solve]')
+        vis = await btn.count() and await btn.first.is_visible()
+        if vis:
+            await btn.first.click(); await pd.wait_for_timeout(400)
+            plug = pd.locator('.modal [data-plug], .modal button:has-text("PLUG IN")')
+            if await plug.count():
+                await plug.first.click(); await pd.wait_for_timeout(400)
+            txt = await pd.evaluate("(document.querySelector('.modal')||{}).innerText||''")
+            fb_ = await pd.evaluate("([...document.querySelectorAll('.feedback')].filter(e=>e.offsetParent!==null).pop()||{}).textContent||''")
+            demo_res.append(f"{u.split('/')[2]} {tab}: button shown, modal {len(txt)} chars, feedback {fb_[:50]!r}")
+            await pd.keyboard.press('Escape')
+        else:
+            demo_res.append(f"{u.split('/')[2]} {tab}: SHOW ANSWER button missing"); errs.append('demo solve button missing ' + u + '#' + tab)
+    out.append('CH6 DEMO SHOW ANSWER / PLUG IN: ' + ' | '.join(demo_res) + f' errs {ed}')
+    errs.extend(ed)
+    await ctxd.close()
+    for u in CH6_PAGES:
+        await pg.goto(BASE + u); await pg.wait_for_timeout(250)
+        t = await pg.evaluate("document.body.innerText")
+        if re.search(r'heavy', t, re.I) or any(nn and nn[:40] in t for nn in notes2): leaks2.append(u)
+    await pg.goto(BASE + 'chapters/ch6/ride.html'); await pg.wait_for_timeout(200)
+    await pg.evaluate("[1,2,3].forEach(t=>RTPStore.setRide(6,t,{score:99,pass:true,perfect:true}))")
+    rides2 = 0; demo_ride = None
+    for tier in [1, 2, 3, 4]:
+        for seed in range(1, 9):
+            await pg.goto(BASE + 'chapters/ch6/ride.html'); await pg.wait_for_timeout(150)
+            ok = await pg.evaluate(f"(()=>{{RTP_RIDE.start({tier},{seed},{{noSplash:true}}); const st=RTP_RIDE.state(); if(!st) return 'locked'; let txt=''; for(let i=0;i<st.n;i++){{txt+=document.body.innerText; RTP_RIDE.solveCurrent(); txt+=document.body.innerText; RTP_RIDE.next();}} return txt}})()")
+            if ok == 'locked': leaks2.append(f'ch6 ride t{tier} s{seed} LOCKED (not checked)'); continue
+            rides2 += 1
+            if re.search(r'heavy', ok, re.I) or any(nn and nn[:40] in ok for nn in notes2): leaks2.append(f'ch6 ride t{tier} s{seed}')
+    ctxd = await b.new_context(viewport={'width': 1180, 'height': 820}, service_workers='block'); await ctxd.add_init_script("sessionStorage.setItem('rtp.mode','demo')")
+    pd = await ctxd.new_page()
+    await pd.goto(BASE + 'chapters/ch6/ride.html'); await pd.wait_for_timeout(300)
+    await pd.evaluate("RTP_RIDE.start(1,3,{noSplash:true})"); await pd.wait_for_timeout(300)
+    btn = pd.locator('[data-demo-solve]')
+    demo_ride = {'button': bool(await btn.count() and await btn.first.is_visible())}
+    if demo_ride['button']:
+        await btn.first.click(); await pd.wait_for_timeout(400)
+        demo_ride['modal'] = (await pd.evaluate("(document.querySelector('.modal')||{}).innerText||''"))[:80].replace('\n', ' ')
+    t = await pd.evaluate("document.body.innerText")
+    if re.search(r'heavy', t, re.I) or any(nn and nn[:40] in t for nn in notes2): leaks2.append('ch6 ride demo')
+    await ctxd.close()
+    out.append(f"CH6 DEMO checkride SHOW ANSWER: {demo_ride}")
+    out.append(f"CH6 HEAVY notes in data: {len(notes2)}; ride runs checked: {rides2}; student/Demo-visible leaks: {leaks2 or 0}")
+    if leaks2: errs.append('ch6 heavy leaks ' + str(leaks2))
     out.append(f"FLOW page errors: {errs}")
     await ctx.close(); return out
 async def offline(b):
@@ -660,9 +742,9 @@ async def main():
         b=await p.chromium.launch()
         if 'sweep' in which:
             i1,e1,l1=await sweep(b,'',PAGES,True)
-            i2,e2,l2=await sweep(b,'prof',['index.html','admin/index.html','chapters/ch1/f3/index.html#toy','chapters/ch1/ride.html','deck/index.html','chapters/ch2/f2/index.html#toy','chapters/ch2/f1/index.html#field','chapters/ch2/ride.html','chapters/ch3/f2/index.html#toy','chapters/ch3/f1/index.html#field','chapters/ch3/ride.html','chapters/ch4/f2/index.html#toy','chapters/ch4/f4/index.html#field','chapters/ch4/ride.html','chapters/ch5/f2/index.html#toy','chapters/ch5/f4/index.html#field','chapters/ch5/ride.html'],True)
-            i3,e3,l3=await sweep(b,'demo',['index.html','chapters/ch1/index.html','chapters/ch1/ride.html','chapters/ch2/index.html','chapters/ch2/f3/index.html#toy','chapters/ch2/ride.html','chapters/ch3/index.html','chapters/ch3/f1/index.html#field','chapters/ch3/ride.html','chapters/ch4/index.html','chapters/ch4/f1/index.html#toy','chapters/ch4/f4/index.html#field','chapters/ch4/ride.html','chapters/ch5/index.html','chapters/ch5/f1/index.html#toy','chapters/ch5/f4/index.html#field','chapters/ch5/ride.html'],False)
-            print(f"SWEEP page loads: {l1+l2+l3} ({len(PAGES)} student pages incl. Chapters II, III, IV and V + 14 prof + 13 demo, x4 viewports)")
+            i2,e2,l2=await sweep(b,'prof',['index.html','admin/index.html','chapters/ch1/f3/index.html#toy','chapters/ch1/ride.html','deck/index.html','chapters/ch2/f2/index.html#toy','chapters/ch2/f1/index.html#field','chapters/ch2/ride.html','chapters/ch3/f2/index.html#toy','chapters/ch3/f1/index.html#field','chapters/ch3/ride.html','chapters/ch4/f2/index.html#toy','chapters/ch4/f4/index.html#field','chapters/ch4/ride.html','chapters/ch5/f2/index.html#toy','chapters/ch5/f4/index.html#field','chapters/ch5/ride.html','chapters/ch6/f2/index.html#toy','chapters/ch6/f4/index.html#field','chapters/ch6/ride.html'],True)
+            i3,e3,l3=await sweep(b,'demo',['index.html','chapters/ch1/index.html','chapters/ch1/ride.html','chapters/ch2/index.html','chapters/ch2/f3/index.html#toy','chapters/ch2/ride.html','chapters/ch3/index.html','chapters/ch3/f1/index.html#field','chapters/ch3/ride.html','chapters/ch4/index.html','chapters/ch4/f1/index.html#toy','chapters/ch4/f4/index.html#field','chapters/ch4/ride.html','chapters/ch5/index.html','chapters/ch5/f1/index.html#toy','chapters/ch5/f4/index.html#field','chapters/ch5/ride.html','chapters/ch6/index.html','chapters/ch6/f1/index.html#toy','chapters/ch6/f4/index.html#field','chapters/ch6/ride.html'],False)
+            print(f"SWEEP page loads: {l1+l2+l3} ({len(PAGES)} student pages incl. Chapters II, III, IV, V and VI + 17 prof + 17 demo, x4 viewports)")
             print("SWEEP issues:", len(i1+i2+i3)); [print('  '+x) for x in (i1+i2+i3)]
             print("SWEEP external requests:", sorted(e1|e2|e3) or 0)
         if 'storyfit' in which:

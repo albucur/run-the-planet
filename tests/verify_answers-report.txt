@@ -665,6 +665,105 @@ PASS  Badge audit: zero VECTOR badges in Chapter V
 PASS  FIELD NOTES: 6 Chapter V entries   [6]
 PASS  CORE SAMPLES: 3 Chapter V records (16 total)   [['CS5-1', 'CS5-2', 'CS5-3']]
 PASS  every Chapter V art file referenced exists   [[]]
+== 12 chapter VI
+PASS  node dump of shipped Chapter VI JS   [30 items, 200 seeds]
+PASS  constants.json ch6.source_PAL_per_Gyr == RTP_CH6.C   [0.12 vs 0.12]
+PASS  constants.json ch6.iron_capacity_PAL == RTP_CH6.C   [0.03 vs 0.03]
+PASS  constants.json ch6.volc_capacity_PAL == RTP_CH6.C   [0.02 vs 0.02]
+PASS  constants.json ch6.volc_share == RTP_CH6.C   [0.6 vs 0.6]
+PASS  constants.json ch6.start_O_PAL == RTP_CH6.C   [1e-07 vs 1e-07]
+PASS  constants.json ch6.warm_with_methane_C == RTP_CH6.C   [14 vs 14]
+PASS  constants.json ch6.cold_without_methane_C == RTP_CH6.C   [-6 vs -6]
+PASS  constants.json ch6.half_methane_PAL == RTP_CH6.C   [1e-05 vs 1e-05]
+PASS  constants.json ch6.methane_power == RTP_CH6.C   [1.5 vs 1.5]
+PASS  constants.json ch6.thermostat_Gyr == RTP_CH6.C   [0.1 vs 0.1]
+PASS  constants.json ch6.ice_below_C == RTP_CH6.C   [0 vs 0]
+PASS  constants.json ch6.goal_lo_PAL == RTP_CH6.C   [0.002 vs 0.002]
+PASS  constants.json ch6.goal_hi_PAL == RTP_CH6.C   [0.05 vs 0.05]
+PASS  constants.json ch6.fast_rise_PAL_per_10Myr == RTP_CH6.C   [0.03 vs 0.03]
+PASS  constants.json ch6.ozone_on_PAL == RTP_CH6.C   [0.01 vs 0.01]
+PASS  constants.json ch6.storm_goal_PAL == RTP_CH6.C   [0.5 vs 0.5]
+PASS  constants.json ch6.o2_half_destroy_PAL == RTP_CH6.C   [0.001 vs 0.001]
+PASS  constants.json ch6.air_O2_mol == RTP_CH6.C   [3.7e+19 vs 37000000000000000000]
+PASS  constants.json ch6.net_prod_Tmol_yr == RTP_CH6.C   [10 vs 10]
+PASS  constants.json ch6.cloud_year == RTP_CH6.C   [1968 vs 1968]
+PASS  constants.json ch6.margulis_year == RTP_CH6.C   [1967 vs 1967]
+PASS  constants.json ch6.farquhar_year == RTP_CH6.C   [2000 vs 2000]
+PASS  every RTP_CH6.C constant is pinned in constants.json
+PASS  30 items in shipped ch6 ride-data.js   [30]
+PASS  tier pools 8/8/8/6
+PASS  heavy flags match the Chapter VI key (5 items)
+PASS  heavyNote present exactly when heavy: 1
+PASS  T1-02: 200 seeds match sympy (tot*10/n), in band, units consistent
+PASS  T1-06: 200 seeds match sympy (p-u-s), in band, units consistent
+PASS  T2-03: 200 seeds match sympy (3.7e19/1e12/net/1e6), in band, units consistent
+PASS  T2-05: 200 seeds match sympy (100/(1+(O/1e-5)**1.5)), in band, units consistent
+PASS  T2-07: 200 seeds match sympy (20*(1-f)), in band, units consistent
+PASS  T3-02: 200 seeds match sympy (tot*10/d), in band, units consistent
+PASS  T3-04: 200 seeds match sympy (3.7e19/(t*1e6)/1e12), in band, units consistent
+PASS  T3-08: 200 seeds match sympy (20*(1-1/(1+(O/1e-5)**1.5))), in band, units consistent
+PASS  T4-01: 200 seeds match sympy (p-u-s), in band, units consistent
+PASS  T4-04: 200 seeds match sympy (100/(1+(O/1e-5)**1.5)), in band, units consistent
+PASS  T4-06: 200 seeds match sympy (3.7e19/1e12/net/1e6), in band, units consistent
+PASS  T1-01: mc structure over 200 seeds
+PASS  T1-02: tools structure over 200 seeds
+PASS  T1-03: commit structure over 200 seeds
+PASS  T1-04: bug structure over 200 seeds
+PASS  T1-05: mc structure over 200 seeds
+PASS  T1-06: tools structure over 200 seeds
+PASS  T1-07: commit structure over 200 seeds
+PASS  T1-08: mc structure over 200 seeds
+PASS  T2-01: commit structure over 200 seeds
+PASS  T2-02: bug structure over 200 seeds
+PASS  T2-03: tools structure over 200 seeds
+PASS  T2-04: mc structure over 200 seeds
+PASS  T2-05: tools structure over 200 seeds
+PASS  T2-06: commit structure over 200 seeds
+PASS  T2-07: tools structure over 200 seeds
+PASS  T2-08: mc structure over 200 seeds
+PASS  T3-01: commit structure over 200 seeds
+PASS  T3-02: tools structure over 200 seeds
+PASS  T3-03: bug structure over 200 seeds
+PASS  T3-04: tools structure over 200 seeds
+PASS  T3-05: mc structure over 200 seeds
+PASS  T3-06: commit structure over 200 seeds
+PASS  T3-07: plan structure over 200 seeds
+PASS  T3-08: tools structure over 200 seeds
+PASS  T4-01: tools structure over 200 seeds
+PASS  T4-02: argue structure over 200 seeds
+PASS  T4-03: commit structure over 200 seeds
+PASS  T4-04: tools structure over 200 seeds
+PASS  T4-05: mc structure over 200 seeds
+PASS  T4-06: tools structure over 200 seeds
+PASS  Survey VI.1 Bands in the Core: 200 seeds, average band = total thickness / bands
+PASS  Survey VI.2 Oxygen Budget: 200 seeds, net = made - used back - sinks, fill time = 3.7e19 mol / net
+PASS  Survey VI.3 Methane Thermometer: 200 seeds, f = 1/[1 + (O/1e-5)^1.5], cooling = 20 (1 - f)
+PASS  Survey VI.4 Read the Rock Core: 200 seeds, six layers jumbled, depths contiguous, Great Oxidation pinned where the sulfur signal switches off
+PASS  G1 methane at O = 10^-5 PAL: half left (0.500)
+PASS  G2 methane falls as oxygen rises (0.969 at 10^-6 PAL, 0.031 at 10^-4 PAL)
+PASS  OXYGEN LEDGER 1-M1: the starting settings fail (low) and the Demo solution ends in the goal band (0.012 PAL)
+PASS  OXYGEN LEDGER 1-M2: the starting settings fail (low) and the Demo solution ends in the goal band (0.012 PAL)
+PASS  OXYGEN LEDGER 1-M3: the starting settings fail (low) and the Demo solution ends in the goal band (0.012 PAL)
+PASS  OXYGEN LEDGER 1-M4 Break One Rule: no iron, oxygen jumps and the surface drops to -5.2 C
+PASS  OXYGEN LEDGER 2-M1: the starting settings fail (high) and the Demo solution ends in the goal band (0.012 PAL)
+PASS  OXYGEN LEDGER 2-M2: the starting settings fail (fast) and the Demo solution ends in the goal band (0.012 PAL)
+PASS  OXYGEN LEDGER 2-M3: the starting settings fail (high) and the Demo solution ends in the goal band (0.012 PAL)
+PASS  OXYGEN LEDGER 2-M4 Break One Rule: no iron, oxygen jumps and the surface drops to -5.2 C
+PASS  OXYGEN LEDGER 3-M1: the starting settings fail (high) and the Demo solution ends in the goal band (0.012 PAL)
+PASS  OXYGEN LEDGER 3-M2: the starting settings fail (low) and the Demo solution ends in the goal band (0.012 PAL)
+PASS  OXYGEN LEDGER 3-M3: the starting settings fail (high) and the Demo solution ends in the goal band (0.012 PAL)
+PASS  OXYGEN LEDGER 3-M4 Break One Rule: no iron, oxygen jumps and the surface drops to -5.2 C
+PASS  OXYGEN LEDGER 4-M1: the starting settings fail (low) and the Demo solution ends in the goal band (0.012 PAL)
+PASS  OXYGEN LEDGER 4-M2: the starting settings fail (high) and the Demo solution ends in the goal band (0.012 PAL)
+PASS  OXYGEN LEDGER 4-M3: the starting settings fail (low) and the Demo solution ends in the goal band (0.012 PAL)
+PASS  OXYGEN LEDGER 4-M4 STORM MODE: start below 50% of today, Demo solution reaches 67% with the ozone shield in place
+PASS  PLANET MANUAL: 23 Chapter VI cards   [23]
+PASS  Badge audit: zero VECTOR badges in Chapter VI
+PASS  FIELD NOTES: 6 Chapter VI entries   [6]
+PASS  CORE SAMPLES: 3 Chapter VI records (19 total)   [['CS6-1', 'CS6-2', 'CS6-3']]
+PASS  every Chapter VI art file referenced exists   [[]]
+PASS  Chapter VI open.jpg eye-candy art exists
+PASS  Chapter VI close.jpg eye-candy art exists
 
-SUMMARY: 653 checks, 653 passed, 0 failed; 17600 seeded draws verified (200 seeds x 20 numeric items)
+SUMMARY: 751 checks, 751 passed, 0 failed; 20600 seeded draws verified (200 seeds x 20 numeric items)
 EXIT 0

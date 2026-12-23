@@ -1,6 +1,31 @@
 # STATUS: Run the Planet
 
-**Updated:** Wed Dec 23, 2026 (ET) · **Build:** v1.7 (Character Art Audit & Redraws + Chapter Opening/Closing Eye-Candy + Story Landing Thumbnails) published live on https://albucur.github.io/run-the-planet/index.html (Wed Dec 23, 2026 ET) · **Owner:** Alex Bucur
+**Updated:** Wed Dec 23, 2026 (ET) · **Build:** v1.8 (Chapter VI · The Oxygen Revolution) complete and gate-verified on the box, held for publishing with Chapter VII (v1.9); live site still v1.7 (Character Art Audit & Redraws + Chapter Opening/Closing Eye-Candy + Story Landing Thumbnails) published live on https://albucur.github.io/run-the-planet/index.html (Wed Dec 23, 2026 ET) · **Owner:** Alex Bucur
+
+## v1.8 Chapter VI · The Oxygen Revolution (complete and gate-verified on box, Wed Dec 23, 2026 ET)
+- **Status:** **Complete and gate-verified on the box**, committed locally on `main`, **not published**. Held for publishing together with Chapter VII (`v1.9`) per Alex's instruction (queue Chapter VII and publish only after it is complete; keep version control and backups). The live site stays on `v1.7`. Build label `build v1.8`; service worker cache `rtp-v1.8` (359 precache entries; `refs/` and dev folders excluded).
+- **What changed in `v1.8`:**
+  - Chapter VI *The Oxygen Revolution* (oxygen & ozone, Hub gauge 6): four files VI.1 *Rust in the Rocks*, VI.2 *The First Polluters*, VI.3 *The Methane Crash*, VI.4 *Learning to Breathe Poison*, each with BRIEFING, CONSOLE, MANUAL, SURVEY and FIRMWARE tabs (`chapters/ch6/`).
+  - Signature console toy **OXYGEN LEDGER** (`chapters/ch6/oxygenledger.js`, model in `assets/js/ch6lib.js`): one mode per file (Iron Bands, Sources & Sinks, Methane, Ozone); oxygen-source, iron-sink and volcanic-gas-sink dials; RUN 1 BILLION YEARS draws oxygen (log scale) and surface temperature from 2.8 to 1.8 billion years ago with the 0.2% to 5% of today goal band; M1 to M3 + M4 BONUS; BREAK ONE RULE: REMOVE ALL IRON FROM THE OCEAN (BONUS, VI.1 to VI.3 M4); STORM MODE (BONUS, VI.4 M4: oxygen ends at or above 50% of today, ozone shield in place).
+  - Four Chapter VI Field Surveys (`chapters/ch6/surveys.js`): *Bands in the Core*, *Oxygen Budget*, *Methane Thermometer*, *Read the Rock Core* (flagship: order six core layers oldest at the bottom and pin the Great Oxidation where the odd sulfur signal switches off).
+  - Chapter VI ROX ASKS checkride (`chapters/ch6/ride.html`, `ride-data.js`): 30 items, 4 tiers (8/8/8/6), 5 heavy items (data only). 23 Chapter VI PLANET MANUAL cards (`assets/js/deck-data-ch6.js`); 6 FIELD NOTES and 3 CORE SAMPLES records (`assets/js/ch6-extras.js`): *The Sulfur Signal*, *Margulis's Rejections*, *Snowball Escape* (stays open). Chapter VI art in `assets/art/ch6/`: 28 panels plus bespoke opening `open.jpg` and closing `close.jpg`; polished `p3.jpg` (VI.1-P5) and `p7.jpg` (VI.2-P5) so each shows only Avi, Rox and Dusty. Chapter landing page uses the v1.7 layout (opening hero, story cards with titles and thumbnails, Checkride card with the closing vista).
+  - Finish-pass fixes: the Hub marked Chapter VI CLOSED / STABLE before any play (chapter requirements list stopped at Chapter V; fixed in `assets/js/store.js`); the hidden Tier 4 name on every Checkride showed as empty boxes (now "• • • • • •" on all chapters); *Read the Rock Core* long layer notes were cut at the right edge (now wrap).
+  - Answer gate extended with `tests/answer-keys/ch6.json` and `tests/dump_ch6.cjs`; Playwright/flow gates extended to Chapter VI.
+- **Gate suite (final files, `RTP_DEMO_PASS` via env; first attempt stalled because a stale local server already held port 18931, re-run on port 18961, started 14:27 ET, finished 15:04 ET):** ALL GATES PASSED (exit 0):
+  - `answers`: exit 0 · 751/751 checks passed, 20,600 seeded draws verified.
+  - `qa_m1` (storyfit sweep flows offline uichecks demopass): exit 0.
+    - `sweep`: 676 page loads, 0 issues, 0 external requests.
+    - `storyfit`: 135 story steps per landscape viewport (student & Professor), 0 failures; portrait rotate prompt OK.
+    - `uichecks`: 2339 loads, 0 failures, 0 small-font hits, 0 banned-word hits, rotate prompt hidden in landscape.
+    - `demopass`: 5/5 passed.
+    - `flows`: Chapters II to VI files all close with 3-star toy missions and 3-star surveys; 0 page errors; Chapter VI: 5 heavy notes in data, 32 ride runs checked, 0 student/Demo-visible leaks.
+    - `offline`: 128/128 pages offline from `rtp-v1.8` (5504/5504 responses from SW), old caches deleted, 0 external requests.
+  - `smoke`: exit 0 · ALL CLEAN.
+  - `flow`: exit 0 · Chapters I to VI certified; all Chapter VI files close with 3-star toy missions and 3-star surveys; Chapter VI guard violations over 300 seeds x 4 tiers: 0; archive 19 open / 0 sealed after Chapter VI; errors [].
+  - `greps`: exit 0 · all 9 PASS.
+- **Visual inspection (1180×820):** 38 `/tmp/rtp-v18-*.png` screenshots (Hub, Chapter VI landing, briefing/story, toy, survey, checkride and per-file tabs). Lower parts of the VI.4 survey and the landing-page closing card sit below the fold at 1180×820 until scrolled, as in earlier chapters.
+- **Release archive:** Packing in progress (filled in below before commit).
+- As-built records: `docs/plans/ch6-script.md`, `docs/plans/ch6-checkride-plan.md`.
 
 ## v1.7 Character Art Audit, Chapter Eye-Candy & Story Thumbnails (Wed Dec 23, 2026 ET)
 - **Status:** **Published live** on Wed Dec 23, 2026 (ET) to GitHub Pages (`main` root): https://albucur.github.io/run-the-planet/index.html . Build label `build v1.7`; service worker cache `rtp-v1.7` (316 precache entries; `refs/` and dev folders excluded).
