@@ -18,7 +18,7 @@
  },
  "story": {
   "1": [
-   P("IV.1-P1", 1, "LAB", "p1.jpg", "A crewmate points out at the sunlit Earth in the big window while the learner and Rox look on", [
+   P("IV.1-P1", 1, "LAB", "p1.jpg", "The learner points out at the sunlit Earth in the big window while Rox and Dusty look on", [
     ["n", "PLATE TECTONICS: STABLE. ATMOSPHERE & RADIATION: OFFLINE. EARTH SURFACE: A SUSPICIOUSLY PLEASANT 15 °C."],
     ["a", "Okay, quick one. Sunlight comes in, heat goes out. Easy budget, like my allowance."],
     ["f", "My allowance also goes out faster than it comes in."]]),

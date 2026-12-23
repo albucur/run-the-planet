@@ -180,6 +180,7 @@
     S.setRide(RCH, run.tier, { score: sum, pass: pass, perfect: perfect });
     var h = '<div class="card" style="margin-top:10px;text-align:center"><div class="kicker">TIER ' + run.tier + ' · ' + esc(T.name) + ' · RESULT</div><h2>' + sum.toFixed(2) + ' of ' + T.draw + ' · need ' + T.pass + '</h2>' +
       '<p>' + (pass ? (perfect ? 'ROX: “Perfect. Don\'t let it go to your head.”' : 'ROX: “Pass. Signed.”') : 'ROX: “Not yet. Fly it again.”') + '</p>';
+    if (pass && run.tier >= 3) h += '<div class="close-vista"><img src="' + BASE + 'assets/art/ch' + RCH + '/close.jpg" alt="Chapter ' + RRN + ' closing vista"></div>';
     if (pass && run.tier === 3) h += '<p><span class="stamp-big" style="color:var(--gold);border-color:var(--gold)">HABITABILITY CERTIFIED</span></p>' + (!wasCert ? '<p class="small">Stamped on ' + (root.RTPChapters ? root.RTPChapters.get(RCH).system.replace('&', '&amp;') : 'Clock &amp; interior heat') + ' at CONTROL.</p>' : '');
     if (perfect && run.tier === 3) h += '<p class="small">Something on the board just uncloaked.</p>';
     h += '<div class="row" style="justify-content:center"><button class="btn primary" type="button" data-home>BACK TO TIERS</button><a class="btn" href="' + BASE + 'index.html">CONTROL</a></div></div>';

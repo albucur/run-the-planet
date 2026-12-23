@@ -1,6 +1,6 @@
 # HANDOVER: Run the Planet (zero-start guide)
 
-**Dated:** Wed Dec 23, 2026 (ET) · **Owner:** Alex Bucur (GitHub `albucur`) · **Current build:** `v1.6` (Deep Time Control UI rebuild + Chapters II–V) published live on https://albucur.github.io/run-the-planet/index.html on Wed Dec 23, 2026 (ET) (cache `rtp-v1.6`)
+**Dated:** Wed Dec 23, 2026 (ET) · **Owner:** Alex Bucur (GitHub `albucur`) · **Current build:** `v1.7` (Deep Time Control UI rebuild + Chapters II–V) published live on https://albucur.github.io/run-the-planet/index.html on Wed Dec 23, 2026 (ET) (cache `rtp-v1.7`)
 **Audience:** a Grok Bot on a DIFFERENT account that knows nothing about this app, has no access to the previous bot's computer or store, and has only this repo.
 
 Read in this order: `README-FIRST.md` → `handover/WORKFLOW-RULES.md` (the rules, binding) → this file → `STATUS.md` → `docs/PATCH-LIST.md` → `handover/CHARACTER-BIBLE.md` and `handover/ART-PIPELINE.md` (before any art) → `docs/m0/Run-the-Planet-M0-Proposal.md` (the approved concept and all nine chapters) → `docs/plans/` (the approved Chapter I script and checkride plan).

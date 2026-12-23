@@ -1,6 +1,25 @@
 # STATUS: Run the Planet
 
-**Updated:** Wed Dec 23, 2026 (ET) · **Build:** v1.6 (Deep Time Control UI rebuild + Chapters II–V) published live on https://albucur.github.io/run-the-planet/index.html (Wed Dec 23, 2026 ET) · **Owner:** Alex Bucur
+**Updated:** Wed Dec 23, 2026 (ET) · **Build:** v1.7 (Character Art Audit & Redraws + Chapter Opening/Closing Eye-Candy + Story Landing Thumbnails) published live on https://albucur.github.io/run-the-planet/index.html (Wed Dec 23, 2026 ET) · **Owner:** Alex Bucur
+
+## v1.7 Character Art Audit, Chapter Eye-Candy & Story Thumbnails (Wed Dec 23, 2026 ET)
+- **Status:** **Published live** on Wed Dec 23, 2026 (ET) to GitHub Pages (`main` root): https://albucur.github.io/run-the-planet/index.html . Build label `build v1.7`; service worker cache `rtp-v1.7` (316 precache entries; `refs/` and dev folders excluded).
+- **What changed in `v1.7`:**
+  - **Full character art audit & 23 redraws across Chapters I–V**: Audited all 159 shipped art panels against `handover/CHARACTER-BIBLE.md` and `refs/`. Redrew all 23 off-model or defective panels so Avi is ALWAYS the 14-year-old boy with vivid straight blue hair and red sweater, Rox is ALWAYS the 17-year-old girl with short dark bob hair (never blue, never drawn as a boy), and Dusty is ALWAYS the lanky brown-haired intern in a white lab coat (no headset, no duplicates):
+    - Chapter I (4): `ch1/p8.jpg` (replaced duplicate Dusty with Rox), `ch1/p9.jpg`, `ch1/p11.jpg`, `ch1/p14.jpg` (redrew boyish Rox on-model).
+    - Chapter II (4): `ch2/p6.jpg`, `ch2/p29.jpg` (redrew boyish Rox), `ch2/p12.jpg` (replaced duplicate Dusty with Avi), `ch2/p24.jpg` (fixed duplicate Avi).
+    - Chapter III (4): `ch3/p10.jpg`, `ch3/p14.jpg` (removed Avi's blue hair from Rox), `ch3/p12.jpg` (fixed duplicate Rox), `ch3/p26.jpg` (removed garbled text on ship hull).
+    - Chapter IV (5): `ch4/p1.jpg` (fixed Avi/Rox outfit & gender mashup; Avi now points at sunlit Earth), `ch4/a2.jpg` (redrew historian as adult woman instead of teen boy), `ch4/a4.jpg`, `ch4/p5.jpg`, `ch4/p8.jpg` (redrew boyish Rox).
+    - Chapter V (6): `ch5/p2.jpg` (restored Avi's red sweater, removed headset from Dusty), `ch5/p6.jpg`, `ch5/p10.jpg`, `ch5/p11.jpg` (redrew boyish Rox), `ch5/p9.jpg` (removed headset from Dusty), `ch5/p12.jpg` (removed glowing `?` symbol and blue hair from Rox; updated alt text in `assets/js/ch5-extras.js`).
+  - **Opening & Closing Eye-Candy Art for Chapters I–V**: Added distinct 16:9 `open.jpg` and `close.jpg` planetary vistas for all five chapters (`assets/art/ch1..ch5/{open,close}.jpg`), wired as cinematic hero headers on each chapter landing page (`assets/js/chapter.js`), closing vistas on each chapter checkride card & Tier 3/4 certification result (`assets/js/ride.js`), and closing vistas on each chapter's File 4 `SYSTEM STABLE` card (`assets/js/lesson.js`).
+  - **Chapter Landing-Page Story Thumbnails**: Upgraded `chapters/ch1/index.html`..`ch5/index.html` via `assets/js/chapter.js` and `assets/css/rtp.css` so every story card displays its **story title** alongside crisp **panel thumbnail art** (≥16px text throughout, zero school words).
+  - **Hub Deep-Time Dial Polish**: Fixed `"1year ago"` spacing and left-edge padding in `assets/js/hub.js` and `assets/css/rtp.css` so `"1 year ago · near: today"` reads cleanly.
+- **Gate suite (`v1.7`, `RTP_DEMO_PASS` via env):** ALL GATES PASSED (exit 0):
+  - `answers`: exit 0 · 653/653 checks passed, 17,600 seeded draws verified.
+  - `qa_m1` (`storyfit sweep flows offline uichecks demopass`): exit 0 · 564 page loads, 0 sweep issues, 0 external requests, 107/107 pages verified offline from `rtp-v1.7` (4,321/4,321 responses from SW; 316 precache entries), 5/5 Demo passcode checks, 0 student-visible leaks.
+  - `smoke`: exit 0 · ALL CLEAN.
+  - `flow`: exit 0 · Chapters I–V certified, archive 16 open / 0 sealed, errors `[]`.
+  - `greps`: exit 0 · all 9 PASS.
 
 ## v1.6 Chapter V · The Thermostat (published live, Wed Dec 23, 2026 ET)
 - **Status:** **Published live** on Wed Dec 23, 2026 (ET) to GitHub Pages (`main` root): https://albucur.github.io/run-the-planet/index.html . `v1.6` includes the Deep Time Control UI rebuild (`v1.2`) and Chapters II, III, IV and V, and supersedes `v1.1.1`. Build label `build v1.6`; service worker cache `rtp-v1.6` (306 precache entries; `refs/` and dev folders excluded).

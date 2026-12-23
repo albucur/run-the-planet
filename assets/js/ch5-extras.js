@@ -29,7 +29,7 @@
     rec('CS5-3', 'COLD CASE', 'Snowball Escape', 4, 'Opens in V.4 as a question: what if the thermostat overshoots cold? Closes in Chapter VIII.',
       'a3.jpg', 'the learner and Rox look at a holographic Earth almost covered in white ice',
       L([['n', 'CASE: what if the thermostat overshoots cold and ice covers the planet?'], ['a', 'If ice covers the rocks, weathering stops. Who turns the heating back on?']]),
-      'p12.jpg', 'Dusty and Rox look at a holographic Earth in ice with a glowing question mark above it',
+      'p12.jpg', 'Dusty and Rox study a holographic frozen Earth with glowing volcanic plumes breaking through the ice',
       L([['v', 'Volcanoes keep releasing CO₂ even when weathering stops. Hold that thought for Chapter VIII.'], ['n', 'STATUS: OPEN.']]))
   ];
   if (root.RTP_ARCHIVE && root.RTP_ARCHIVE.records) {

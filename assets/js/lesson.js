@@ -52,7 +52,7 @@
   function stableCard() {
     var on = S.isDone(ch, 4);
     return '<div class="card" data-stable style="margin:12px 0;border-color:' + (on ? 'var(--ok)' : 'var(--line)') + '"><div class="kicker" style="color:' + (on ? 'var(--ok)' : 'var(--muted)') + '">' + CM.stableName + ' · SYSTEM STABLE</div>' +
-      (on ? D.stable.map(function (s) { return '<p style="margin:6px 0">' + esc(s) + '</p>'; }).join('') : '<p class="muted small">Shown when file ' + RN + '.4 closes.</p>') + '</div>';
+      (on ? '<div class="close-vista"><img src="' + BASE + 'assets/art/ch' + ch + '/close.jpg" alt="Chapter ' + RN + ' closing vista"></div>' + D.stable.map(function (s) { return '<p style="margin:6px 0">' + esc(s) + '</p>'; }).join('') : '<p class="muted small">Shown when file ' + RN + '.4 closes.</p>') + '</div>';
   }
   function show(t) {
     if (!panes[t]) t = 'story'; cur = t;

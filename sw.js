@@ -1,5 +1,5 @@
 /* Run the Planet service worker: full precache, stale-while-revalidate. Media under /video/ and /audio/ is never cached. */
-const CACHE = 'rtp-v1.6';
+const CACHE = 'rtp-v1.7';
 const PRE = [
   "./",
   "admin/index.html",
@@ -20,6 +20,8 @@ const PRE = [
   "assets/art/ch1/a5.jpg",
   "assets/art/ch1/a6.jpg",
   "assets/art/ch1/a7.jpg",
+  "assets/art/ch1/close.jpg",
+  "assets/art/ch1/open.jpg",
   "assets/art/ch1/p1.jpg",
   "assets/art/ch1/p10.jpg",
   "assets/art/ch1/p11.jpg",
@@ -57,6 +59,8 @@ const PRE = [
   "assets/art/ch2/a2.jpg",
   "assets/art/ch2/a3.jpg",
   "assets/art/ch2/a4.jpg",
+  "assets/art/ch2/close.jpg",
+  "assets/art/ch2/open.jpg",
   "assets/art/ch2/p1.jpg",
   "assets/art/ch2/p10.jpg",
   "assets/art/ch2/p11.jpg",
@@ -89,6 +93,8 @@ const PRE = [
   "assets/art/ch3/a2.jpg",
   "assets/art/ch3/a3.jpg",
   "assets/art/ch3/a4.jpg",
+  "assets/art/ch3/close.jpg",
+  "assets/art/ch3/open.jpg",
   "assets/art/ch3/p1.jpg",
   "assets/art/ch3/p10.jpg",
   "assets/art/ch3/p11.jpg",
@@ -121,6 +127,8 @@ const PRE = [
   "assets/art/ch4/a2.jpg",
   "assets/art/ch4/a3.jpg",
   "assets/art/ch4/a4.jpg",
+  "assets/art/ch4/close.jpg",
+  "assets/art/ch4/open.jpg",
   "assets/art/ch4/p1.jpg",
   "assets/art/ch4/p10.jpg",
   "assets/art/ch4/p11.jpg",
@@ -145,6 +153,8 @@ const PRE = [
   "assets/art/ch5/a2.jpg",
   "assets/art/ch5/a3.jpg",
   "assets/art/ch5/a4.jpg",
+  "assets/art/ch5/close.jpg",
+  "assets/art/ch5/open.jpg",
   "assets/art/ch5/p1.jpg",
   "assets/art/ch5/p10.jpg",
   "assets/art/ch5/p11.jpg",

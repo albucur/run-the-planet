@@ -499,3 +499,35 @@ button.btn.unit-pill,.btn.unit-pill{text-transform:none}
 .hub .ch{flex:0 0 auto;min-height:46px;padding:6px 10px}
 .hub .gauges{grid-auto-rows:auto;overflow-y:auto;align-content:start}
 .hub .gauge{min-height:66px;padding:5px 8px}
+
+/* v1.7: Chapter landing opening/closing eye-candy + story cards with thumbnails + dial spacing */
+.dial-box .read{padding:6px 14px 0;font-size:17px;color:var(--steel);letter-spacing:.01em;word-spacing:.08em}
+.dial-box .read b{color:var(--ink);font-weight:700;letter-spacing:.02em}
+.ch-hero{position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--hair);margin:0 0 16px;background:var(--navy);min-height:170px;max-height:240px}
+.ch-hero img{display:block;width:100%;height:220px;object-fit:cover;object-position:center 45%;filter:brightness(.78)}
+.ch-hero-cap{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:16px 20px;background:linear-gradient(180deg,rgba(6,10,20,.08) 0%,rgba(6,10,20,.65) 55%,rgba(6,10,20,.92) 100%)}
+.ch-hero-k{font:600 16px/1.2 var(--mono);letter-spacing:.12em;color:var(--amber)}
+.ch-hero-cap h2{margin:0;font-size:24px;line-height:1.15;color:var(--ink)}
+.ch-hero-cap p{margin:2px 0 0;font-size:16px;line-height:1.35;color:var(--steel);max-width:74ch}
+.ch-stories{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}
+@media (max-width:760px){.ch-stories{grid-template-columns:1fr}}
+.ctile.story-card{flex-direction:row;align-items:stretch;gap:0;padding:0;overflow:hidden;min-height:142px;transition:border-color .15s,transform .15s}
+.ctile.story-card:hover{border-color:var(--amber)}
+.ctile.story-card .cthumb{flex:0 0 184px;background:var(--navy);border-right:1px solid var(--hair);overflow:hidden}
+.ctile.story-card .cthumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.ctile.story-card .cbody{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:5px;padding:12px 14px}
+.ctile.story-card .ct{font-size:19px;line-height:1.2}
+.ctile.story-card .small{font-size:16px;line-height:1.35}
+.ctile.story-card .cstat{margin-top:auto;padding-top:4px;color:var(--amber)}
+.ctile.ride-card{flex-direction:row;align-items:stretch;gap:0;padding:0;overflow:hidden;min-height:112px}
+.ctile.ride-card .ride-thumb{flex:0 0 240px;background:var(--navy);border-right:1px solid var(--hair);overflow:hidden}
+.ctile.ride-card .ride-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 50%}
+.ctile.ride-card .cbody{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:14px 18px}
+.ctile.ride-card .ct{font-size:20px;line-height:1.2}
+.ctile.ride-card .small{font-size:16px;line-height:1.35}
+.close-vista{margin:10px auto 12px;max-width:640px;border-radius:6px;overflow:hidden;border:1px solid var(--hair);background:var(--navy)}
+.close-vista img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+@media (max-width:640px){
+  .ctile.story-card,.ctile.ride-card{flex-direction:column}
+  .ctile.story-card .cthumb,.ctile.ride-card .ride-thumb{flex:0 0 auto;height:150px;border-right:0;border-bottom:1px solid var(--hair)}
+}

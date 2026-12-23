@@ -1,5 +1,13 @@
 # CHANGES
 
+## v1.7 — Wed Dec 23, 2026 (ET) · Character Art Audit & Redraws, Chapter Eye-Candy, Story Thumbnails
+- Audited all 159 shipped art panels across `cast/` and Chapters I–V; redrew 23 off-model or defective panels (`ch1/p8,p9,p11,p14`; `ch2/p6,p12,p24,p29`; `ch3/p10,p12,p14,p26`; `ch4/a2,a4,p1,p5,p8`; `ch5/p2,p6,p9,p10,p11,p12`) with strict character-bible consistency (Avi = blue hair + red sweater; Rox = girl with short dark bob + olive shirt + headset; Dusty = messy brown hair + white lab coat, no headset).
+- Added 10 distinct 16:9 opening & closing eye-candy artworks (`assets/art/ch1..ch5/{open,close}.jpg`) wired into chapter landing heroes, Checkride cards & Tier 3/4 certification results, and File 4 `SYSTEM STABLE` cards.
+- Upgraded all five chapter landing pages (`assets/js/chapter.js`, `assets/css/rtp.css`) so every story displays its story title alongside crisp panel thumbnail art.
+- Fixed Hub deep-time dial `"1 year ago"` spacing and padding (`assets/js/hub.js`, `assets/css/rtp.css`).
+- Updated alt texts in `chapters/ch4/ch4-data.js` (`p1.jpg`) and `assets/js/ch5-extras.js` (`p12.jpg`).
+- Bumped `RTP_BUILD = 'v1.7'` and `sw.js` cache `rtp-v1.7` (316 precache entries); all release gates passed (exit 0).
+
 ## v1.6: Chapter V · The Thermostat (published live), Wed Dec 23, 2026 (America/New_York)
 - Added Chapter V *The Thermostat* (carbon-silicate cycle, Hub gauge 5): files V.1 *The Faint Young Sun*, V.2 *Rocks That Breathe In*, V.3 *The Slow Loop*, V.4 *Closing the Faint Sun Case* (`chapters/ch5/`), each with briefing story, console, manual, survey and firmware tabs.
 - Added the THERMOSTAT console toy (`chapters/ch5/thermostat.js`, model `assets/js/ch5lib.js`) with four modes (Faint Sun, Weathering, Slow Loop, Feedback), volcanism, land-area and continent-position controls, a 4-billion-year temperature chart with the liquid band, M1 to M3 + M4 BONUS, BREAK ONE RULE: STOP PLATE TECTONICS, and STORM MODE (land at the poles).

@@ -66,7 +66,7 @@
     var save = document.querySelector('.appbar [data-save]'); if (save && !save.dataset.bound) { save.dataset.bound = '1'; save.onclick = function () { root.RTPSavePanel.open(); }; }
     var dial = box.querySelector('[data-dial]'), rd = box.querySelector('[data-dialread]');
     function yrs() { return Math.pow(10, +dial.value / 1000 * Math.log10(4.54e9)); }
-    function dialRead() { dialY = yrs(); var ep = EPOCHS[0]; EPOCHS.forEach(function (e) { if (dialY >= e[0] * 0.7) ep = e; }); rd.innerHTML = '<b>' + fmtY(dialY) + '</b> ago · near: ' + esc(ep[1]); globe(); }
+    function dialRead() { dialY = yrs(); var ep = EPOCHS[0]; EPOCHS.forEach(function (e) { if (dialY >= e[0] * 0.7) ep = e; }); rd.innerHTML = '<b>' + fmtY(dialY) + '</b>&nbsp;ago · near: ' + esc(ep[1]); globe(); }
     dial.addEventListener('input', dialRead); dialRead();
     hubBoard(cur, nf);
   }
@@ -76,7 +76,7 @@
     else if (!S.ride(cur, 3).pass) C.board({ msg: 'CHAPTER ' + R + ' FILES CLOSED · ROX ASKS: TAKE THE CHECKRIDE', active: true, label: 'NEXT STEP', left: '', right: '' });
     else C.board({ msg: 'CHAPTER ' + R + ' CERTIFIED · CHAPTER ' + rn(cur + 1) + ' IS NEXT', active: false, label: 'STATUS', left: '', right: '' });
   }
-  function fmtY(y) { if (y < 1e3) return Math.round(y) + (Math.round(y) === 1 ? ' year' : ' years'); if (y < 1e6) return (y / 1e3).toFixed(y < 1e4 ? 1 : 0) + ' thousand years'; if (y < 1e9) return (y / 1e6).toFixed(y < 1e7 ? 1 : 0) + ' million years'; return (y / 1e9).toFixed(2) + ' billion years'; }
+  function fmtY(y) { if (y < 1e3) { var yr = Math.round(y); return yr + (yr === 1 ? ' year' : ' years'); } if (y < 1e6) return (y / 1e3).toFixed(y < 1e4 ? 1 : 0) + ' thousand years'; if (y < 1e9) return (y / 1e6).toFixed(y < 1e7 ? 1 : 0) + ' million years'; return (y / 1e9).toFixed(2) + ' billion years'; }
   function globe() {
     var cv = document.querySelector('canvas[data-globe]'); if (!cv || !root.RTPGlobe) return;
     var age = dialY / 4.54e9, st = age > 0.9 ? 'hot' : (dialY > 6.3e8 && dialY < 7.5e8 ? 'snow' : 'present');
