@@ -1,0 +1,30 @@
+/* PLANET MANUAL cards, Chapter VIII. */
+(function(root){
+  'use strict';
+  var add = [
+  {"id":"c8.1","ch":8,"sub":"VIII.1","kind":"record","title":"Glacial erratic","plain":"A boulder carried by a glacier and dropped far from the bedrock it came from. Matching the boulder to its source shows where the ice came from.","eq":"","who":"","bonus":false},
+  {"id":"c8.2","ch":8,"sub":"VIII.1","kind":"record","title":"Striations","plain":"Straight, parallel scratches cut into bedrock by rocks dragged along under a glacier. They run along the direction of ice flow.","eq":"","who":"","bonus":false},
+  {"id":"c8.3","ch":8,"sub":"VIII.1","kind":"record","title":"Agassiz, 1837","plain":"Louis Agassiz argued that vast ice sheets once covered much of Europe. Many doubted him at first; the evidence from boulders, scratches and rubble won the argument.","eq":"","who":"","bonus":false},
+  {"id":"c8.4","ch":8,"sub":"VIII.1","kind":"record","title":"Moraines","plain":"Ridges of rubble left at the edge of a glacier where the ice melts and drops its load.","eq":"","who":"","bonus":false},
+  {"id":"c8.5","ch":8,"sub":"VIII.1","kind":"record","title":"Evidence over ridicule","plain":"A bold claim is judged by the evidence, not by how many people laugh at it. Ice-age evidence piled up until the idea was accepted.","eq":"","who":"","bonus":false},
+  {"id":"c8.6","ch":8,"sub":"VIII.2","kind":"record","title":"Eccentricity","plain":"The stretch of Earth's orbit from nearly circular to slightly oval, changing over about 100,000 years. It also sets how strongly precession matters.","eq":"","who":"","bonus":false},
+  {"id":"c8.7","ch":8,"sub":"VIII.2","kind":"record","title":"Tilt (obliquity)","plain":"The lean of Earth's axis, swinging between about 22.1° and 24.5° over about 41,000 years. More tilt means stronger seasons.","eq":"","who":"","bonus":false},
+  {"id":"c8.8","ch":8,"sub":"VIII.2","kind":"record","title":"Precession","plain":"The slow wobble of Earth's axis, about 23,000 years, which shifts where in the orbit the seasons fall.","eq":"","who":"","bonus":false},
+  {"id":"c8.9","ch":8,"sub":"VIII.2","kind":"equation","title":"Superposition of orbital tracks","plain":"65° N summer sunlight is the baseline plus the three orbital tracks added together.","eq":"Q = Q_0 + q_e + q_o + q_p","who":"","bonus":false},
+  {"id":"c8.10","ch":8,"sub":"VIII.2","kind":"record","title":"Cool summers","plain":"Ice sheets grow when summers at high northern latitudes are too cool to melt the winter snow.","eq":"","who":"","bonus":false},
+  {"id":"c8.11","ch":8,"sub":"VIII.2","kind":"record","title":"Milanković, 1941","plain":"Milutin Milanković spent decades computing by hand how orbital changes alter sunlight. Croll had proposed the idea in the 1860s.","eq":"","who":"","bonus":false},
+  {"id":"c8.12","ch":8,"sub":"VIII.2","kind":"record","title":"Seafloor mud, 1976","plain":"Sediment cores from the seafloor hold ice-volume records with rhythms near 100, 41 and 23 thousand years, confirming the orbital pacing.","eq":"","who":"","bonus":false},
+  {"id":"c8.13","ch":8,"sub":"VIII.3","kind":"record","title":"Trapped bubbles","plain":"As snow turns to ice, air is sealed into bubbles. The bubbles hold samples of ancient air, including its CO₂.","eq":"","who":"","bonus":false},
+  {"id":"c8.14","ch":8,"sub":"VIII.3","kind":"record","title":"Water isotopes","plain":"Cold snow carries fewer heavy water molecules. The ratio of heavy to light water in ice cores records the temperature when the snow fell.","eq":"","who":"","bonus":false},
+  {"id":"c8.15","ch":8,"sub":"VIII.3","kind":"record","title":"800,000 years of ice","plain":"Deep Antarctic ice cores reach back about 800,000 years and show CO₂ and temperature rising and falling together.","eq":"","who":"","bonus":false},
+  {"id":"c8.16","ch":8,"sub":"VIII.3","kind":"record","title":"The Sudden Chill","plain":"About 12,900 years ago the North Atlantic region cooled sharply. A flood of fresh meltwater likely slowed the ocean conveyor. Cold Case closed in VIII.3.","eq":"","who":"","bonus":false},
+  {"id":"c8.17","ch":8,"sub":"VIII.4","kind":"record","title":"Ice-albedo feedback","plain":"Ice reflects sunlight. Cooling lets ice spread, which reflects more sunlight and causes more cooling.","eq":"","who":"","bonus":false},
+  {"id":"c8.18","ch":8,"sub":"VIII.4","kind":"equation","title":"Absorbed sunlight","plain":"Absorbed sunlight = S/4 × (1 − α). Ice has albedo about 0.52, open water and land about 0.30.","eq":"A = \\tfrac{S}{4}(1-\\alpha)","who":"","bonus":false},
+  {"id":"c8.19","ch":8,"sub":"VIII.4","kind":"record","title":"Hysteresis","plain":"With temperature-dependent albedo, the same conditions can hold a warm state or a snowball state. The way out of a Snowball is not the way in.","eq":"","who":"","bonus":false},
+  {"id":"c8.20","ch":8,"sub":"VIII.4","kind":"record","title":"Snowball Earth","plain":"Kirschvink named the Snowball Earth in 1992. Glacial rocks from about 720 to 635 million years ago lie under tropical deposits.","eq":"","who":"","bonus":false},
+  {"id":"c8.21","ch":8,"sub":"VIII.4","kind":"record","title":"Snowball Escape","plain":"Volcanoes keep releasing CO₂. Under ice, weathering cannot remove it, so it builds up until the ice melts. Cap carbonates (Hoffman, 1998) record the thaw. Cold Case closed in VIII.4.","eq":"","who":"","bonus":false},
+  {"id":"c8.22","ch":8,"sub":"VIII.4","kind":"record","title":"BONUS: Mid-Pleistocene Transition","plain":"About a million years ago ice ages switched from a 41 kyr pace to a 100 kyr pace. A leading idea: bigger, slower ice sheets skipped some 41 kyr warm summers.","eq":"","who":"","bonus":true},
+  {"id":"c8.23","ch":8,"sub":"VIII.4","kind":"record","title":"BONUS: The Bolide's Encore","plain":"In 1980 the Alvarez team found a layer of iridium-rich clay at the end of the Cretaceous, evidence of a large asteroid impact, later linked to the Chicxulub crater.","eq":"","who":"","bonus":true}
+  ];
+  if (root.RTP_DECK) root.RTP_DECK.cards = root.RTP_DECK.cards.concat(add);
+})(typeof window !== 'undefined' ? window : globalThis);
