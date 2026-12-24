@@ -544,3 +544,27 @@ button.btn.unit-pill,.btn.unit-pill{text-transform:none}
 /* v1.9: S4 tighter choice rows (40px buttons) leave room for the full-width result line */
 .toy.s4grid .rcol .choice.s4row .btn{min-height:44px;padding-top:6px;padding-bottom:6px}
 .toy.s4grid .rcol > .row .btn{min-height:44px;padding-top:6px;padding-bottom:6px}
+/* v1.10: Chapter VIII Survey 4 (Build the Record) tightened so SUBMIT and the result line clear the bottom bar at 1024x768 */
+.toy.s8s4 .s4compact .ctrl{grid-template-columns:auto 46px minmax(0,1fr) 46px auto;margin:0}
+.toy.s8s4 .s4compact .ctrl .val{grid-column:auto;margin-top:0;min-width:2.2em;text-align:right}
+.toy.s8s4 .s4compact .choice.s4row{margin:0!important}
+.toy.s8s4 .rcol .choice.s4row .btn{min-height:44px;padding-top:4px;padding-bottom:4px}
+.toy.s8s4 .rcol > .row{margin:2px 0}
+.toy.s8s4 .rcol > .row .btn{min-height:44px;padding-top:4px;padding-bottom:4px}
+.toy.s8s4 .rcol > .feedback{margin:0!important;padding-top:1px;padding-bottom:1px}
+/* v1.10: ORBIT DIALS STORM MODE: CHECK/RESET share a row with the pacing answer box so both clear the bottom bar */
+.toy .rcol.stormcompact{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-content:start}
+.toy .rcol.stormcompact > *{grid-column:1/-1}
+.toy .rcol.stormcompact > .choice{margin:2px 0!important}
+.toy .rcol.stormcompact > .choice .btn{margin:2px 0!important;padding-top:6px;padding-bottom:6px;min-height:40px}
+.toy .rcol.stormcompact > .row{grid-column:1;align-self:center;margin:2px 0}
+.toy .rcol.stormcompact > .row + div{grid-column:2;align-self:center}
+.toy .rcol.stormcompact .commit{grid-template-columns:auto minmax(0,1fr) minmax(0,110px);margin:2px 0}
+.toy .rcol.stormcompact .commit label{grid-column:auto;white-space:nowrap}
+.toy .rcol.stormcompact > .feedback{margin:4px 0}
+.toy.s8s4 .lcol > .feedback{line-height:1.25;margin:4px 0 0!important;padding:3px 10px}
+/* v1.10: Survey 4 result line sits under the whole survey block; tighten the block above it */
+.pane:has(.s8s4) > div:first-child .brief, .s8s4 .lcol .brief{margin:4px 0;padding:6px 12px}
+.pane:has(.s8s4) > div:first-child .row{margin-bottom:0}
+body:has(.pane:not([hidden]) .s8s4) .lintro{margin-bottom:6px;padding-top:6px;padding-bottom:6px}
+.pane:has(.s8s4) > .feedback{margin:4px 0 0;padding:4px 10px;line-height:1.25}

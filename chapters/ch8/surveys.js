@@ -57,12 +57,16 @@
       g.fillStyle = '#6b5a4a'; g.beginPath(); g.moveTo(200, 110); g.lineTo(320, 48); g.lineTo(440, 110); g.closePath(); g.fill();
       g.fillStyle = '#c0504a'; g.fillRect(290, 80, 60, 22);
       g.fillStyle = '#f4f7ff'; g.font = 'bold 16px system-ui'; g.textAlign = 'center'; g.fillText('SOURCE: ' + d.source.toUpperCase(), 320, 130 - 0 + 0 > 0 ? 128 : 0);
-      // boulders spread down-ice
+      // boulders spread down-ice in a train along the flow direction (v1.10 polish: even spacing, no bottom clamp)
       var dx = Math.cos(ang), dy = Math.sin(ang);
-      for (var i = 0; i < d.boulders; i++) {
-        var t = 70 + i * (150 / d.boulders), off = ((i * 37) % 60) - 30;
-        var bx = 320 + dx * t - dy * off, by = 120 + dy * t + dx * off * 0.6;
-        g.fillStyle = '#c0504a'; g.beginPath(); g.arc(bx, Math.min(by, H - 40), 11, 0, 7); g.fill(); g.strokeStyle = '#f4f7ff'; g.lineWidth = 1.5; g.stroke();
+      var nB = d.boulders, y0 = 150, span = 128;
+      for (var i = 0; i < nB; i++) {
+        var f = nB > 1 ? i / (nB - 1) : 0.5;
+        var t = f * span / Math.max(dy, 0.6);
+        var off = ((i % 2) ? 1 : -1) * (9 + (i % 3) * 5);
+        var bx = 320 + dx * t - dy * off, by = y0 + dy * t + dx * off * 0.6;
+        bx = Math.max(50, Math.min(W - 50, bx)); by = Math.max(142, Math.min(H - 34, by));
+        g.fillStyle = '#c0504a'; g.beginPath(); g.arc(bx, by, 11, 0, 7); g.fill(); g.strokeStyle = '#f4f7ff'; g.lineWidth = 1.5; g.stroke();
       }
       // striations
       g.strokeStyle = '#ffe28a'; g.lineWidth = 2;
@@ -184,7 +188,8 @@
     var cv = h('<canvas width="640" height="330" aria-label="ice core, sediment core and orbital curve on one timeline with five marked features"></canvas>'); o.l.appendChild(cv);
     var sh, tags = {}, d, seed = 1;
     o.ctr.classList.add('s4compact');
-    o.r.parentElement.classList.add('s4grid');
+    o.r.parentElement.classList.add('s4grid', 's8s4');
+    o.l.parentElement.parentElement.appendChild(o.fb); /* v1.10: result line spans the full width under both columns so it clears the bottom bar at 1024x768 */
     function reset(sd) {
       seed = sd || seed; d = K.SV.VIII4(seed); clearCommits(o); tags = {};
       o.ctr.querySelectorAll('.ctrl').forEach(function (e) { e.remove(); });

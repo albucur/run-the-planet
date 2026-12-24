@@ -1,6 +1,6 @@
 # HANDOVER: Run the Planet (zero-start guide)
 
-**Dated:** Wed Dec 23, 2026 (ET) · **Owner:** Alex Bucur (GitHub `albucur`) · **Current build:** `v1.9` (Chapter VII · Spinning Fluids), 7 of 10 chapters open, published live together with Chapter VI (`v1.8`) on https://albucur.github.io/run-the-planet/index.html (cache `rtp-v1.9`)
+**Dated:** Wed Dec 23, 2026 (ET) · **Owner:** Alex Bucur (GitHub `albucur`) · **Current build:** `v1.10` (Chapter VIII · Wobbles and Ice), 8 of 10 chapters open, built locally and ready to publish (not pushed); live site is `v1.9` (Chapter VII · Spinning Fluids), published together with Chapter VI (`v1.8`) on https://albucur.github.io/run-the-planet/index.html (cache `rtp-v1.9`)
 **Audience:** a Grok Bot on a DIFFERENT account that knows nothing about this app, has no access to the previous bot's computer or store, and has only this repo.
 
 Read in this order: `README-FIRST.md` → `handover/WORKFLOW-RULES.md` (the rules, binding) → this file → `STATUS.md` → `docs/PATCH-LIST.md` → `handover/CHARACTER-BIBLE.md` and `handover/ART-PIPELINE.md` (before any art) → `docs/m0/Run-the-Planet-M0-Proposal.md` (the approved concept and all nine chapters) → `docs/plans/` (the approved Chapter I script and checkride plan).
@@ -38,6 +38,7 @@ An interactive Earth-science, climate and deep-time course for **Avram (14, 8th 
 | `chapters/ch5/` + `thermostat.js`, `surveys.js`, `ch5-data.js`, `ride-data.js`; `assets/js/ch5lib.js`, `ch5-extras.js`, `deck-data-ch5.js`; `assets/art/ch5/` | Chapter V *The Thermostat* (v1.6) |
 | `chapters/ch6/` + `oxygenledger.js`, `surveys.js`, `ch6-data.js`, `ride-data.js`; `assets/js/ch6lib.js`, `ch6-extras.js`, `deck-data-ch6.js`; `assets/art/ch6/` | Chapter VI *The Oxygen Revolution* (v1.8) |
 | `chapters/ch7/` + `spintable.js`, `surveys.js`, `ch7-data.js`, `ride-data.js`; `assets/js/ch7lib.js`, `ch7-extras.js`, `deck-data-ch7.js`; `assets/art/ch7/` | Chapter VII *Spinning Fluids* (v1.9) |
+| `chapters/ch8/` + `orbit.js`, `surveys.js`, `ch8-data.js`, `ride-data.js`; `assets/js/ch8lib.js` and Chapter VIII extras/manual data; `assets/art/ch8/` | Chapter VIII *Wobbles and Ice* (v1.10) |
 | `assets/js/ch1lib.js` | Physics constants, models, targets (`RTP_CH1`), test registry (`RTP_QZ`) |
 | `assets/js/toys.js` | The two toys (COOLING BALL, HALF-LIFE CLOCK), 4 modes, M1 to M4 STORM MODE each |
 | `assets/js/field.js` | The four Field Surveys |
@@ -114,6 +115,7 @@ Work in conservative milestones: **one chapter per milestone**, published only o
 | v1.7 | Dec 23, published live | Character art audit & 23 redraws, chapter opening/closing eye-candy, story landing thumbnails, Hub dial spacing | see `STATUS.md` |
 | v1.8 | Dec 23, published live with v1.9 | M6: Chapter VI *The Oxygen Revolution* (4 files, OXYGEN LEDGER toy, 4 surveys incl. *Read the Rock Core*, checkride, manual cards, records) | see `STATUS.md` |
 | v1.9 | Dec 23, published live with v1.8 | M7: Chapter VII *Spinning Fluids* (4 files, SPIN TABLE toy, 4 surveys incl. *Forecast an El Niño Year*, checkride, manual cards, records) | see `STATUS.md` |
+| v1.10 | Dec 23, built locally, ready to publish (not pushed) | M8: Chapter VIII *Wobbles and Ice* (4 files, ORBIT DIALS toy, 4 surveys incl. *Build the Record*, checkride, manual cards, records), editorial cleanup, 8D polish | see `STATUS.md` |
 Commits and backup branches for each publish are in `STATUS.md` (publish sections at the bottom).
 
 ## 10. Roadmap

@@ -1,5 +1,14 @@
 # CHANGES
 
+## v1.10 — Wed Dec 23, 2026 (ET) · Chapter VIII · Wobbles and Ice (built locally, ready to publish, not pushed)
+- Added Chapter VIII *Wobbles and Ice* (Hub gauge 8; 8 of 10 chapters open): four files, each with briefing story, console, manual, survey and firmware tabs (`chapters/ch8/`), with opening and closing art.
+- Added the ORBIT DIALS console toy (`chapters/ch8/orbit.js`, model `assets/js/ch8lib.js`) with M1 to M3, M4 BREAK ONE RULE and M4 STORM MODE (the Mid-Pleistocene Transition), four Field Surveys (*Erratic Detective*, *Three-Track Rhythm*, *Bubble & Isotope Log*, *Build the Record*), the Chapter VIII checkride (30 items, 4 tiers), 23 PLANET MANUAL cards, 6 FIELD NOTES and 3 CORE SAMPLES.
+- Editorial cleanup: removed the modern-trend clause in Chapter VII, changed Chapter V CO₂ labels to `× 280 ppm`, set Hub gauge 9 to "Opening soon", and recorded the scientific-inquiry rule (human-era climate topics held for the final chapters).
+- Milestone 8D polish: Survey 4 *Build the Record* and ORBIT DIALS STORM MODE tightened so submit buttons and answer/result boxes clear the bottom bar at 1024×768 (16 px font floor and 44 px buttons kept); Survey 1 *Erratic Detective* boulders spread along the ice-flow direction.
+- Extended the answer gate (`tests/answer-keys/ch8.json`, `tests/dump_ch8.cjs`) and the flow gate (`tests/qa_flow.py`) to cover Chapter VIII.
+- Build label `build v1.10`; `sw.js` regenerated as `rtp-v1.10`.
+- Final 8-chapter gate suite: ALL GATES PASSED (see `STATUS.md`). Local commit and verified release archive `rtp-v1.10.tar.gz` ready; not pushed.
+
 ## v1.9 — Wed Dec 23, 2026 (ET) · Chapter VII · Spinning Fluids (published live with Chapter VI v1.8)
 - Added Chapter VII *Spinning Fluids* (ocean & air circulation, Hub gauge 7): files VII.1 *Why Winds Bend*, VII.2 *Trade Winds and the 30° Deserts*, VII.3 *The Ocean Conveyor*, VII.4 *When the Pacific Sloshes* (`chapters/ch7/`), each with briefing story, console, manual, survey and firmware tabs.
 - Added the SPIN TABLE console toy (`chapters/ch7/spintable.js`, model `assets/js/ch7lib.js`) with four modes (Coriolis, Hadley Cells, Conveyor, Pacific Slosh), rotation and heating dials, desert and rain belts on a planet map, M1 to M3 + M4 BONUS, BREAK ONE RULE (rotation stops), and STORM MODE (giant planet, at least 10 bands, VII.4).

@@ -84,6 +84,7 @@
       show(bRule, kd === 'rule');
       bRule.setAttribute('aria-pressed', 'false'); bRule.classList.remove('sel');
       stormBox.innerHTML = '';
+      rc.classList.toggle('stormcompact', kd === 'storm');
       if (kd === 'storm') {
         stormBox.innerHTML = '<div class="small" style="margin-bottom:4px">Why did the pacing switch?</div>';
         STORM_OPTS.forEach(function (op) { var b = h('<button class="btn" type="button" aria-pressed="false" style="display:block;width:100%;text-align:left;margin:3px 0;font-size:16px"></button>'); b.textContent = op[1]; b.dataset.v = op[0]; b.onclick = function () { st.pick = op[0]; stormBox.querySelectorAll('button').forEach(function (x) { var on = x.dataset.v === st.pick; x.classList.toggle('sel', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); }); }; stormBox.appendChild(b); });
