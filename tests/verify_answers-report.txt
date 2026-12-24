@@ -959,6 +959,90 @@ PASS  CORE SAMPLES: 3 Chapter VIII records (25 total)   [['CS8-1', 'CS8-2', 'CS8
 PASS  every Chapter VIII art file referenced exists   [[]]
 PASS  Chapter VIII open.jpg eye-candy art exists
 PASS  Chapter VIII close.jpg eye-candy art exists
+== 15 chapter IX
+PASS  node dump of shipped Chapter IX JS   [30 items, 200 seeds]
+PASS  constants.json ch9.co2_pre == RTP_CH9.C   [280 vs 280]
+PASS  constants.json ch9.co2_2025 == RTP_CH9.C   [425 vs 425]
+PASS  constants.json ch9.f2x == RTP_CH9.C   [3.7 vs 3.7]
+PASS  constants.json ch9.gamma == RTP_CH9.C   [0.7 vs 0.7]
+PASS  constants.json ch9.Csurf == RTP_CH9.C   [8 vs 8]
+PASS  constants.json ch9.Cdeep == RTP_CH9.C   [106 vs 106]
+PASS  constants.json ch9.t_start == RTP_CH9.C   [1000 vs 1000]
+PASS  constants.json ch9.t_end == RTP_CH9.C   [2125 vs 2125]
+PASS  constants.json ch9.dt == RTP_CH9.C   [0.25 vs 0.25]
+PASS  constants.json ch9.laki == RTP_CH9.C   [1783 vs 1783]
+PASS  constants.json ch9.tambora == RTP_CH9.C   [1815 vs 1815]
+PASS  constants.json ch9.maunder0 == RTP_CH9.C   [1645 vs 1645]
+PASS  constants.json ch9.maunder1 == RTP_CH9.C   [1715 vs 1715]
+PASS  every RTP_CH9.C constant is pinned in constants.json
+PASS  30 items in shipped ch9 ride-data.js   [30]
+PASS  tier pools 8/8/8/6
+PASS  heavy flags match the Chapter IX key (5 items)
+PASS  heavyNote present exactly when heavy: 1
+PASS  T1-06: 200 seeds match the key formula (hi - lo), in band, units consistent
+PASS  T2-05: 200 seeds match the key formula (hi - lo), in band, units consistent
+PASS  T4-01: 200 seeds match the key formula (hi - lo), in band, units consistent
+PASS  T2-01: 200 seeds match the key formula (5.35*log(c/c0)), in band, units consistent
+PASS  T3-01: 200 seeds match the key formula (5.35*log(c/c0)), in band, units consistent
+PASS  T4-02: 200 seeds match the key formula (5.35*log(c/c0)), in band, units consistent
+PASS  T3-05: 200 seeds match the key formula (dd*100/v), in band, units consistent
+PASS  T4-06: 200 seeds match the key formula (dd*100/v), in band, units consistent
+PASS  T1-01: mc structure over 200 seeds
+PASS  T1-02: mc structure over 200 seeds
+PASS  T1-03: mc structure over 200 seeds
+PASS  T1-04: mc structure over 200 seeds
+PASS  T1-05: commit structure over 200 seeds
+PASS  T1-06: tools structure over 200 seeds
+PASS  T1-07: mc structure over 200 seeds
+PASS  T1-08: mc structure over 200 seeds
+PASS  T2-01: tools structure over 200 seeds
+PASS  T2-02: mc structure over 200 seeds
+PASS  T2-03: commit structure over 200 seeds
+PASS  T2-04: mc structure over 200 seeds
+PASS  T2-05: tools structure over 200 seeds
+PASS  T2-06: mc structure over 200 seeds
+PASS  T2-07: commit structure over 200 seeds
+PASS  T2-08: mc structure over 200 seeds
+PASS  T3-01: tools structure over 200 seeds
+PASS  T3-02: mc structure over 200 seeds
+PASS  T3-03: commit structure over 200 seeds
+PASS  T3-04: mc structure over 200 seeds
+PASS  T3-05: tools structure over 200 seeds
+PASS  T3-06: mc structure over 200 seeds
+PASS  T3-07: commit structure over 200 seeds
+PASS  T3-08: mc structure over 200 seeds
+PASS  T4-01: tools structure over 200 seeds
+PASS  T4-02: tools structure over 200 seeds
+PASS  T4-03: mc structure over 200 seeds
+PASS  T4-04: commit structure over 200 seeds
+PASS  T4-05: mc structure over 200 seeds
+PASS  T4-06: tools structure over 200 seeds
+PASS  ENSEMBLE LAB 1-M1 (fit): starting settings fail, Demo solution passes
+PASS  ENSEMBLE LAB 1-M2 (fit): starting settings fail, Demo solution passes
+PASS  ENSEMBLE LAB 1-M3 (fan): starting settings fail, Demo solution passes
+PASS  ENSEMBLE LAB 1-M4 BREAK ONE RULE (BONUS): start fails, CO2 forcing off passes
+PASS  ENSEMBLE LAB 2-M1 (fit): starting settings fail, Demo solution passes
+PASS  ENSEMBLE LAB 2-M2 (fit): starting settings fail, Demo solution passes
+PASS  ENSEMBLE LAB 2-M3 (fan): starting settings fail, Demo solution passes
+PASS  ENSEMBLE LAB 2-M4 BREAK ONE RULE (BONUS): start fails, CO2 forcing off passes
+PASS  ENSEMBLE LAB 3-M1 (fit): starting settings fail, Demo solution passes
+PASS  ENSEMBLE LAB 3-M2 (fit): starting settings fail, Demo solution passes
+PASS  ENSEMBLE LAB 3-M3 (fan): starting settings fail, Demo solution passes
+PASS  ENSEMBLE LAB 3-M4 BREAK ONE RULE (BONUS): start fails, CO2 forcing off passes
+PASS  ENSEMBLE LAB 4-M1 (fit): starting settings fail, Demo solution passes
+PASS  ENSEMBLE LAB 4-M2 (fit): starting settings fail, Demo solution passes
+PASS  ENSEMBLE LAB 4-M3 (fan): starting settings fail, Demo solution passes
+PASS  ENSEMBLE LAB 4-M4 (storm): starting settings fail, Demo solution passes
+PASS  ENSEMBLE LAB: 16 missions across IX.1-IX.4   [16]
+PASS  PLANET MANUAL: 27 Chapter IX cards   [27]
+PASS  Badge audit: zero VECTOR badges in Chapter IX
+PASS  FIELD NOTES: 7 Chapter IX entries   [7]
+PASS  CORE SAMPLES: 4 Chapter IX records (29 total)   [['CS9-1', 'CS9-2', 'CS9-3', 'CS9-4']]
+PASS  BRIEFING: 29 Chapter IX story panels (8/8/7/6)   [29]
+PASS  EVIDENCE: 12 in-room interactive charts covering all 6 chart kinds   [IX.1-P8:holocene IX.2-P1:holocene IX.2-P7:holocene IX.2-P8:holocene IX.3-P2:lead IX.3-P3:keeling IX.3-P5:icecore IX.3-P6:deeptime IX.3-P7:deeptime IX.4-P2:cone IX.4-P3:cone IX.4-P5:cone]
+PASS  every Chapter IX art file referenced exists   [[]]
+PASS  Chapter IX open.jpg eye-candy art exists
+PASS  Chapter IX close.jpg eye-candy art exists
 
-SUMMARY: 944 checks, 944 passed, 0 failed; 26200 seeded draws verified (200 seeds x 20 numeric items)
+SUMMARY: 1027 checks, 1027 passed, 0 failed; 27800 seeded draws verified (200 seeds x 20 numeric items)
 EXIT 0

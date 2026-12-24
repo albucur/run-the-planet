@@ -1,6 +1,21 @@
 # STATUS: Run the Planet
 
-**Updated:** Wed Dec 23, 2026 (ET) · **Build:** v1.11.1 (6-beat Hub intro splash) published live, Wed Dec 23, 2026 ET · **Live:** v1.10 (Chapter VIII · Wobbles and Ice) on https://albucur.github.io/run-the-planet/index.html · **Owner:** Alex Bucur
+**Updated:** Thu Dec 24, 2026 (ET) · **Build:** v1.12 (Chapter IX · Open Planet) published live, Thu Dec 24, 2026 ET · **Live:** v1.12 (Chapter IX · Open Planet) on https://albucur.github.io/run-the-planet/index.html · **Owner:** Alex Bucur
+
+## v1.12 Chapter IX · Open Planet (published live, Thu Dec 24, 2026 ET)
+- **Status:** **Published live** on Thu Dec 24, 2026 (ET) to GitHub Pages (main root): https://albucur.github.io/run-the-planet/index.html . Build label build v1.12; service worker cache rtp-v1.12 (502 precache entries; refs/ and dev folders excluded). 9 of 10 chapters open.
+- **What changed in v1.12:**
+  - Chapter IX *Open Planet* (open systems & human footprint, Hub gauge 9): four files IX.1 *Always Part of the Planet*, IX.2 *The Restless Holocene*, IX.3 *Clean Measurements, Open Systems*, IX.4 *Error Bars vs. Creed*, each with BRIEFING, CONSOLE, MANUAL, SURVEY and FIRMWARE tabs (chapters/ch9/). Script: docs/plans/ch9-script.md.
+  - Editorial stance (Alex, Dec 23–24, 2026): Chapter IX is the first chapter to touch human-era climate topics. It argues neither way: the visiting guest **Soren** (Planetary Auditor) brings textbook convictions, and Rox, the learner, Marie Tharp and Dusty test them against records, so both sides are steelmanned and the player is left to think. Canonical Soren reference: refs/soren-ref.png.
+  - 35 bespoke Chapter IX artworks in assets/art/ch9/ (29 story panels p1–p29, 4 Core Sample panels a1–a4, bespoke open.jpg and close.jpg); landing-page story cards show each file's thumbnail art.
+  - Six interactive in-room charts (assets/js/ch9-charts.js: Holocene swings, Greenland lead, Keeling curve, Antarctic ice-core temperature and CO₂, deep-time CO₂ and temperature, forecast cone), reached from story panels with an ART | LIVE CHART toggle.
+  - Signature console toy **ENSEMBLE LAB** (chapters/ch9/ensemble.js, model assets/js/ch9lib.js) with one mode per file (Footprint, Natural Swings, Coupled Earth, Forecast Fan), M1 to M3 and M4 STORM MODE.
+  - Four Field Surveys (chapters/ch9/surveys.js: *Who Changed the Land*, *Read the Old Winters*, *Lead, Bubbles and Lags*, *Size the Error Bar*), the Chapter IX ROX ASKS checkride (30 items, 4 tiers), 27 Chapter IX PLANET MANUAL cards, 3 FIELD NOTES anomalies and 4 takeaways, and CORE SAMPLES records.
+  - Extended the answer gate (tests/answer-keys/ch9.json, tests/dump_ch9.cjs), the flow, smoke and Playwright gates, and tools/greps.sh to cover Chapter IX.
+- **Final full-site gate suite (all 9 chapters):** ALL GATES PASSED. Answers 1027/1027 (27,800 seeded draws); sweep 848 page loads, 0 issues, 0 external requests; storyfit 0 failures; UI checks 3113 loads, 0 failures; Demo passcode 5/5; offline 171/171 pages from rtp-v1.12; smoke ALL CLEAN; flow and intro checks PASS; greps all PASS.
+- Patch list #25 (human-era climate topics held for later) closed by Chapter IX.
+- Release archive rtp-v1.12.tar.gz kept in persistent storage (excludes .git, .venv, handover/teaser/, tools/sheets/ch9-raw/).
+- Next: Chapter X (finale), built around KILL ONE SYSTEM, the nine-systems tie-up and UNFINISHED BLUEPRINTS.
 
 ## v1.11.1 Hub intro splash (built locally, not pushed, Wed Dec 23, 2026 ET)
 - Six 960×540 intro panels in `assets/art/intro/`: Beats 1, 2 and 6 from the audited swatches; Beat 3 (evidence bay) and Beat 5 (Earth split by a calibration line, amber override breaker) newly generated; Beat 4 (anomalies holo-table) regenerated so the granite erratic boulder rests on top of the striped bedrock with no strata on the boulder.

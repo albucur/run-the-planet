@@ -15,4 +15,8 @@ chk "starter-brief owner name in shipped site files" "$(grep -rniE "gerry|hendle
 chk "doom wording" "$(grep -rniE "we are all going to die|we're doomed|humanity is doomed" $SITE | grep -v "^$VEND" | wc -l)"
 chk "sw.js precache lists no dev folders (refs/tools/tests/docs/handover)" "$(grep -cE "\"(refs|tools|tests|docs|handover|source)/" sw.js)"
 echo "NOTE  owner-name mentions in shipped site files (expected: Professor-only console text and one admin.js comment):"; grep -rniE "alex|bucur" $SITE | grep -v "^$VEND" | cut -c1-120
+# Chapter IX (v1.12) release checks
+chk "sw.js cache name is rtp-v1.12" "$([ "$(grep -c "const CACHE = 'rtp-v1.12';" sw.js)" -eq 1 ] && echo 0 || echo 1)"
+MISS=0; for f in assets/js/ch9-charts.js assets/js/ch9-extras.js assets/js/ch9lib.js assets/js/deck-data-ch9.js chapters/ch9/ch9-data.js chapters/ch9/ensemble.js chapters/ch9/surveys.js chapters/ch9/ride-data.js chapters/ch9/index.html chapters/ch9/ride.html chapters/ch9/f1/index.html chapters/ch9/f2/index.html chapters/ch9/f3/index.html chapters/ch9/f4/index.html assets/art/ch9/*.jpg; do grep -q "\"$f\"" sw.js || { MISS=$((MISS+1)); echo "  not precached: $f"; }; done
+chk "sw.js precaches every Chapter IX JS/HTML/art file" "$MISS"
 exit $FAIL

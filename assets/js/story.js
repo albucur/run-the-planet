@@ -1,7 +1,7 @@
 /* STORY tab (v1.1): one comic panel per step. Art is sized from the visible viewport height (svh/vh) so the header, tabs, art, text and prev/next controls all fit without scrolling. */
 (function (root) {
   'use strict';
-  var SPK = { n: 'CONTROL', a: '{LEARNER_UPPER}', v: 'ROX', f: 'DUSTY', m: 'MARIE' };
+  var SPK = { n: 'CONTROL', a: '{LEARNER_UPPER}', v: 'ROX', f: 'DUSTY', m: 'MARIE', s: 'SOREN' };
   function nm(x) { return root.RTPSub ? root.RTPSub(x) : String(x); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function ic(n) { return root.RTPIcons ? root.RTPIcons.i(n) : ''; }
@@ -21,6 +21,7 @@
     function draw() {
       var p = panels[i], last = i === panels.length - 1, tag = p.id.replace('-', ' · ') + ' · ' + p.type;
       var html = '<div class="story"><div class="acol"><div class="panel-art"><img class="art" alt="' + esc(nm(p.alt)) + '" src="' + BASE + 'assets/art/ch' + ch + '/' + p.img + '"><span class="arttag">' + esc(tag) + '</span>';
+      if (p.exhibit) html += '<div class="exhibit art-exhibit" data-exhibit="' + esc(p.exhibit) + '"></div><div class="art-toggle" role="group" aria-label="Art or live chart"><button class="btn" type="button" data-view="art" aria-pressed="false">ART</button><button class="btn sel" type="button" data-view="chart" aria-pressed="true">LIVE CHART</button></div>';
       if (p.trilobite) { var t = p.trilobite; html += '<button class="trilobite-hit" type="button" aria-label="something small on the desk" style="left:' + t.x * 100 + '%;top:' + t.y * 100 + '%;width:' + t.w * 100 + '%;height:' + t.h * 100 + '%"></button>'; }
       html += '</div><div class="story-nav"><button class="btn prev" type="button" data-prev aria-label="Previous panel" ' + (i ? '' : 'disabled') + '>◂</button><div class="dots" aria-hidden="true">' + panels.map(function (_, k) { return '<i class="' + (k <= i ? 'on' : '') + (k === i ? ' cur' : '') + '"></i>'; }).join('') + '</div>' +
         (last ? '<button class="btn primary" type="button" data-done>LOG BRIEFING · CONSOLE ▸</button>' : '<button class="btn next" type="button" data-next aria-label="Next panel">▸</button>') +
@@ -31,6 +32,10 @@
       html += '</div></div>';
       box.innerHTML = html;
       var img = box.querySelector('img.art'); img.onerror = function () { var d = document.createElement('div'); d.className = 'art missing'; d.textContent = p.alt; img.replaceWith(d); };
+      var ex = box.querySelector('[data-exhibit]'); if (ex && root.RTPCh9Charts) { try { root.RTPCh9Charts.mount(ex, ex.getAttribute('data-exhibit')); } catch (e) { ex.remove(); } }
+      var tg = box.querySelector('.art-toggle'); if (tg && ex) { var pa = box.querySelector('.panel-art'); pa.classList.add('show-chart');
+        tg.addEventListener('click', function (e) { var b = e.target.closest('[data-view]'); if (!b) return; var chart = b.getAttribute('data-view') === 'chart'; pa.classList.toggle('show-chart', chart);
+          tg.querySelectorAll('[data-view]').forEach(function (x) { var on = (x.getAttribute('data-view') === 'chart') === chart; x.classList.toggle('sel', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); }); }); }
       var tb = box.querySelector('.trilobite-hit'); if (tb) tb.onclick = function () { var nw = S.trilobite(ch, p.id), n = S.trilobites(); if (root.RTPLesson) root.RTPLesson.toast('Trilobite ' + n + ' of 10' + (nw ? '' : ' (already logged)') + ' · ROX: “Found it. Moving on.”'); };
       var pv = box.querySelector('[data-prev]'), nx = box.querySelector('[data-next]'), dn = box.querySelector('[data-done]');
       if (pv) pv.onclick = function () { go(i - 1); }; if (nx) nx.onclick = function () { go(i + 1); };

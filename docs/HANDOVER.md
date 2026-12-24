@@ -1,6 +1,6 @@
 # HANDOVER: Run the Planet (zero-start guide)
 
-**Dated:** Wed Dec 23, 2026 (ET) · **Owner:** Alex Bucur (GitHub `albucur`) · **Current build:** `v1.11.1` (6-beat Hub intro splash), built locally and published live (Wed Dec 23, 2026 ET); live site is `v1.10` (Chapter VIII · Wobbles and Ice)
+**Dated:** Thu Dec 24, 2026 (ET) · **Owner:** Alex Bucur (GitHub `albucur`) · **Current build:** `v1.12` (Chapter IX · Open Planet), published live Thu Dec 24, 2026 ET; live site is `v1.12`
 **Audience:** a Grok Bot on a DIFFERENT account that knows nothing about this app, has no access to the previous bot's computer or store, and has only this repo.
 
 Read in this order: `README-FIRST.md` → `handover/WORKFLOW-RULES.md` (the rules, binding) → this file → `STATUS.md` → `docs/PATCH-LIST.md` → `handover/CHARACTER-BIBLE.md` and `handover/ART-PIPELINE.md` (before any art) → `docs/m0/Run-the-Planet-M0-Proposal.md` (the approved concept and all nine chapters) → `docs/plans/` (the approved Chapter I script and checkride plan).
@@ -118,6 +118,7 @@ Work in conservative milestones: **one chapter per milestone**, published only o
 | v1.9 | Dec 23, published live with v1.8 | M7: Chapter VII *Spinning Fluids* (4 files, SPIN TABLE toy, 4 surveys incl. *Forecast an El Niño Year*, checkride, manual cards, records) | see `STATUS.md` |
 | v1.10 | Dec 23, published live, Wed Dec 23, 2026 ET | M8: Chapter VIII *Wobbles and Ice* (4 files, ORBIT DIALS toy, 4 surveys incl. *Build the Record*, checkride, manual cards, records), editorial cleanup, 8D polish | see `STATUS.md` |
 | v1.11.1 | Dec 23, published live, Wed Dec 23, 2026 ET | 6-beat skippable/replayable Hub intro splash, REPLAY INTRO in the Hub board, Operator Callsign check-in, `introSeen` in `rtp.v1` | see `STATUS.md` |
+| v1.12 | Dec 24, published live, Thu Dec 24, 2026 ET | M9: Chapter IX *Open Planet* (4 files, ENSEMBLE LAB toy, 6 interactive in-room charts, 4 surveys incl. *Size the Error Bar*, checkride, manual cards, records; first chapter on human-era climate topics, argued both ways); patch #25 closed | see STATUS.md |
 Commits and backup branches for each publish are in `STATUS.md` (publish sections at the bottom).
 
 ## 10. Roadmap

@@ -1,0 +1,120 @@
+{
+ "seeded": {
+  "T1-06": {
+   "formula": "hi - lo",
+   "givens": {
+    "lo": "C",
+    "hi": "C"
+   },
+   "unit": "°C",
+   "band": [
+    0.5,
+    4.5
+   ]
+  },
+  "T2-05": {
+   "formula": "hi - lo",
+   "givens": {
+    "lo": "C",
+    "hi": "C"
+   },
+   "unit": "°C",
+   "band": [
+    0.5,
+    4.5
+   ]
+  },
+  "T4-01": {
+   "formula": "hi - lo",
+   "givens": {
+    "lo": "C",
+    "hi": "C"
+   },
+   "unit": "°C",
+   "band": [
+    1.0,
+    4.5
+   ]
+  },
+  "T2-01": {
+   "formula": "5.35*log(c/c0)",
+   "givens": {
+    "c": "ppm",
+    "c0": "ppm"
+   },
+   "unit": "W/m²",
+   "band": [
+    1.0,
+    4.0
+   ]
+  },
+  "T3-01": {
+   "formula": "5.35*log(c/c0)",
+   "givens": {
+    "c": "ppm",
+    "c0": "ppm"
+   },
+   "unit": "W/m²",
+   "band": [
+    0.0,
+    4.5
+   ]
+  },
+  "T4-02": {
+   "formula": "5.35*log(c/c0)",
+   "givens": {
+    "c": "ppm",
+    "c0": "ppm"
+   },
+   "unit": "W/m²",
+   "band": [
+    3.5,
+    7.6
+   ]
+  },
+  "T3-05": {
+   "formula": "dd*100/v",
+   "givens": {
+    "dd": "m",
+    "v": "cm/yr"
+   },
+   "unit": "years",
+   "band": [
+    100,
+    1500
+   ]
+  },
+  "T4-06": {
+   "formula": "dd*100/v",
+   "givens": {
+    "dd": "m",
+    "v": "cm/yr"
+   },
+   "unit": "years",
+   "band": [
+    100,
+    1000
+   ]
+  }
+ },
+ "counts": {
+  "items": 30,
+  "tiers": {
+   "1": 8,
+   "2": 8,
+   "3": 8,
+   "4": 6
+  },
+  "deck": 27,
+  "notes": 7,
+  "records": 4,
+  "recordsAll": 29
+ },
+ "heavy": [
+  "T3-01",
+  "T3-05",
+  "T4-01",
+  "T4-02",
+  "T4-06"
+ ]
+}

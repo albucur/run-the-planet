@@ -1,5 +1,15 @@
 # CHANGES
 
+## v1.12 — Thu Dec 24, 2026 (ET) · Chapter IX · Open Planet (published live, Thu Dec 24, 2026 ET)
+- Added Chapter IX *Open Planet* (open systems & human footprint, Hub gauge 9): files IX.1 *Always Part of the Planet*, IX.2 *The Restless Holocene*, IX.3 *Clean Measurements, Open Systems*, IX.4 *Error Bars vs. Creed* (chapters/ch9/), each with briefing story, console, manual, survey and firmware tabs. Human-era climate topics are presented as an argued exchange (guest Soren vs. the crew), steelmanning both sides, per Alex's Dec 23–24 editorial direction.
+- Added 35 bespoke Chapter IX artworks (assets/art/ch9/, including open.jpg and close.jpg) and the Soren character reference (refs/soren-ref.png).
+- Added six interactive in-room charts (assets/js/ch9-charts.js) with an ART | LIVE CHART toggle on story panels.
+- Added the ENSEMBLE LAB console toy (chapters/ch9/ensemble.js, model assets/js/ch9lib.js), four Field Surveys, the Chapter IX ROX ASKS checkride (30 items, 4 tiers), 27 PLANET MANUAL cards, 7 field-note entries and CORE SAMPLES records.
+- Extended the answer gate (tests/answer-keys/ch9.json, tests/dump_ch9.cjs), flow, smoke and Playwright gates and tools/greps.sh to cover Chapter IX.
+- Build label build v1.12; sw.js regenerated as rtp-v1.12 (502 precache entries).
+- Final full-site gate suite: ALL GATES PASSED (answers 1027/1027, 27,800 seeded draws; sweep 848 page loads, 0 issues; storyfit 0 failures; UI checks 3113 loads, 0 failures; offline 171/171; smoke ALL CLEAN; greps all PASS).
+- Patch list #25 closed. Published to GitHub Pages with a fresh backup branch first and only the 2 most recent backups kept.
+
 ## v1.11.1 — 2026-12-23
 - **Intro splash framing fix**: Switched the 6-beat Hub intro to a 3-row uncropped grid stage (`intro-top` / `intro-art` with `object-fit: contain` / `intro-deck`) so Earth, the 10 amber gauge pips, and all 6 widescreen frames render with zero cropping or deck overlap across iPad 4:3, iPad Air, and Desktop.
 - **Desktop stale-cache fix**: Switched `sw.js` (`rtp-v1.11.1`) to network-first with offline cache fallback for HTML, CSS, and JS assets, and added self-contained fallback intro styles inside `assets/js/intro.js` so returning browsers never render an unstyled intro against an older cached stylesheet.

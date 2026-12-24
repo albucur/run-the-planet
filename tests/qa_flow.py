@@ -262,6 +262,40 @@ async def main():
         print('VIII certified', await pg.evaluate("RTPStore.certified(8)"))
         await pg.goto(BASE+'archive/index.html'); await pg.wait_for_timeout(200)
         print('archive after ch8 open', await pg.evaluate("document.querySelectorAll('a.acard').length"), 'sealed', await pg.evaluate("document.querySelectorAll('.acard.sealed').length"))
+        # Chapter IX (v1.12): briefing (with in-room evidence charts) -> ENSEMBLE LAB missions -> Field Survey for every file, then ROX ASKS
+        for n in [1,2,3,4]:
+            await pg.goto(BASE+f'chapters/ch9/f{n}/index.html#story'); await pg.wait_for_timeout(300)
+            await pg.evaluate("localStorage.removeItem('rtp.ui.v1')"); await pg.reload(); await pg.wait_for_timeout(300)
+            cnt=await pg.evaluate("document.querySelectorAll('.story-nav .dots i').length")
+            exn=0
+            for i in range(cnt):
+                exn+=await pg.evaluate("document.querySelectorAll('.exhibit canvas').length")
+                if i<cnt-1: await pg.click('.story-nav [data-next]')
+            await pg.click('[data-done]'); await pg.wait_for_timeout(200)
+            tab=await pg.evaluate("RTPLesson.current()")
+            res=[]
+            for m in ['M1','M2','M3','M4']:
+                r=await pg.evaluate(f"(()=>{{const t=window.RTP_ENSEMBLE; t.mission('{m}'); const x=t.solve(); return JSON.stringify(x)}})()")
+                res.append(r[:60])
+            await pg.evaluate("location.hash='field'"); await pg.wait_for_timeout(300)
+            fr=await pg.evaluate(f"JSON.stringify(window.RTP_SURVEY_IX{n}.solve())")
+            st=await pg.evaluate(f"JSON.stringify({{done:RTPStore.realDone(9,{n}), need:RTPStore.need(9,{n})}})")
+            print(f'IX.{n}', 'panels', cnt, 'evidence charts', exn, 'after story tab=',tab, 'toy', res, 'field', fr, st)
+        await pg.goto(BASE+'chapters/ch9/ride.html'); await pg.wait_for_timeout(300)
+        bad=await pg.evaluate("(()=>{let bad=0;for(let s=1;s<=300;s++){for(let t=1;t<=4;t++){const d=RTP_RIDE.draw(t,s);const N=d.filter(x=>x.nc==='N').length,C=d.length-N; if(N<1||C<1) bad++;}}return bad})()")
+        print('IX guard (N and C per draw) violations over 300 seeds x4 tiers:', bad)
+        for t in [1,2,3,4]:
+            for seed in [11,12,13]:
+                await pg.evaluate(f"RTP_RIDE.start({t},{seed},{{noSplash:true}})")
+                st=await pg.evaluate("RTP_RIDE.state()")
+                if st is None: print('IX tier',t,'locked'); break
+                for i in range(st['n']):
+                    await pg.evaluate("RTP_RIDE.solveCurrent()"); await pg.evaluate("RTP_RIDE.next()")
+                st=await pg.evaluate("RTP_RIDE.state()")
+                print('IX tier',t,'seed',seed,st['ids'],[round(c,2) for c in st['credits']],st['result'])
+        print('IX certified', await pg.evaluate("RTPStore.certified(9)"))
+        await pg.goto(BASE+'archive/index.html'); await pg.wait_for_timeout(200)
+        print('archive after ch9 open', await pg.evaluate("document.querySelectorAll('a.acard').length"), 'sealed', await pg.evaluate("document.querySelectorAll('.acard.sealed').length"))
         # ---------------- v1.11 Hub intro splash ----------------
         ictx=await b.new_context(viewport={'width':1180,'height':820}, service_workers='block'); ipg=await ictx.new_page(); ierrs=[]
         ipg.on('pageerror', lambda e: ierrs.append(str(e)))

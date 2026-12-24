@@ -67,7 +67,16 @@ CH7_PAGES=['chapters/ch7/index.html',
 PAGES=PAGES+CH7_PAGES
 SHOTSET.update({'chapters/ch7/index.html':'ch7','chapters/ch7/f2/index.html#story':'ch7-f2-story','chapters/ch7/f1/index.html#toy':'ch7-f1-toy','chapters/ch7/f4/index.html#field':'ch7-f4-field','chapters/ch7/ride.html':'ch7-ride'})
 SHOTSET.update({'chapters/ch6/index.html':'ch6','chapters/ch6/f2/index.html#story':'ch6-f2-story','chapters/ch6/f1/index.html#toy':'ch6-f1-toy','chapters/ch6/f4/index.html#field':'ch6-f4-field','chapters/ch6/ride.html':'ch6-ride'})
-STORY_LEN="(location.pathname.includes('/ch7/')?RTP_CH7_DATA:(location.pathname.includes('/ch6/')?RTP_CH6_DATA:(location.pathname.includes('/ch5/')?RTP_CH5_DATA:(location.pathname.includes('/ch4/')?RTP_CH4_DATA:(location.pathname.includes('/ch3/')?RTP_CH3_DATA:(window.RTP_CH2_DATA&&location.pathname.includes('/ch2/')?RTP_CH2_DATA:RTP_CH1_DATA)))))).story[%s].length"
+# Chapter IX (v1.12): same views as Chapter VIII, plus Chapter IX CORE SAMPLES records and the in-room evidence charts
+CH9_PAGES=['chapters/ch9/index.html',
+ 'chapters/ch9/f1/index.html#story','chapters/ch9/f2/index.html#story','chapters/ch9/f3/index.html#story','chapters/ch9/f4/index.html#story',
+ 'chapters/ch9/f1/index.html#toy','chapters/ch9/f2/index.html#toy','chapters/ch9/f3/index.html#toy','chapters/ch9/f4/index.html#toy',
+ 'chapters/ch9/f1/index.html#field','chapters/ch9/f2/index.html#field','chapters/ch9/f3/index.html#field','chapters/ch9/f4/index.html#field',
+ 'chapters/ch9/f1/index.html#code','chapters/ch9/f2/index.html#code','chapters/ch9/f3/index.html#log','chapters/ch9/f4/index.html#log',
+ 'chapters/ch9/ride.html','archive/record.html?id=CS9-1','archive/record.html?id=CS9-2','archive/record.html?id=CS9-3','archive/record.html?id=CS9-4']
+PAGES=PAGES+CH9_PAGES
+SHOTSET.update({'chapters/ch9/index.html':'ch9','chapters/ch9/f3/index.html#story':'ch9-f3-story','chapters/ch9/f1/index.html#toy':'ch9-f1-toy','chapters/ch9/f4/index.html#field':'ch9-f4-field','chapters/ch9/ride.html':'ch9-ride'})
+STORY_LEN="(location.pathname.includes('/ch9/')?RTP_CH9_DATA:(location.pathname.includes('/ch8/')?RTP_CH8_DATA:(location.pathname.includes('/ch7/')?RTP_CH7_DATA:(location.pathname.includes('/ch6/')?RTP_CH6_DATA:(location.pathname.includes('/ch5/')?RTP_CH5_DATA:(location.pathname.includes('/ch4/')?RTP_CH4_DATA:(location.pathname.includes('/ch3/')?RTP_CH3_DATA:(window.RTP_CH2_DATA&&location.pathname.includes('/ch2/')?RTP_CH2_DATA:RTP_CH1_DATA)))))))).story[%s].length"
 VPS=[(768,1024),(1024,768),(1180,820),(1440,900)]
 CHECK="""()=>({ov:document.documentElement.scrollWidth-document.documentElement.clientWidth,
  kerr:document.querySelectorAll('.katex-error').length, katex:document.querySelectorAll('.katex').length,
@@ -125,7 +134,7 @@ async def storyfit(b, vps, mode):
             if not rp['ok'] or errs: fails.append('rotate')
             res[-1]+=f", failures {len(fails)}, errors {errs[:2]}"
             await ctx.close(); continue
-        for chn in (1,2,3,4,5):
+        for chn in (1,2,3,4,5,6,7,8,9):
           for n in (1,2,3,4):
             await pg.goto(BASE+f'chapters/ch{chn}/f{n}/index.html#story'); await pg.wait_for_timeout(350)
             await pg.evaluate("RTPStory&&0; ")
@@ -135,7 +144,7 @@ async def storyfit(b, vps, mode):
             for k in range(cnt):
                 await pg.wait_for_timeout(60)
                 r=await pg.evaluate(STORYFIT_JS); steps+=1; minArt=min(minArt,r['artH'])
-                if r['bad'] or not r['tagIn']: fails.append(f"{['I','II','III','IV','V'][chn-1]}.{n} step {k+1}: {r['bad']}")
+                if r['bad'] or not r['tagIn']: fails.append(f"{['I','II','III','IV','V','VI','VII','VIII','IX'][chn-1]}.{n} step {k+1}: {r['bad']}")
                 if k<cnt-1: await pg.click('[data-next]')
         res.append(f"  {w}x{h} {mode or 'student'}: {steps} story steps, failures {len(fails)} {fails[:3]}, min art height {minArt}px, errors {errs[:2]}")
         await ctx.close()
@@ -821,6 +830,15 @@ async def main():
     which=sys.argv[1:] or ['sweep','flows','offline']
     async with async_playwright() as p:
         b=await p.chromium.launch()
+        # v1.12: the v1.11 Hub intro splash auto-opens on a fresh first visit and covers the Hub buttons.
+        # These checks test the Hub and later pages, so start every context as a returning visitor (introSeen).
+        # The intro itself is tested in tests/qa_flow.py (INTRO checks).
+        _new_context=b.new_context
+        async def _seen_context(*a, **k):
+            ctx=await _new_context(*a, **k)
+            await ctx.add_init_script("try{var d=JSON.parse(localStorage.getItem('rtp.v1')||'null')||{v:1,ch:{}};d.introSeen=true;localStorage.setItem('rtp.v1',JSON.stringify(d))}catch(e){}")
+            return ctx
+        b.new_context=_seen_context
         if 'sweep' in which:
             i1,e1,l1=await sweep(b,'',PAGES,True)
             i2,e2,l2=await sweep(b,'prof',['index.html','admin/index.html','chapters/ch1/f3/index.html#toy','chapters/ch1/ride.html','deck/index.html','chapters/ch2/f2/index.html#toy','chapters/ch2/f1/index.html#field','chapters/ch2/ride.html','chapters/ch3/f2/index.html#toy','chapters/ch3/f1/index.html#field','chapters/ch3/ride.html','chapters/ch4/f2/index.html#toy','chapters/ch4/f4/index.html#field','chapters/ch4/ride.html','chapters/ch5/f2/index.html#toy','chapters/ch5/f4/index.html#field','chapters/ch5/ride.html','chapters/ch6/f2/index.html#toy','chapters/ch6/f4/index.html#field','chapters/ch6/ride.html'],True)

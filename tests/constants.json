@@ -843,5 +843,47 @@
    "v": 1980,
    "u": "none"
   }
+ },
+ "ch9": {
+  "_note": "Chapter IX (Open Planet, v1.12) ENSEMBLE LAB constants, pinned to RTP_CH9.C",
+  "co2_pre": {
+   "v": 280
+  },
+  "co2_2025": {
+   "v": 425
+  },
+  "f2x": {
+   "v": 3.7
+  },
+  "gamma": {
+   "v": 0.7
+  },
+  "Csurf": {
+   "v": 8
+  },
+  "Cdeep": {
+   "v": 106
+  },
+  "t_start": {
+   "v": 1000
+  },
+  "t_end": {
+   "v": 2125
+  },
+  "dt": {
+   "v": 0.25
+  },
+  "laki": {
+   "v": 1783
+  },
+  "tambora": {
+   "v": 1815
+  },
+  "maunder0": {
+   "v": 1645
+  },
+  "maunder1": {
+   "v": 1715
+  }
  }
 }

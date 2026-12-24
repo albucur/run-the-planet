@@ -132,7 +132,7 @@ def jpath(obj, path):
 if JS:
     sec = '3 constants'
     for key, rec in CONST.items():
-        if key.startswith('_') or key in ('ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8'): continue
+        if key.startswith('_') or key in ('ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8', 'ch9'): continue
         jv = JS['C'].get(key)
         check(jv is not None and rel(jv, rec['v']) < 1e-12, sec, 'constants.json == RTP_CH1.C.' + key, '%r vs %r' % (rec['v'], jv))
     check(abs(sum(CONST[k]['v'] for k in ['share_U238', 'share_U235', 'share_Th232', 'share_K40']) - 1) < 1e-9, sec, 'heat shares sum to 1')
@@ -1220,6 +1220,85 @@ if J8:
     for extra_ in ('open.jpg', 'close.jpg'):
         check(os.path.exists(os.path.join(art_dir, extra_)), sec, 'Chapter VIII %s eye-candy art exists' % extra_)
     seed_count += ch8_draws
+
+
+
+
+# ---------------------------------------------------------------- 15. Chapter IX (Open Planet, v1.12)
+sec = '15 chapter IX'
+K9 = json.load(open(os.path.join(HERE, 'answer-keys', 'ch9.json')))
+proc9 = subprocess.run(['node', os.path.join(HERE, 'dump_ch9.cjs'), str(SEEDS)], cwd=ROOT, capture_output=True, text=True)
+if proc9.returncode != 0:
+    check(False, sec, 'node dump of shipped Chapter IX JS', proc9.stderr[-800:]); J9 = None
+else:
+    J9 = json.loads(proc9.stdout); check(True, sec, 'node dump of shipped Chapter IX JS', '%d items, %d seeds' % (len(J9['items']), SEEDS))
+C9 = CONST.get('ch9', {})
+if J9:
+    for key, rec in C9.items():
+        if key.startswith('_'): continue
+        jv = J9['C'].get(key)
+        check(jv is not None and rel(jv, rec['v']) < 1e-12, sec, 'constants.json ch9.%s == RTP_CH9.C' % key, '%r vs %r' % (rec['v'], jv))
+    check(set(J9['C']) == set(k_ for k_ in C9 if not k_.startswith('_')), sec, 'every RTP_CH9.C constant is pinned in constants.json')
+    items9 = {it['id']: it for it in J9['items']}
+    check(len(items9) == K9['counts']['items'], sec, '30 items in shipped ch9 ride-data.js', str(len(items9)))
+    tiers9 = {}
+    for it in J9['items']: tiers9.setdefault(str(it['tier']), []).append(it)
+    check({k_: len(v_) for k_, v_ in tiers9.items()} == K9['counts']['tiers'], sec, 'tier pools 8/8/8/6')
+    check(sorted(it['id'] for it in J9['items'] if it['heavy'] == 1) == sorted(K9['heavy']), sec, 'heavy flags match the Chapter IX key (5 items)')
+    check(all((it['heavy'] == 1) == bool(it['heavyNote']) for it in J9['items']), sec, 'heavyNote present exactly when heavy: 1')
+    ch9_draws = 0
+    for iid, spec in K9['seeded'].items():
+        it = items9[iid]; bad = []
+        names = list(spec['givens'].keys())
+        for d in it['draws']:
+            g = d['givens']
+            if len(d['parts']) != 1: bad.append('seed %d part count' % d['seed']); continue
+            jp = d['parts'][0]
+            if spec['formula'] == 'hi - lo': pv = g['hi'] - g['lo']
+            elif spec['formula'] == '5.35*log(c/c0)': pv = 5.35 * math.log(g['c'] / g['c0'])
+            else: pv = g['dd'] * 100 / g['v']
+            if jp['unit'] != spec['unit']: bad.append('seed %d unit %s' % (d['seed'], jp['unit']))
+            if jp['unit'] not in jp['units'] or len(set(jp['units'])) < 3: bad.append('seed %d unit not offered' % d['seed'])
+            if not math.isfinite(jp['value']): bad.append('seed %d bad value' % d['seed'])
+            elif abs(jp['value'] - pv) > 0.051: bad.append('seed %d drift JS %.8g vs key %.8g' % (d['seed'], jp['value'], pv))
+            lo, hi = spec['band']
+            if not (lo <= jp['value'] <= hi): bad.append('seed %d out of band %.4g' % (d['seed'], jp['value']))
+            if d['tray'] is not None and (not any(x['ok'] for x in d['tray']) or all(x['ok'] for x in d['tray'])): bad.append('seed %d tray' % d['seed'])
+            ch9_draws += 1
+        check(not bad, sec, iid + ': %d seeds match the key formula (%s), in band, units consistent' % (len(it['draws']), spec['formula']), '; '.join(bad[:4]))
+    for iid, it in items9.items():
+        bad = []
+        for d in it['draws']:
+            if it['fmt'] == 'mc' and (len(d['mc']) != 5 or sum(x['ok'] for x in d['mc']) != 1): bad.append('mc must be 5 options, one answer')
+            if it['fmt'] == 'commit' and (not d['commit'] or sum(x['ok'] for x in d['commit']) != 1): bad.append('commit needs one right option')
+            if it['fmt'] == 'plan' and (sum(x['decoy'] for x in d['steps']) != 1 or sum(x['ok'] for x in d['steps']) < 4): bad.append('plan structure')
+            if it['fmt'] == 'bug' and not (0 <= d['bug']['bad'] < d['bug']['n']): bad.append('bug index')
+            if it['fmt'] == 'argue' and (d['argue']['ok'] < d['argue']['need'] or d['argue']['rebutOk'] != 1): bad.append('argue structure')
+            if it['fmt'] == 'tools' and not d['tray']: bad.append('tools without tray')
+            if not d['hint']: bad.append('no hint')
+            if 'heavy' in (d['prompt'] or '').lower(): bad.append('heavy leaked into prompt')
+        check(not bad, sec, iid + ': %s structure over %d seeds' % (it['fmt'], len(it['draws'])), '; '.join(sorted(set(bad))[:3]))
+    for key_, v_ in sorted(J9['toy'].items()):
+        if v_['kind'] == 'rule':
+            ok = (not v_['startOk']) and (not v_['solvedOk']) and v_['ruleSolvedOk']
+            check(ok, sec, 'ENSEMBLE LAB %s BREAK ONE RULE (BONUS): start fails, CO2 forcing off passes' % key_)
+        else:
+            ok = (not v_['startOk']) and v_['solvedOk']
+            check(ok, sec, 'ENSEMBLE LAB %s (%s): starting settings fail, Demo solution passes' % (key_, v_['kind']))
+    check(len(J9['toy']) == 16, sec, 'ENSEMBLE LAB: 16 missions across IX.1-IX.4', str(len(J9['toy'])))
+    dk9 = J9['deck']
+    check(len(dk9) == K9['counts']['deck'], sec, 'PLANET MANUAL: 27 Chapter IX cards', str(len(dk9)))
+    check(sum(1 for c_ in dk9 if c_['badge'] == 'VECTOR') == 0, sec, 'Badge audit: zero VECTOR badges in Chapter IX')
+    check(len(J9['notes']) == K9['counts']['notes'], sec, 'FIELD NOTES: 7 Chapter IX entries', str(len(J9['notes'])))
+    check(len(J9['records']) == K9['counts']['records'] and J9['recordsAll'] == K9['counts']['recordsAll'], sec, 'CORE SAMPLES: 4 Chapter IX records (29 total)', str([r_['id'] for r_ in J9['records']]))
+    check(len(J9['storyImgs']) == 29, sec, 'BRIEFING: 29 Chapter IX story panels (8/8/7/6)', str(len(J9['storyImgs'])))
+    check(len(J9['exhibits']) == 12 and set(e.split(':')[1] for e in J9['exhibits']) == set(['holocene', 'lead', 'keeling', 'icecore', 'deeptime', 'cone']), sec, 'EVIDENCE: 12 in-room interactive charts covering all 6 chart kinds', ' '.join(J9['exhibits']))
+    used = set(J9['storyImgs']) | set(i_ for r_ in J9['records'] for i_ in r_['imgs'])
+    art_dir = os.path.join(ROOT, 'assets', 'art', 'ch9')
+    check(all(os.path.exists(os.path.join(art_dir, i_)) for i_ in used), sec, 'every Chapter IX art file referenced exists', str(sorted(i_ for i_ in used if not os.path.exists(os.path.join(art_dir, i_)))))
+    for extra_ in ('open.jpg', 'close.jpg'):
+        check(os.path.exists(os.path.join(art_dir, extra_)), sec, 'Chapter IX %s eye-candy art exists' % extra_)
+    seed_count += ch9_draws
 
 
 

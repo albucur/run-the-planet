@@ -629,3 +629,30 @@ body:has(.pane:not([hidden]) .s8s4) .lintro{margin-bottom:6px;padding-top:6px;pa
   .ib-body{gap:5px}
 }
 @media (prefers-reduced-motion:reduce){.intro,.intro-art img{transition:none}}
+
+/* Chapter IX (v1.12): Soren speaker colour and in-room evidence exhibits */
+.spk.s{color:#c9b8ff}
+.exhibit{border:1px solid var(--line);background:var(--navy);padding:8px;margin-top:4px;font-size:16px}
+.exhibit .ex-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.exhibit .ex-title{font:700 16px/1.3 var(--mono,ui-monospace,Menlo,monospace);letter-spacing:.08em;color:var(--gold)}
+.exhibit .ex-tabs,.exhibit .ex-ctl{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.exhibit .btn{font-size:16px;min-height:44px;padding:4px 10px}
+.exhibit canvas{width:100%;height:auto;display:block;background:#060b1f;border:1px solid var(--line);touch-action:none}
+.exhibit .ex-ctl{margin-top:6px}
+.exhibit .ex-ctl label{font-size:16px;color:var(--steel)}
+.exhibit input[type=range]{flex:1 1 160px;min-height:44px}
+.exhibit .ex-note{font-size:16px;line-height:1.35;color:var(--steel);margin-top:6px}
+.exhibit .ex-note b{color:#eef2ff}
+/* Chapter IX (v1.12): live evidence chart shown in the art frame, with an ART | LIVE CHART toggle */
+.art-exhibit{display:none}
+.panel-art.show-chart .art-exhibit{display:block;position:absolute;left:6px;right:6px;top:6px;bottom:6px;margin:0;z-index:3;overflow:auto;background:var(--navy)}
+.panel-art.show-chart .arttag{display:none}
+.art-toggle{position:absolute;right:12px;top:12px;z-index:5;display:flex;gap:6px}
+.art-toggle .btn{font-size:16px;min-height:44px;min-width:44px;padding:4px 12px;background:rgba(6,10,20,.88)}
+.art-toggle .btn.sel{border-color:var(--gold);color:var(--gold)}
+.panel-art.show-chart .art-exhibit{display:flex;flex-direction:column;overflow:hidden;padding:6px 8px}
+.art-exhibit .ex-head{flex:0 0 auto;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:4px;margin-bottom:4px}
+.art-exhibit .ex-title{display:flex;align-items:center;min-height:44px;padding-right:240px}
+.art-exhibit .ex-tabs{width:100%}
+.art-exhibit canvas{flex:1 1 0;min-height:120px;height:auto}
+.art-exhibit .ex-ctl,.art-exhibit .ex-note{flex:0 0 auto;margin-top:4px}
