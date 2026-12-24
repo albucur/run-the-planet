@@ -1,5 +1,16 @@
 # CHANGES
 
+## v1.13 — Thu Dec 24, 2026 (ET) · Chapter X · Finale (published live, Thu Dec 24, 2026 ET)
+- Added Chapter X *Finale* (run the whole planet, Hub gauge 10): files X.1 *One Coupled Engine*, X.2 *Kill One System*, X.3 *Cascades & Thresholds*, X.4 *Unfinished Blueprints* (chapters/ch10/), each with briefing story, console, manual, survey and firmware tabs. All 10 chapters are now open.
+- Added 36 bespoke Chapter X artworks (assets/art/ch10/, including open.jpg and close.jpg).
+- Added the KILL ONE SYSTEM nine-system cascade console (chapters/ch10/killone.js, model assets/js/ch10lib.js); toys.html now loads the Chapter X data.
+- Added six interactive in-room exhibits (assets/js/ch10-charts.js) with an ART | LIVE CHART toggle on story panels.
+- Added four Field Surveys (*Match the Links*, *Trace the Cascade*, *Order the Clocks*, *Settled or Still Open*), the capstone Chapter X ROX ASKS checkride (30 items spanning Chapters I–X, 4 tiers), 26 PLANET MANUAL cards, 7 field-note entries and CORE SAMPLES records.
+- Extended the answer gate (tests/answer-keys/ch10.json, tests/dump_ch10.cjs), flow, smoke and Playwright gates and tools/greps.sh to cover Chapter X; updated assets/js/indexes.js for Chapter X.
+- Build label build v1.13; sw.js regenerated as rtp-v1.13 (552 precache entries).
+- Final full-site gate suite: ALL GATES PASSED. Answers 1095/1095 (28,600 seeded draws); sweep 936 page loads, 0 issues, 0 external requests; storyfit 0 failures (266 story steps per landscape viewport); UI checks 3509 loads, 0 failures (0 small-font hits, 0 banned-word hits); Demo passcode 5/5; offline 193/193 pages from rtp-v1.13; smoke ALL CLEAN; flow and intro checks PASS; greps all PASS (including Chapter IX and Chapter X precache checks).
+- Published to GitHub Pages with a fresh backup branch first and only the 2 most recent backups kept.
+
 ## v1.12 — Thu Dec 24, 2026 (ET) · Chapter IX · Open Planet (published live, Thu Dec 24, 2026 ET)
 - Added Chapter IX *Open Planet* (open systems & human footprint, Hub gauge 9): files IX.1 *Always Part of the Planet*, IX.2 *The Restless Holocene*, IX.3 *Clean Measurements, Open Systems*, IX.4 *Error Bars vs. Creed* (chapters/ch9/), each with briefing story, console, manual, survey and firmware tabs. Human-era climate topics are presented as an argued exchange (guest Soren vs. the crew), steelmanning both sides, per Alex's Dec 23–24 editorial direction.
 - Added 35 bespoke Chapter IX artworks (assets/art/ch9/, including open.jpg and close.jpg) and the Soren character reference (refs/soren-ref.png).

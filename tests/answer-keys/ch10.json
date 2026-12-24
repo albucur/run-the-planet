@@ -1,0 +1,37 @@
+{
+ "seeded": {
+  "T1-06": {
+   "formula": "v*t*10",
+   "unit": "km"
+  },
+  "T2-05": {
+   "formula": "a+b",
+   "unit": "systems"
+  },
+  "T3-04": {
+   "formula": "d*100/v",
+   "unit": "years"
+  },
+  "T4-03": {
+   "formula": "slow/fast",
+   "unit": "times"
+  }
+ },
+ "counts": {
+  "items": 30,
+  "tiers": {
+   "1": 8,
+   "2": 8,
+   "3": 8,
+   "4": 6
+  },
+  "deck": 26,
+  "notes": 7,
+  "records": 4,
+  "recordsAll": 33
+ },
+ "heavy": [
+  "T3-04",
+  "T4-03"
+ ]
+}

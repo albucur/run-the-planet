@@ -1043,6 +1043,75 @@ PASS  EVIDENCE: 12 in-room interactive charts covering all 6 chart kinds   [IX.1
 PASS  every Chapter IX art file referenced exists   [[]]
 PASS  Chapter IX open.jpg eye-candy art exists
 PASS  Chapter IX close.jpg eye-candy art exists
+== 16 chapter X
+PASS  node dump of shipped Chapter X JS   [30 items, 200 seeds]
+PASS  30 items in shipped ch10 ride-data.js   [30]
+PASS  tier pools 8/8/8/6
+PASS  every tier pool has numeric and conceptual items
+PASS  heavy flags match the Chapter X key
+PASS  heavyNote present exactly when heavy: 1
+PASS  T1-06: 200 seeds match the key formula (v*t*10), units consistent
+PASS  T2-05: 200 seeds match the key formula (a+b), units consistent
+PASS  T3-04: 200 seeds match the key formula (d*100/v), units consistent
+PASS  T4-03: 200 seeds match the key formula (slow/fast), units consistent
+PASS  T1-01: mc structure over 200 seeds
+PASS  T1-02: mc structure over 200 seeds
+PASS  T1-03: mc structure over 200 seeds
+PASS  T1-04: mc structure over 200 seeds
+PASS  T1-05: mc structure over 200 seeds
+PASS  T1-06: tools structure over 200 seeds
+PASS  T1-07: mc structure over 200 seeds
+PASS  T1-08: mc structure over 200 seeds
+PASS  T2-01: mc structure over 200 seeds
+PASS  T2-02: mc structure over 200 seeds
+PASS  T2-03: mc structure over 200 seeds
+PASS  T2-04: mc structure over 200 seeds
+PASS  T2-05: tools structure over 200 seeds
+PASS  T2-06: mc structure over 200 seeds
+PASS  T2-07: mc structure over 200 seeds
+PASS  T2-08: mc structure over 200 seeds
+PASS  T3-01: mc structure over 200 seeds
+PASS  T3-02: mc structure over 200 seeds
+PASS  T3-03: mc structure over 200 seeds
+PASS  T3-04: tools structure over 200 seeds
+PASS  T3-05: mc structure over 200 seeds
+PASS  T3-06: mc structure over 200 seeds
+PASS  T3-07: mc structure over 200 seeds
+PASS  T3-08: mc structure over 200 seeds
+PASS  T4-01: mc structure over 200 seeds
+PASS  T4-02: mc structure over 200 seeds
+PASS  T4-03: tools structure over 200 seeds
+PASS  T4-04: mc structure over 200 seeds
+PASS  T4-05: mc structure over 200 seeds
+PASS  T4-06: mc structure over 200 seeds
+PASS  KILL ONE SYSTEM 1-M1 (pick): starting state fails, Demo solution passes
+PASS  KILL ONE SYSTEM 1-M2 (pick): starting state fails, Demo solution passes
+PASS  KILL ONE SYSTEM 1-M3 (count): starting state fails, Demo solution passes
+PASS  KILL ONE SYSTEM 1-M4 (pick): starting state fails, Demo solution passes
+PASS  KILL ONE SYSTEM 2-M1 (pick): starting state fails, Demo solution passes
+PASS  KILL ONE SYSTEM 2-M2 (pick): starting state fails, Demo solution passes
+PASS  KILL ONE SYSTEM 2-M3 (count): starting state fails, Demo solution passes
+PASS  KILL ONE SYSTEM 2-M4 (compare): starting state fails, Demo solution passes
+PASS  KILL ONE SYSTEM 3-M1 (pick): starting state fails, Demo solution passes
+PASS  KILL ONE SYSTEM 3-M2 (pick): starting state fails, Demo solution passes
+PASS  KILL ONE SYSTEM 3-M3 (count): starting state fails, Demo solution passes
+PASS  KILL ONE SYSTEM 3-M4 (compare): starting state fails, Demo solution passes
+PASS  KILL ONE SYSTEM 4-M1 (open): starting state fails, Demo solution passes
+PASS  KILL ONE SYSTEM 4-M2 (open): starting state fails, Demo solution passes
+PASS  KILL ONE SYSTEM 4-M3 (open): starting state fails, Demo solution passes
+PASS  KILL ONE SYSTEM 4-M4 (open): starting state fails, Demo solution passes
+PASS  KILL ONE SYSTEM: 16 missions across X.1-X.4   [16]
+PASS  PLANET MANUAL: 26 Chapter X cards   [26]
+PASS  every Chapter X manual card is assigned to a file
+PASS  Badge audit: zero VECTOR badges in Chapter X
+PASS  FIELD NOTES: 7 Chapter X entries   [7]
+PASS  CORE SAMPLES: 4 Chapter X records (33 total)   [['CS10-1', 'CS10-2', 'CS10-3', 'CS10-4']]
+PASS  BRIEFING: 30 distinct Chapter X story panels (8/8/7/7)   [30]
+PASS  EXHIBITS: in-room interactive charts covering all 6 chart kinds   [X.1-P8:couple X.2-P8:cascade X.3-P4:ice X.3-P6:budget X.3-P7:times X.4-P5:do]
+PASS  every Chapter X art file referenced exists   [[]]
+PASS  no unused Chapter X art files (sw.js precaches only used art)   [[]]
+PASS  Chapter X open.jpg eye-candy art exists
+PASS  Chapter X close.jpg eye-candy art exists
 
-SUMMARY: 1027 checks, 1027 passed, 0 failed; 27800 seeded draws verified (200 seeds x 20 numeric items)
+SUMMARY: 1095 checks, 1095 passed, 0 failed; 28600 seeded draws verified (200 seeds x 20 numeric items)
 EXIT 0

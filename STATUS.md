@@ -1,6 +1,19 @@
 # STATUS: Run the Planet
 
-**Updated:** Thu Dec 24, 2026 (ET) · **Build:** v1.12 (Chapter IX · Open Planet) published live, Thu Dec 24, 2026 ET · **Live:** v1.12 (Chapter IX · Open Planet) on https://albucur.github.io/run-the-planet/index.html · **Owner:** Alex Bucur
+**Updated:** Thu Dec 24, 2026 (ET) · **Build:** v1.13 (Chapter X · Finale) published live, Thu Dec 24, 2026 ET · **Live:** v1.13 (Chapter X · Finale) on https://albucur.github.io/run-the-planet/index.html · **Owner:** Alex Bucur
+
+## v1.13 Chapter X · Finale (published live, Thu Dec 24, 2026 ET)
+- **Status:** **Published live** on Thu Dec 24, 2026 (ET) to GitHub Pages (main root): https://albucur.github.io/run-the-planet/index.html . Build label build v1.13; service worker cache rtp-v1.13 (552 precache entries; refs/ and dev folders excluded). **All 10 of 10 chapters open: the course is complete.**
+- **What changed in v1.13:**
+  - Chapter X *Finale* (run the whole planet, Hub gauge 10): four files X.1 *One Coupled Engine*, X.2 *Kill One System*, X.3 *Cascades & Thresholds*, X.4 *Unfinished Blueprints*, each with BRIEFING, CONSOLE, MANUAL, SURVEY and FIRMWARE tabs (chapters/ch10/).
+  - 36 bespoke Chapter X artworks in assets/art/ch10/ (30 story panels, 4 Core Sample panels a1–a4, bespoke open.jpg and close.jpg); landing-page story cards show each file's thumbnail art.
+  - Signature console **KILL ONE SYSTEM** (chapters/ch10/killone.js, model assets/js/ch10lib.js): pull one of Earth's nine systems out of the coupled engine and watch the cascade through the other eight, with status meters for each system.
+  - Six interactive in-room exhibits (assets/js/ch10-charts.js: coupling, budget, cascade, ice, times, open questions), reached from story panels with the ART | LIVE CHART toggle.
+  - Four Field Surveys (chapters/ch10/surveys.js: *Match the Links*, *Trace the Cascade*, *Order the Clocks*, *Settled or Still Open*), the capstone Chapter X ROX ASKS checkride (30 items across Chapters I–X, 4 tiers), 26 Chapter X PLANET MANUAL cards, 7 field-note entries and 4 CORE SAMPLES records.
+  - Extended the answer gate (tests/answer-keys/ch10.json, tests/dump_ch10.cjs), the flow, smoke and Playwright gates, and tools/greps.sh to cover Chapter X; assets/js/indexes.js updated so Chapter X appears in the site indexes.
+- **Final full-site gate suite (all 10 chapters):** ALL GATES PASSED. Answers 1095/1095 (28,600 seeded draws); sweep 936 page loads, 0 issues, 0 external requests; storyfit 0 failures (266 story steps per landscape viewport); UI checks 3509 loads, 0 failures (0 small-font hits, 0 banned-word hits); Demo passcode 5/5; offline 193/193 pages from rtp-v1.13; smoke ALL CLEAN; flow and intro checks PASS; greps all PASS (including Chapter IX and Chapter X precache checks).
+- Release archive rtp-v1.13.tar.gz kept in persistent storage (excludes .git, .venv, handover/teaser/, tools/sheets/ch9-raw/, tools/sheets/ch10-raw/).
+- Next: Alex's review of Chapter X (patch list #32) and the earlier waiting items; voiceover and trailer specs.
 
 ## v1.12 Chapter IX · Open Planet (published live, Thu Dec 24, 2026 ET)
 - **Status:** **Published live** on Thu Dec 24, 2026 (ET) to GitHub Pages (main root): https://albucur.github.io/run-the-planet/index.html . Build label build v1.12; service worker cache rtp-v1.12 (502 precache entries; refs/ and dev folders excluded). 9 of 10 chapters open.
@@ -15,7 +28,7 @@
 - **Final full-site gate suite (all 9 chapters):** ALL GATES PASSED. Answers 1027/1027 (27,800 seeded draws); sweep 848 page loads, 0 issues, 0 external requests; storyfit 0 failures; UI checks 3113 loads, 0 failures; Demo passcode 5/5; offline 171/171 pages from rtp-v1.12; smoke ALL CLEAN; flow and intro checks PASS; greps all PASS.
 - Patch list #25 (human-era climate topics held for later) closed by Chapter IX.
 - Release archive rtp-v1.12.tar.gz kept in persistent storage (excludes .git, .venv, handover/teaser/, tools/sheets/ch9-raw/).
-- Next: Chapter X (finale), built around KILL ONE SYSTEM, the nine-systems tie-up and UNFINISHED BLUEPRINTS.
+- Next: Chapter X (finale), built around KILL ONE SYSTEM, the nine-systems tie-up and UNFINISHED BLUEPRINTS. Done in v1.13.
 
 ## v1.11.1 Hub intro splash (built locally, not pushed, Wed Dec 23, 2026 ET)
 - Six 960×540 intro panels in `assets/art/intro/`: Beats 1, 2 and 6 from the audited swatches; Beat 3 (evidence bay) and Beat 5 (Earth split by a calibration line, amber override breaker) newly generated; Beat 4 (anomalies holo-table) regenerated so the granite erratic boulder rests on top of the striped bedrock with no strata on the boulder.

@@ -32,7 +32,7 @@
       html += '</div></div>';
       box.innerHTML = html;
       var img = box.querySelector('img.art'); img.onerror = function () { var d = document.createElement('div'); d.className = 'art missing'; d.textContent = p.alt; img.replaceWith(d); };
-      var ex = box.querySelector('[data-exhibit]'); if (ex && root.RTPCh9Charts) { try { root.RTPCh9Charts.mount(ex, ex.getAttribute('data-exhibit')); } catch (e) { ex.remove(); } }
+      var ex = box.querySelector('[data-exhibit]'); if (ex && (root.RTPCh10Charts || root.RTPCh9Charts)) { try { ((window.RTP_LESSON && window.RTP_LESSON.ch === 10 && root.RTPCh10Charts) ? root.RTPCh10Charts : (root.RTPCh9Charts || root.RTPCh10Charts)).mount(ex, ex.getAttribute('data-exhibit')); } catch (e) { ex.remove(); } }
       var tg = box.querySelector('.art-toggle'); if (tg && ex) { var pa = box.querySelector('.panel-art'); pa.classList.add('show-chart');
         tg.addEventListener('click', function (e) { var b = e.target.closest('[data-view]'); if (!b) return; var chart = b.getAttribute('data-view') === 'chart'; pa.classList.toggle('show-chart', chart);
           tg.querySelectorAll('[data-view]').forEach(function (x) { var on = (x.getAttribute('data-view') === 'chart') === chart; x.classList.toggle('sel', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); }); }); }

@@ -2,11 +2,11 @@
 (function (root) {
   'use strict';
   var KEY = 'rtp.v1', UI = 'rtp.ui.v1', SC = 'rtp.scmode';
-  var REQ = { 1: [1, 2, 3, 4], 2: [1, 2, 3, 4], 3: [1, 2, 3, 4], 4: [1, 2, 3, 4], 5: [1, 2, 3, 4], 6: [1, 2, 3, 4], 7: [1, 2, 3, 4], 8: [1, 2, 3, 4], 9: [1, 2, 3, 4] };
+  var REQ = { 1: [1, 2, 3, 4], 2: [1, 2, 3, 4], 3: [1, 2, 3, 4], 4: [1, 2, 3, 4], 5: [1, 2, 3, 4], 6: [1, 2, 3, 4], 7: [1, 2, 3, 4], 8: [1, 2, 3, 4], 9: [1, 2, 3, 4], 10: [1, 2, 3, 4] };
   var ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
   function fkey(n, sub) { return (ROMAN[n] || String(n)) + '.' + sub; }
   var EXPERT = 'STORM MODE';
-  var RTP_BUILD = 'v1.12';
+  var RTP_BUILD = 'v1.13';
   root.RTP_BUILD = RTP_BUILD;
   function ls() { try { return root.localStorage; } catch (e) { return null; } }
   function blank() { return { v: 1, ch: {} }; }
@@ -94,7 +94,9 @@
     8: { n: 8, roman: 'VIII', title: 'Wobbles and Ice', system: 'Ice & orbital cycles', gauge: 8, files: 4,
          stableName: 'ICE &amp; ORBITAL CYCLES', next: 'Chapter IX, Open Planet.' },
     9: { n: 9, roman: 'IX', title: 'Open Planet', system: 'Open-system feedbacks', gauge: 9, files: 4,
-         stableName: 'OPEN-SYSTEM FEEDBACKS', next: 'Chapter X, the finale.' }
+         stableName: 'OPEN-SYSTEM FEEDBACKS', next: 'Chapter X, Finale.' },
+    10: { n: 10, roman: 'X', title: 'Finale', system: 'All nine systems', gauge: 9, files: 4,
+         stableName: 'ALL NINE SYSTEMS', next: 'The blueprint stays open.' }
   };
   function get(n) { return LIST[n] || LIST[1]; }
   function data(n) { return root['RTP_CH' + n + '_DATA'] || null; }

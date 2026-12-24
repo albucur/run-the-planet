@@ -12,7 +12,8 @@
               6: { 1: 'OXYGEN LEDGER · Iron Bands mode', 2: 'OXYGEN LEDGER · Sources & Sinks mode', 3: 'OXYGEN LEDGER · Methane mode', 4: 'OXYGEN LEDGER · Ozone mode' },
               7: { 1: 'SPIN TABLE · Coriolis mode', 2: 'SPIN TABLE · Hadley Cells mode', 3: 'SPIN TABLE · Conveyor mode', 4: 'SPIN TABLE · Pacific Slosh mode' },
               8: { 1: 'ORBIT DIALS · Erratics mode', 2: 'ORBIT DIALS · Orbital Rhythms mode', 3: 'ORBIT DIALS · Ice Cores mode', 4: 'ORBIT DIALS · Snowball mode' },
-              9: { 1: 'ENSEMBLE LAB · Footprint mode', 2: 'ENSEMBLE LAB · Natural Swings mode', 3: 'ENSEMBLE LAB · Coupled Earth mode', 4: 'ENSEMBLE LAB · Forecast Fan mode' } };
+              9: { 1: 'ENSEMBLE LAB · Footprint mode', 2: 'ENSEMBLE LAB · Natural Swings mode', 3: 'ENSEMBLE LAB · Coupled Earth mode', 4: 'ENSEMBLE LAB · Forecast Fan mode' },
+              10: { 1: 'KILL ONE SYSTEM · Coupled Engine mode', 2: 'KILL ONE SYSTEM · Pillars mode', 3: 'KILL ONE SYSTEM · Clocks mode', 4: 'KILL ONE SYSTEM · Still Open mode' } };
   var FS = { 1: { 1: 'Lava Lake Drill', 2: 'Granite Heat Hunt', 3: 'Date the Zircon', 4: 'Blue-Ice Meteorites' },
              2: { 1: 'Find the Core', 2: 'Wind the Dynamo', 3: 'Read the Lava Stack', 4: 'Mars or Earth?' },
              3: { 1: 'Rebuild Pangaea', 2: 'Read the Echo', 3: 'Measure the Stripes', 4: 'Trace the Slab' },
@@ -21,7 +22,8 @@
              6: { 1: 'Bands in the Core', 2: 'Oxygen Budget', 3: 'Methane Thermometer', 4: 'Read the Rock Core' },
              7: { 1: 'Bend the Wind', 2: 'Find the Desert Belt', 3: 'Weigh the Seawater', 4: 'Forecast an El Niño Year' },
              8: { 1: 'Erratic Detective', 2: 'Three-Track Rhythm', 3: 'Bubble & Isotope Log', 4: 'Build the Record' },
-             9: { 1: 'Who Changed the Land', 2: 'Read the Old Winters', 3: 'Lead, Bubbles and Lags', 4: 'Size the Error Bar' } };
+             9: { 1: 'Who Changed the Land', 2: 'Read the Old Winters', 3: 'Lead, Bubbles and Lags', 4: 'Size the Error Bar' },
+             10: { 1: 'Match the Links', 2: 'Trace the Cascade', 3: 'Order the Clocks', 4: 'Settled or Still Open' } };
   function chapters() { return (CHM ? CHM.built() : [1]).filter(function (c) { return CHM ? !!CHM.data(c) || c === 1 : true; }); }
   function toys(box) {
     var chs = chapters(), last = chs[chs.length - 1], CM = CHM ? CHM.get(last) : { roman: 'I', title: '' };
@@ -47,7 +49,7 @@
       var t = [1, 2, 3, 4].map(function (k) { var r = S.ride(c, k); return 'T' + k + (r.pass ? ' ✔' : ' –'); }).join(' · ');
       h += '<a class="ctile open" href="' + B + 'chapters/ch' + c + '/ride.html?from=checkrides"><span class="cn">' + ic('ride') + 'CHAPTER ' + R + '</span><span class="ct">' + esc(M.title) + '</span><span class="small muted">' + t + (S.certified(c) ? ' · HABITABILITY CERTIFIED' : '') + '</span></a>';
     });
-    ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'].slice(chs.length).forEach(function (c) { h += '<div class="ctile locked" aria-disabled="true"><span class="cn">' + ic('lock') + 'CHAPTER ' + c + '</span><span class="ct">ROX ASKS</span><span class="small muted">LOCKED</span></div>'; });
+    ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'].slice(chs.length).forEach(function (c) { h += '<div class="ctile locked" aria-disabled="true"><span class="cn">' + ic('lock') + 'CHAPTER ' + c + '</span><span class="ct">ROX ASKS</span><span class="small muted">LOCKED</span></div>'; });
     box.innerHTML = h + '</div>';
   }
   function init() { var a = document.querySelector('[data-toys]'), b = document.querySelector('[data-rides]'); if (a) toys(a); if (b) rides(b); }

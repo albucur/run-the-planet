@@ -76,7 +76,16 @@ CH9_PAGES=['chapters/ch9/index.html',
  'chapters/ch9/ride.html','archive/record.html?id=CS9-1','archive/record.html?id=CS9-2','archive/record.html?id=CS9-3','archive/record.html?id=CS9-4']
 PAGES=PAGES+CH9_PAGES
 SHOTSET.update({'chapters/ch9/index.html':'ch9','chapters/ch9/f3/index.html#story':'ch9-f3-story','chapters/ch9/f1/index.html#toy':'ch9-f1-toy','chapters/ch9/f4/index.html#field':'ch9-f4-field','chapters/ch9/ride.html':'ch9-ride'})
-STORY_LEN="(location.pathname.includes('/ch9/')?RTP_CH9_DATA:(location.pathname.includes('/ch8/')?RTP_CH8_DATA:(location.pathname.includes('/ch7/')?RTP_CH7_DATA:(location.pathname.includes('/ch6/')?RTP_CH6_DATA:(location.pathname.includes('/ch5/')?RTP_CH5_DATA:(location.pathname.includes('/ch4/')?RTP_CH4_DATA:(location.pathname.includes('/ch3/')?RTP_CH3_DATA:(window.RTP_CH2_DATA&&location.pathname.includes('/ch2/')?RTP_CH2_DATA:RTP_CH1_DATA)))))))).story[%s].length"
+# Chapter X (v1.13): same views as Chapter IX, plus Chapter X CORE SAMPLES records and the in-room exhibits
+CH10_PAGES=['chapters/ch10/index.html',
+ 'chapters/ch10/f1/index.html#story','chapters/ch10/f2/index.html#story','chapters/ch10/f3/index.html#story','chapters/ch10/f4/index.html#story',
+ 'chapters/ch10/f1/index.html#toy','chapters/ch10/f2/index.html#toy','chapters/ch10/f3/index.html#toy','chapters/ch10/f4/index.html#toy',
+ 'chapters/ch10/f1/index.html#field','chapters/ch10/f2/index.html#field','chapters/ch10/f3/index.html#field','chapters/ch10/f4/index.html#field',
+ 'chapters/ch10/f1/index.html#code','chapters/ch10/f2/index.html#code','chapters/ch10/f3/index.html#log','chapters/ch10/f4/index.html#log',
+ 'chapters/ch10/ride.html','archive/record.html?id=CS10-1','archive/record.html?id=CS10-2','archive/record.html?id=CS10-3','archive/record.html?id=CS10-4']
+PAGES=PAGES+CH10_PAGES
+SHOTSET.update({'chapters/ch10/index.html':'ch10','chapters/ch10/f2/index.html#story':'ch10-f2-story','chapters/ch10/f2/index.html#toy':'ch10-f2-toy','chapters/ch10/f4/index.html#story':'ch10-f4-story','chapters/ch10/ride.html':'ch10-ride'})
+STORY_LEN="(location.pathname.includes('/ch10/')?RTP_CH10_DATA:(location.pathname.includes('/ch9/')?RTP_CH9_DATA:(location.pathname.includes('/ch8/')?RTP_CH8_DATA:(location.pathname.includes('/ch7/')?RTP_CH7_DATA:(location.pathname.includes('/ch6/')?RTP_CH6_DATA:(location.pathname.includes('/ch5/')?RTP_CH5_DATA:(location.pathname.includes('/ch4/')?RTP_CH4_DATA:(location.pathname.includes('/ch3/')?RTP_CH3_DATA:(window.RTP_CH2_DATA&&location.pathname.includes('/ch2/')?RTP_CH2_DATA:RTP_CH1_DATA))))))))).story[%s].length"
 VPS=[(768,1024),(1024,768),(1180,820),(1440,900)]
 CHECK="""()=>({ov:document.documentElement.scrollWidth-document.documentElement.clientWidth,
  kerr:document.querySelectorAll('.katex-error').length, katex:document.querySelectorAll('.katex').length,
@@ -134,7 +143,7 @@ async def storyfit(b, vps, mode):
             if not rp['ok'] or errs: fails.append('rotate')
             res[-1]+=f", failures {len(fails)}, errors {errs[:2]}"
             await ctx.close(); continue
-        for chn in (1,2,3,4,5,6,7,8,9):
+        for chn in (1,2,3,4,5,6,7,8,9,10):
           for n in (1,2,3,4):
             await pg.goto(BASE+f'chapters/ch{chn}/f{n}/index.html#story'); await pg.wait_for_timeout(350)
             await pg.evaluate("RTPStory&&0; ")
@@ -144,7 +153,7 @@ async def storyfit(b, vps, mode):
             for k in range(cnt):
                 await pg.wait_for_timeout(60)
                 r=await pg.evaluate(STORYFIT_JS); steps+=1; minArt=min(minArt,r['artH'])
-                if r['bad'] or not r['tagIn']: fails.append(f"{['I','II','III','IV','V','VI','VII','VIII','IX'][chn-1]}.{n} step {k+1}: {r['bad']}")
+                if r['bad'] or not r['tagIn']: fails.append(f"{['I','II','III','IV','V','VI','VII','VIII','IX','X'][chn-1]}.{n} step {k+1}: {r['bad']}")
                 if k<cnt-1: await pg.click('[data-next]')
         res.append(f"  {w}x{h} {mode or 'student'}: {steps} story steps, failures {len(fails)} {fails[:3]}, min art height {minArt}px, errors {errs[:2]}")
         await ctx.close()

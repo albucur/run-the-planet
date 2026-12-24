@@ -132,7 +132,7 @@ def jpath(obj, path):
 if JS:
     sec = '3 constants'
     for key, rec in CONST.items():
-        if key.startswith('_') or key in ('ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8', 'ch9'): continue
+        if key.startswith('_') or key in ('ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8', 'ch9', 'ch10'): continue
         jv = JS['C'].get(key)
         check(jv is not None and rel(jv, rec['v']) < 1e-12, sec, 'constants.json == RTP_CH1.C.' + key, '%r vs %r' % (rec['v'], jv))
     check(abs(sum(CONST[k]['v'] for k in ['share_U238', 'share_U235', 'share_Th232', 'share_K40']) - 1) < 1e-9, sec, 'heat shares sum to 1')
@@ -1300,6 +1300,67 @@ if J9:
         check(os.path.exists(os.path.join(art_dir, extra_)), sec, 'Chapter IX %s eye-candy art exists' % extra_)
     seed_count += ch9_draws
 
+
+
+# ---------------------------------------------------------------- 16. Chapter X (Finale, v1.13)
+sec = '16 chapter X'
+K10 = json.load(open(os.path.join(HERE, 'answer-keys', 'ch10.json')))
+proc10 = subprocess.run(['node', os.path.join(HERE, 'dump_ch10.cjs'), str(SEEDS)], cwd=ROOT, capture_output=True, text=True)
+if proc10.returncode != 0:
+    check(False, sec, 'node dump of shipped Chapter X JS', proc10.stderr[-800:]); J10 = None
+else:
+    J10 = json.loads(proc10.stdout); check(True, sec, 'node dump of shipped Chapter X JS', '%d items, %d seeds' % (len(J10['items']), SEEDS))
+if J10:
+    items10 = {it['id']: it for it in J10['items']}
+    check(len(items10) == K10['counts']['items'], sec, '30 items in shipped ch10 ride-data.js', str(len(items10)))
+    tiers10 = {}
+    for it in J10['items']: tiers10.setdefault(str(it['tier']), []).append(it)
+    check({k_: len(v_) for k_, v_ in tiers10.items()} == K10['counts']['tiers'], sec, 'tier pools 8/8/8/6')
+    check(all(any(i['nc'] == 'N' for i in v_) and any(i['nc'] == 'C' for i in v_) for v_ in tiers10.values()), sec, 'every tier pool has numeric and conceptual items')
+    check(sorted(it['id'] for it in J10['items'] if it['heavy'] == 1) == sorted(K10['heavy']), sec, 'heavy flags match the Chapter X key')
+    check(all((it['heavy'] == 1) == bool(it['heavyNote']) for it in J10['items']), sec, 'heavyNote present exactly when heavy: 1')
+    ch10_draws = 0
+    for iid, spec in K10['seeded'].items():
+        it = items10[iid]; bad = []
+        for d in it['draws']:
+            g = d['givens']
+            if len(d['parts']) != 1: bad.append('seed %d part count' % d['seed']); continue
+            jp = d['parts'][0]
+            f_ = spec['formula']
+            pv = g['v'] * g['t'] * 10 if f_ == 'v*t*10' else g['a'] + g['b'] if f_ == 'a+b' else g['d'] * 100 / g['v'] if f_ == 'd*100/v' else g['slow'] / g['fast']
+            if jp['unit'] != spec['unit']: bad.append('seed %d unit %s' % (d['seed'], jp['unit']))
+            if jp['unit'] not in jp['units'] or len(set(jp['units'])) < 3: bad.append('seed %d unit not offered' % d['seed'])
+            if not math.isfinite(jp['value']) or abs(jp['value'] - pv) > 0.051: bad.append('seed %d drift' % d['seed'])
+            if d['tray'] is not None and (not any(x['ok'] for x in d['tray']) or all(x['ok'] for x in d['tray'])): bad.append('seed %d tray' % d['seed'])
+            ch10_draws += 1
+        check(not bad, sec, iid + ': %d seeds match the key formula (%s), units consistent' % (len(it['draws']), spec['formula']), '; '.join(bad[:4]))
+    for iid, it in items10.items():
+        bad = []
+        for d in it['draws']:
+            if it['fmt'] == 'mc' and (len(d['mc']) != 5 or sum(x['ok'] for x in d['mc']) != 1): bad.append('mc must be 5 options, one answer')
+            if it['fmt'] == 'tools' and not d['tray']: bad.append('tools without tray')
+            if not d['hint']: bad.append('no hint')
+            if 'heavy' in (d['prompt'] or '').lower(): bad.append('heavy leaked into prompt')
+        check(not bad, sec, iid + ': %s structure over %d seeds' % (it['fmt'], len(it['draws'])), '; '.join(sorted(set(bad))[:3]))
+    for key_, v_ in sorted(J10['toy'].items()):
+        check((not v_['startOk']) and v_['solvedOk'], sec, 'KILL ONE SYSTEM %s (%s): starting state fails, Demo solution passes' % (key_, v_['kind']))
+    check(len(J10['toy']) == 16, sec, 'KILL ONE SYSTEM: 16 missions across X.1-X.4', str(len(J10['toy'])))
+    dk10 = J10['deck']
+    check(len(dk10) == K10['counts']['deck'], sec, 'PLANET MANUAL: 26 Chapter X cards', str(len(dk10)))
+    check(all(c_['lesson'] in (1, 2, 3, 4) for c_ in dk10), sec, 'every Chapter X manual card is assigned to a file')
+    check(sum(1 for c_ in dk10 if c_['badge'] == 'VECTOR') == 0, sec, 'Badge audit: zero VECTOR badges in Chapter X')
+    check(len(J10['notes']) == K10['counts']['notes'], sec, 'FIELD NOTES: 7 Chapter X entries', str(len(J10['notes'])))
+    check(len(J10['records']) == K10['counts']['records'] and J10['recordsAll'] == K10['counts']['recordsAll'], sec, 'CORE SAMPLES: 4 Chapter X records (33 total)', str([r_['id'] for r_ in J10['records']]))
+    check(len(J10['storyImgs']) == 30 and len(set(J10['storyImgs'])) == 30, sec, 'BRIEFING: 30 distinct Chapter X story panels (8/8/7/7)', str(len(J10['storyImgs'])))
+    check(len(J10['exhibits']) >= 6 and set(e.split(':')[1] for e in J10['exhibits']) == set(['couple', 'cascade', 'ice', 'budget', 'times', 'do']), sec, 'EXHIBITS: in-room interactive charts covering all 6 chart kinds', ' '.join(J10['exhibits']))
+    used = set(J10['storyImgs']) | set(i_ for r_ in J10['records'] for i_ in r_['imgs'])
+    art_dir = os.path.join(ROOT, 'assets', 'art', 'ch10')
+    check(all(os.path.exists(os.path.join(art_dir, i_)) for i_ in used), sec, 'every Chapter X art file referenced exists', str(sorted(i_ for i_ in used if not os.path.exists(os.path.join(art_dir, i_)))))
+    on_disk = set(f_ for f_ in os.listdir(art_dir) if f_.endswith('.jpg'))
+    check(on_disk <= used | {'open.jpg', 'close.jpg'}, sec, 'no unused Chapter X art files (sw.js precaches only used art)', str(sorted(on_disk - used - {'open.jpg', 'close.jpg'})))
+    for extra_ in ('open.jpg', 'close.jpg'):
+        check(os.path.exists(os.path.join(art_dir, extra_)), sec, 'Chapter X %s eye-candy art exists' % extra_)
+    seed_count += ch10_draws
 
 
 # ---------------------------------------------------------------- report
