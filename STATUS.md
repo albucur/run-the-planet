@@ -1,11 +1,11 @@
 # STATUS: Run the Planet
 
-**Updated:** Wed Dec 23, 2026 (ET) · **Build:** v1.11 (6-beat Hub intro splash) published live, Wed Dec 23, 2026 ET · **Live:** v1.10 (Chapter VIII · Wobbles and Ice) on https://albucur.github.io/run-the-planet/index.html · **Owner:** Alex Bucur
+**Updated:** Wed Dec 23, 2026 (ET) · **Build:** v1.11.1 (6-beat Hub intro splash) published live, Wed Dec 23, 2026 ET · **Live:** v1.10 (Chapter VIII · Wobbles and Ice) on https://albucur.github.io/run-the-planet/index.html · **Owner:** Alex Bucur
 
-## v1.11 Hub intro splash (built locally, not pushed, Wed Dec 23, 2026 ET)
+## v1.11.1 Hub intro splash (built locally, not pushed, Wed Dec 23, 2026 ET)
 - Six 960×540 intro panels in `assets/art/intro/`: Beats 1, 2 and 6 from the audited swatches; Beat 3 (evidence bay) and Beat 5 (Earth split by a calibration line, amber override breaker) newly generated; Beat 4 (anomalies holo-table) regenerated so the granite erratic boulder rests on top of the striped bedrock with no strata on the boulder.
 - `assets/js/intro.js` adds the full-screen 6-beat intro: auto-opens on a first visit to the Hub (unless `?nointro=1`; `?intro=1` forces it), SKIP and Escape leave for the Hub, PREV/NEXT plus arrow, Space and Enter keys and six clickable beat dots navigate, and REPLAY INTRO in the Hub's bottom board reopens it from Beat 1. Beat 4 has three tappable anomaly pills; Beat 6 is the Operator Callsign check-in (prefilled with the learner name, default Avi) whose TAKE THE CONSOLE saves the name globally. The seen flag `introSeen` lives inside the existing `rtp.v1` save.
-- Checks: `greps.sh` all PASS, `verify_answers.py` 944/944, `qa_smoke.py` ALL CLEAN, `qa_flow.py` clean with new INTRO checks PASS (first visit, arrows, SKIP, reload, REPLAY INTRO, Escape, anomaly hook, callsign persistence, `?nointro=1`). Build label `build v1.11`; `sw.js` regenerated as `rtp-v1.11` (intro art and `intro.js` precached). Local commit and verified archive `rtp-v1.11.tar.gz`; not pushed.
+- Checks: `greps.sh` all PASS, `verify_answers.py` 944/944, `qa_smoke.py` ALL CLEAN, `qa_flow.py` clean with new INTRO checks PASS (first visit, arrows, SKIP, reload, REPLAY INTRO, Escape, anomaly hook, callsign persistence, `?nointro=1`). Build label `build v1.11.1`; `sw.js` regenerated as `rtp-v1.11.1.1` (intro art and `intro.js` precached). Local commit and verified archive `rtp-v1.11.1.1.tar.gz`; not pushed.
 - Next: Alex's review of the intro; then voiceover and trailer specs from Alex.
 
 ## v1.10 Chapter VIII · Wobbles and Ice (published live, Wed Dec 23, 2026 ET)

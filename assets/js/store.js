@@ -6,7 +6,7 @@
   var ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
   function fkey(n, sub) { return (ROMAN[n] || String(n)) + '.' + sub; }
   var EXPERT = 'STORM MODE';
-  var RTP_BUILD = 'v1.11';
+  var RTP_BUILD = 'v1.11.1';
   root.RTP_BUILD = RTP_BUILD;
   function ls() { try { return root.localStorage; } catch (e) { return null; } }
   function blank() { return { v: 1, ch: {} }; }

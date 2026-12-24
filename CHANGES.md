@@ -1,5 +1,9 @@
 # CHANGES
 
+## v1.11.1 — 2026-12-23
+- **Intro splash framing fix**: Switched the 6-beat Hub intro to a 3-row uncropped grid stage (`intro-top` / `intro-art` with `object-fit: contain` / `intro-deck`) so Earth, the 10 amber gauge pips, and all 6 widescreen frames render with zero cropping or deck overlap across iPad 4:3, iPad Air, and Desktop.
+- **Desktop stale-cache fix**: Switched `sw.js` (`rtp-v1.11.1`) to network-first with offline cache fallback for HTML, CSS, and JS assets, and added self-contained fallback intro styles inside `assets/js/intro.js` so returning browsers never render an unstyled intro against an older cached stylesheet.
+
 ## v1.11 — Wed Dec 23, 2026 (ET) · 6-beat skippable/replayable Hub intro splash & live Operator Callsign check-in (built locally, not pushed)
 - Six 960×540 intro panels in `assets/art/intro/`: Beats 1, 2 and 6 from the audited swatches; Beat 3 (evidence bay) and Beat 5 (Earth split by a calibration line, amber override breaker) newly generated; Beat 4 (anomalies holo-table) regenerated so the granite erratic boulder rests on top of the striped bedrock with no strata on the boulder.
 - `assets/js/intro.js` adds the full-screen 6-beat intro: auto-opens on a first visit to the Hub (unless `?nointro=1`; `?intro=1` forces it), SKIP and Escape leave for the Hub, PREV/NEXT plus arrow, Space and Enter keys and six clickable beat dots navigate, and REPLAY INTRO in the Hub's bottom board reopens it from Beat 1. Beat 4 has three tappable anomaly pills; Beat 6 is the Operator Callsign check-in (prefilled with the learner name, default Avi) whose TAKE THE CONSOLE saves the name globally. The seen flag `introSeen` lives inside the existing `rtp.v1` save.

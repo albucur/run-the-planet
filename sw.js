@@ -1,5 +1,5 @@
 /* Run the Planet service worker: full precache, stale-while-revalidate. Media under /video/ and /audio/ is never cached. */
-const CACHE = 'rtp-v1.11';
+const CACHE = 'rtp-v1.11.1';
 const PRE = [
   "./",
   "admin/index.html",
@@ -467,8 +467,15 @@ self.addEventListener('fetch', function (e) {
   var req = e.request; if (req.method !== 'GET') return;
   var url = new URL(req.url); if (url.origin !== self.location.origin) return;
   if (/\/(video|audio)\//.test(url.pathname)) return;
+  var isCode = req.mode === 'navigate' || /\.(html|css|js)$/i.test(url.pathname) || /\/$/.test(url.pathname);
   e.respondWith(caches.open(CACHE).then(function (c) {
     return c.match(req, { ignoreSearch: true }).then(function (hit) {
+      if (isCode) {
+        return fetch(req).then(function (res) {
+          if (res && res.ok && res.type === 'basic') c.put(req, res.clone());
+          return res;
+        }).catch(function () { return hit; });
+      }
       var net = fetch(req).then(function (res) { if (res && res.ok && res.type === 'basic') c.put(req, res.clone()); return res; }).catch(function () { return hit; });
       return hit || net;
     });
