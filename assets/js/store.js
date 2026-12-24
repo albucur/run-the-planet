@@ -6,7 +6,7 @@
   var ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
   function fkey(n, sub) { return (ROMAN[n] || String(n)) + '.' + sub; }
   var EXPERT = 'STORM MODE';
-  var RTP_BUILD = 'v1.10';
+  var RTP_BUILD = 'v1.11';
   root.RTP_BUILD = RTP_BUILD;
   function ls() { try { return root.localStorage; } catch (e) { return null; } }
   function blank() { return { v: 1, ch: {} }; }
@@ -42,6 +42,9 @@
     trilobite: function (n, id) { var c = ch(n); if (c.tri.indexOf(id) < 0) { c.tri.push(id); persist(); return true; } return false; },
     trilobites: function () { var t = 0; for (var k in data.ch) t += (data.ch[k].tri || []).length; return t; },
     scmode: function (v) { var s = ls(); if (v) { if (s) try { s.setItem(SC, v); } catch (e) { } return v; } var m = s && s.getItem(SC); return m === 'deep' ? 'deep' : 'lite'; },
+    /* v1.11 Hub intro splash: remembered inside the rtp.v1 save (never renames the key). */
+    introSeen: function () { return !!data.introSeen; },
+    setIntroSeen: function (v) { v = !!v; if (!!data.introSeen === v) return v; if (v) data.introSeen = true; else delete data.introSeen; persist(); return v; },
     ui: function (k, v) { var s = ls(), o = {}; try { o = JSON.parse((s && s.getItem(UI)) || '{}') || {}; } catch (e) { } if (v === undefined) return o[k]; o[k] = v; if (s) try { s.setItem(UI, JSON.stringify(o)); } catch (e) { } return v; }
   };
 

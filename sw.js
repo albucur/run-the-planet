@@ -1,5 +1,5 @@
 /* Run the Planet service worker: full precache, stale-while-revalidate. Media under /video/ and /audio/ is never cached. */
-const CACHE = 'rtp-v1.10';
+const CACHE = 'rtp-v1.11';
 const PRE = [
   "./",
   "admin/index.html",
@@ -266,6 +266,12 @@ const PRE = [
   "assets/art/ch8/p7.jpg",
   "assets/art/ch8/p8.jpg",
   "assets/art/ch8/p9.jpg",
+  "assets/art/intro/b1.jpg",
+  "assets/art/intro/b2.jpg",
+  "assets/art/intro/b3.jpg",
+  "assets/art/intro/b4.jpg",
+  "assets/art/intro/b5.jpg",
+  "assets/art/intro/b6.jpg",
   "assets/css/rtp.css",
   "assets/fonts/allerta-stencil.woff2",
   "assets/fonts/barlow-sc-400.woff2",
@@ -308,6 +314,7 @@ const PRE = [
   "assets/js/hub.js",
   "assets/js/icons.js",
   "assets/js/indexes.js",
+  "assets/js/intro.js",
   "assets/js/lesson.js",
   "assets/js/math.js",
   "assets/js/notes.js",

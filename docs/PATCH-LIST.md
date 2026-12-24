@@ -30,3 +30,5 @@
 | 26 | **Chapter VIII (v1.10) built:** *Wobbles and Ice*, 8 of 10 chapters open, editorial cleanup included; 8D polish on Survey 4 *Build the Record*, ORBIT DIALS STORM MODE and Survey 1 *Erratic Detective*; full 8-chapter gates passed; local commit and verified archive ready to publish. | Built locally; publish waits on Alex |
 | 27 | **Chapter VIII checkride Tier 4 balance:** the Chapter VIII bank has no argue items, and Tier 4 draws 3 of 6 items (3 N, 3 C), so 33 of 300 seeded Tier 4 draws are all-N or all-C. Consider adding an argue item or a Tier 4 N/C guard for Chapter VIII. | Open, for Alex |
 | 28 | **Real iPad test** of Chapter VIII (v1.10) once published: ORBIT DIALS, *Build the Record*, Chapter VIII checkride. | Waiting on Alex |
+| 29 | **Hub intro splash (v1.11) built:** 6 beats (Zero Manuals Found, Deck 4's Memo, First Principles Only, Incoming Anomalies, Break One Rule, Who's on Duty?), skippable, replayable from the Hub board, Operator Callsign check-in; local commit and verified archive ready to publish. | Built locally; Alex review, then publish |
+| 30 | **Voiceover and trailer** for the intro: waits on Alex's specs. | Waiting on Alex |

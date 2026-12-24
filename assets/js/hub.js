@@ -72,9 +72,9 @@
   }
   function hubBoard(cur, nf) {
     var C = root.RTPChrome; if (!C) return; var R = rn(cur);
-    if (nf) C.board({ msg: 'OPEN FILE ' + R + '.' + nf + (nf === 1 && !closed(cur) ? '' : ' · CHAPTER ' + R), active: true, label: 'NEXT STEP', left: '', right: '' });
-    else if (!S.ride(cur, 3).pass) C.board({ msg: 'CHAPTER ' + R + ' FILES CLOSED · ROX ASKS: TAKE THE CHECKRIDE', active: true, label: 'NEXT STEP', left: '', right: '' });
-    else C.board({ msg: 'CHAPTER ' + R + ' CERTIFIED · CHAPTER ' + rn(cur + 1) + ' IS NEXT', active: false, label: 'STATUS', left: '', right: '' });
+    if (nf) C.board({ msg: 'OPEN FILE ' + R + '.' + nf + (nf === 1 && !closed(cur) ? '' : ' · CHAPTER ' + R), active: true, label: 'NEXT STEP' });
+    else if (!S.ride(cur, 3).pass) C.board({ msg: 'CHAPTER ' + R + ' FILES CLOSED · ROX ASKS: TAKE THE CHECKRIDE', active: true, label: 'NEXT STEP' });
+    else C.board({ msg: 'CHAPTER ' + R + ' CERTIFIED · CHAPTER ' + rn(cur + 1) + ' IS NEXT', active: false, label: 'STATUS' });
   }
   function fmtY(y) { if (y < 1e3) { var yr = Math.round(y); return yr + (yr === 1 ? ' year' : ' years'); } if (y < 1e6) return (y / 1e3).toFixed(y < 1e4 ? 1 : 0) + ' thousand years'; if (y < 1e9) return (y / 1e6).toFixed(y < 1e7 ? 1 : 0) + ' million years'; return (y / 1e9).toFixed(2) + ' billion years'; }
   function globe() {
