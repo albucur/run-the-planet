@@ -1,6 +1,6 @@
 # HANDOVER: Run the Planet (zero-start guide)
 
-**Dated:** Wed Dec 23, 2026 (ET) · **Owner:** Alex Bucur (GitHub `albucur`) · **Current build:** `v1.11` (6-beat Hub intro splash), built locally and ready to publish (not pushed); live site is `v1.10` (Chapter VIII · Wobbles and Ice)
+**Dated:** Wed Dec 23, 2026 (ET) · **Owner:** Alex Bucur (GitHub `albucur`) · **Current build:** `v1.11` (6-beat Hub intro splash), built locally and published live (Wed Dec 23, 2026 ET); live site is `v1.10` (Chapter VIII · Wobbles and Ice)
 **Audience:** a Grok Bot on a DIFFERENT account that knows nothing about this app, has no access to the previous bot's computer or store, and has only this repo.
 
 Read in this order: `README-FIRST.md` → `handover/WORKFLOW-RULES.md` (the rules, binding) → this file → `STATUS.md` → `docs/PATCH-LIST.md` → `handover/CHARACTER-BIBLE.md` and `handover/ART-PIPELINE.md` (before any art) → `docs/m0/Run-the-Planet-M0-Proposal.md` (the approved concept and all nine chapters) → `docs/plans/` (the approved Chapter I script and checkride plan).
@@ -116,8 +116,8 @@ Work in conservative milestones: **one chapter per milestone**, published only o
 | v1.7 | Dec 23, published live | Character art audit & 23 redraws, chapter opening/closing eye-candy, story landing thumbnails, Hub dial spacing | see `STATUS.md` |
 | v1.8 | Dec 23, published live with v1.9 | M6: Chapter VI *The Oxygen Revolution* (4 files, OXYGEN LEDGER toy, 4 surveys incl. *Read the Rock Core*, checkride, manual cards, records) | see `STATUS.md` |
 | v1.9 | Dec 23, published live with v1.8 | M7: Chapter VII *Spinning Fluids* (4 files, SPIN TABLE toy, 4 surveys incl. *Forecast an El Niño Year*, checkride, manual cards, records) | see `STATUS.md` |
-| v1.10 | Dec 23, built locally, ready to publish (not pushed) | M8: Chapter VIII *Wobbles and Ice* (4 files, ORBIT DIALS toy, 4 surveys incl. *Build the Record*, checkride, manual cards, records), editorial cleanup, 8D polish | see `STATUS.md` |
-| v1.11 | Dec 23, built locally, ready to publish (not pushed) | 6-beat skippable/replayable Hub intro splash, REPLAY INTRO in the Hub board, Operator Callsign check-in, `introSeen` in `rtp.v1` | see `STATUS.md` |
+| v1.10 | Dec 23, published live, Wed Dec 23, 2026 ET | M8: Chapter VIII *Wobbles and Ice* (4 files, ORBIT DIALS toy, 4 surveys incl. *Build the Record*, checkride, manual cards, records), editorial cleanup, 8D polish | see `STATUS.md` |
+| v1.11 | Dec 23, published live, Wed Dec 23, 2026 ET | 6-beat skippable/replayable Hub intro splash, REPLAY INTRO in the Hub board, Operator Callsign check-in, `introSeen` in `rtp.v1` | see `STATUS.md` |
 Commits and backup branches for each publish are in `STATUS.md` (publish sections at the bottom).
 
 ## 10. Roadmap

@@ -6,7 +6,7 @@
 - Hub board keeps the REPLAY INTRO control across board updates (`assets/js/hub.js`); intro styling in `assets/css/rtp.css` (16 px font floor, 44 px tap targets, fits 1180×820 and 1024×768; portrait still shows the rotate-to-landscape prompt on top).
 - Checks: `greps.sh` all PASS, `verify_answers.py` 944/944, `qa_smoke.py` ALL CLEAN, `qa_flow.py` clean with new INTRO checks PASS (first visit, arrows, SKIP, reload, REPLAY INTRO, Escape, anomaly hook, callsign persistence, `?nointro=1`). Build label `build v1.11`; `sw.js` regenerated as `rtp-v1.11` (intro art and `intro.js` precached). Local commit and verified archive `rtp-v1.11.tar.gz`; not pushed.
 
-## v1.10 — Wed Dec 23, 2026 (ET) · Chapter VIII · Wobbles and Ice (built locally, ready to publish, not pushed)
+## v1.10 — Wed Dec 23, 2026 (ET) · Chapter VIII · Wobbles and Ice (published live, Wed Dec 23, 2026 ET)
 - Added Chapter VIII *Wobbles and Ice* (Hub gauge 8; 8 of 10 chapters open): four files, each with briefing story, console, manual, survey and firmware tabs (`chapters/ch8/`), with opening and closing art.
 - Added the ORBIT DIALS console toy (`chapters/ch8/orbit.js`, model `assets/js/ch8lib.js`) with M1 to M3, M4 BREAK ONE RULE and M4 STORM MODE (the Mid-Pleistocene Transition), four Field Surveys (*Erratic Detective*, *Three-Track Rhythm*, *Bubble & Isotope Log*, *Build the Record*), the Chapter VIII checkride (30 items, 4 tiers), 23 PLANET MANUAL cards, 6 FIELD NOTES and 3 CORE SAMPLES.
 - Editorial cleanup: removed the modern-trend clause in Chapter VII, changed Chapter V CO₂ labels to `× 280 ppm`, set Hub gauge 9 to "Opening soon", and recorded the scientific-inquiry rule (human-era climate topics held for the final chapters).

@@ -1,6 +1,6 @@
 # STATUS: Run the Planet
 
-**Updated:** Wed Dec 23, 2026 (ET) · **Build:** v1.11 (6-beat Hub intro splash) built locally, ready to publish, not pushed · **Live:** v1.10 (Chapter VIII · Wobbles and Ice) on https://albucur.github.io/run-the-planet/index.html · **Owner:** Alex Bucur
+**Updated:** Wed Dec 23, 2026 (ET) · **Build:** v1.11 (6-beat Hub intro splash) published live, Wed Dec 23, 2026 ET · **Live:** v1.10 (Chapter VIII · Wobbles and Ice) on https://albucur.github.io/run-the-planet/index.html · **Owner:** Alex Bucur
 
 ## v1.11 Hub intro splash (built locally, not pushed, Wed Dec 23, 2026 ET)
 - Six 960×540 intro panels in `assets/art/intro/`: Beats 1, 2 and 6 from the audited swatches; Beat 3 (evidence bay) and Beat 5 (Earth split by a calibration line, amber override breaker) newly generated; Beat 4 (anomalies holo-table) regenerated so the granite erratic boulder rests on top of the striped bedrock with no strata on the boulder.
